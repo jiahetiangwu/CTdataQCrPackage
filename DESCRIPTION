@@ -1,11 +1,21 @@
 Package: CTdataQCrPackage
 Title: What the Package Does (One Line, Title Case)
 Version: 0.0.0.9000
-Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
+Authors@R: c(
+    person("Jiahe", "Tian", email = "jiahetian.gwu@gmail.com", role = c("aut", "cre")),
+    person("Feiran", "Zhang", role = "aut")
+    )
 Description: What the package does (one paragraph).
 License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
     license
 Encoding: UTF-8
+Imports:
+    jsonlite,
+    readr (>= 2.0.0)
+Suggests:
+    shiny,
+    writexl
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 8.1.2
+URL: https://github.com/jiahetiangwu/CTdataQCrPackage
+BugReports: https://github.com/jiahetiangwu/CTdataQCrPackage/issues
