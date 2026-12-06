@@ -1,0 +1,2 @@
+issue_id,rule_id,domain,study_id,subject_id,row_id,record_id,variable,issue_type,observed_value,expected_value,severity,message
+ISSUE000001,GEN01,DM,,,,,SUBJID,STRUCTURE,Column absent,Required column present,ERROR,Required column SUBJID is absent.

@@ -1,0 +1,2 @@
+issue_id,rule_id,domain,study_id,subject_id,row_id,record_id,variable,issue_type,observed_value,expected_value,severity,message
+ISSUE020499,LB02,LB,CDISCPILOT01,01-701-1015,142,17,"LBSTAT, LBORRES, LBSTRESC, LBSTRESN",CONSISTENCY,LBSTAT=NOT DONE; LBORRES=85; LBSTRESC=<missing>; LBSTRESN=<missing>,No results populated for a test marked NOT DONE.,ERROR,A test marked NOT DONE contains one or more laboratory results.

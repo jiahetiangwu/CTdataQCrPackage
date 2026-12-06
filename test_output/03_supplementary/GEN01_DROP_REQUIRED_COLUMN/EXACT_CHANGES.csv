@@ -1,0 +1,2 @@
+"change_id","domain","operation","row_id","variable","original_value","injected_value","description"
+"INJECTION000001","DM","drop_column",,"SUBJID","Column with 306 preserved reference values","<COLUMN REMOVED>","I removed the SUBJID column from DM for this supplementary column-level scenario."

@@ -1,0 +1,2 @@
+﻿test_code,implementation_basis,official_code_exists,package_requires_unit,scope,status
+GLUC,Project CUSTOM rule LB07; outline8.8.7,True,True,Only seeded GLUC; no claim this is every test requiring units under SDTM,MATCH_PROJECT_SCOPE

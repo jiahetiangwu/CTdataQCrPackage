@@ -1,0 +1,4 @@
+"domain","n_true_positive","n_false_positive","n_false_negative","precision","recall","f1"
+"DM",17,0,0,1,1,1
+"AE",71,0,0,1,1,1
+"LB",3082,0,0,1,1,1

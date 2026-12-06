@@ -1,2 +1,4 @@
 ^CTdataQCrPackage\.Rproj$
 ^\.Rproj\.user$
+^deploy$
+^test_output$

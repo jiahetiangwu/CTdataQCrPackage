@@ -1,0 +1,2 @@
+"rule_id","domain","variable","row_id","issue_type","severity","stable_record_id"
+"LB02","LB","LBSTAT, LBORRES, LBSTRESC, LBSTRESN",142,"CONSISTENCY","ERROR","LB:000142"

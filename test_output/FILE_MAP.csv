@@ -1,0 +1,390 @@
+﻿old_path,slim_path,disposition,reason
+injection_5pct_v2_nonoverlap/EXACT_CHANGES.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+injection_5pct_v2_nonoverlap/Injection_Audit.xlsx,02_experiments/5pct/Injection_Audit.xlsx,KEPT,Retained evidence or reproduction input
+injection_5pct_v2_nonoverlap/README_zh.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+injection_5pct_v2_nonoverlap/audit_data.json,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+injection_5pct_v2_nonoverlap/baseline_reference_qc.rds,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+injection_5pct_v2_nonoverlap/change_log.csv,02_experiments/5pct/changes_and_detection.csv,CONSOLIDATED,Canonical table retains all original edit fields and adds detection linkage; raw log regenerated at runtime
+injection_5pct_v2_nonoverlap/corrupted/ae.csv,02_experiments/5pct/data/ae.csv,KEPT,Retained evidence or reproduction input
+injection_5pct_v2_nonoverlap/corrupted/dm.csv,02_experiments/5pct/data/dm.csv,KEPT,Retained evidence or reproduction input
+injection_5pct_v2_nonoverlap/corrupted/lb.csv,02_experiments/5pct/data/lb.csv,KEPT,Retained evidence or reproduction input
+injection_5pct_v2_nonoverlap/corrupted_character.rds,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+injection_5pct_v2_nonoverlap/eligibility_pool.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+injection_5pct_v2_nonoverlap/expected_target_findings.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+injection_5pct_v2_nonoverlap/file_checksums.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+injection_5pct_v2_nonoverlap/ground_truth_helpers.R,workflows/injection_5pct/ground_truth_helpers.R,KEPT,Retained evidence or reproduction input
+injection_5pct_v2_nonoverlap/ground_truth_injected.csv,02_experiments/5pct/ground_truth.csv,KEPT,Retained evidence or reproduction input
+injection_5pct_v2_nonoverlap/inject_5pct.R,workflows/injection_5pct/inject_5pct.R,ADAPTED_IO_ONLY,Retained evidence or reproduction input
+injection_5pct_v2_nonoverlap/injection_bundle.rds,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+injection_5pct_v2_nonoverlap/injection_plan.csv,02_experiments/5pct/injection_plan.csv,KEPT,Retained evidence or reproduction input
+injection_5pct_v2_nonoverlap/injection_summary.csv,02_experiments/5pct/injection_summary.csv,KEPT,Retained evidence or reproduction input
+injection_5pct_v2_nonoverlap/manifest.json,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+injection_5pct_v2_nonoverlap/nonoverlap_checks.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+injection_5pct_v2_nonoverlap/original_baseline_findings.csv,01_data/baseline_findings.csv,CONSOLIDATED,Identical content consolidated into a shared canonical file
+injection_5pct_v2_nonoverlap/reference/ae.csv,01_data/reference/ae.csv,CONSOLIDATED,Identical content consolidated into a shared canonical file
+injection_5pct_v2_nonoverlap/reference/dm.csv,01_data/reference/dm.csv,CONSOLIDATED,Identical content consolidated into a shared canonical file
+injection_5pct_v2_nonoverlap/reference/lb.csv,01_data/reference/lb.csv,CONSOLIDATED,Identical content consolidated into a shared canonical file
+injection_5pct_v2_nonoverlap/reference_character.rds,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+injection_5pct_v2_nonoverlap/reference_native.rds,01_data/reference_native.rds,CONSOLIDATED,Identical content consolidated into a shared canonical file
+injection_5pct_v2_nonoverlap/reference_prerequisite_audit.csv,02_experiments/5pct/Reference_Prerequisite_Audit.csv,CONSOLIDATED,Identical content consolidated into a shared canonical file
+injection_5pct_v2_nonoverlap/row_mapping.csv,02_experiments/5pct/row_mapping.csv,KEPT,Retained evidence or reproduction input
+injection_5pct_v2_nonoverlap/scenario_summary.csv,02_experiments/5pct/scenario_summary.csv,KEPT,Retained evidence or reproduction input
+injection_5pct_v2_nonoverlap/selected_records.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+injection_5pct_v2_nonoverlap/sessionInfo.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+injection_5pct_v2_nonoverlap/verification.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+injection_5pct_v2_nonoverlap/verification_report.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_5pct_v2_nonoverlap/01_run_qc.R,workflows/01_run_qc.R,CONSOLIDATED,Same parameterized stage reused with explicit input/output paths; no QC or expected-rule logic changed
+validation_5pct_v2_nonoverlap/01_run_status.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_5pct_v2_nonoverlap/02_evaluate.R,workflows/02_evaluate.R,CONSOLIDATED,Same parameterized stage reused with explicit input/output paths; no QC or expected-rule logic changed
+validation_5pct_v2_nonoverlap/02_evaluation_status.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_5pct_v2_nonoverlap/03_rule_tests.R,workflows/03_rule_tests.R,CONSOLIDATED,Same parameterized stage reused with explicit input/output paths; no QC or expected-rule logic changed
+validation_5pct_v2_nonoverlap/03_tests_status.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_5pct_v2_nonoverlap/04_reproducibility.R,workflows/04_reproducibility.R,CONSOLIDATED,Same parameterized stage reused with explicit input/output paths; no QC or expected-rule logic changed
+validation_5pct_v2_nonoverlap/04_reproducibility_status.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_5pct_v2_nonoverlap/Baseline_And_New_Findings_Summary.csv,02_experiments/5pct/Baseline_And_New_Findings_Summary.csv,KEPT,Retained evidence or reproduction input
+validation_5pct_v2_nonoverlap/Classified_QC_Findings.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_5pct_v2_nonoverlap/Evaluation_By_Error_Type.csv,02_experiments/5pct/Evaluation_By_Error_Type.csv,KEPT,Retained evidence or reproduction input
+validation_5pct_v2_nonoverlap/Evaluation_baseline_detections.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_5pct_v2_nonoverlap/Evaluation_by_domain.csv,02_experiments/5pct/Evaluation_by_domain.csv,KEPT,Retained evidence or reproduction input
+validation_5pct_v2_nonoverlap/Evaluation_by_rule.csv,02_experiments/5pct/Evaluation_by_rule.csv,KEPT,Retained evidence or reproduction input
+validation_5pct_v2_nonoverlap/Evaluation_false_negatives.csv,02_experiments/5pct/Evaluation_false_negatives.csv,KEPT,Retained evidence or reproduction input
+validation_5pct_v2_nonoverlap/Evaluation_false_positives.csv,02_experiments/5pct/Evaluation_false_positives.csv,KEPT,Retained evidence or reproduction input
+validation_5pct_v2_nonoverlap/Evaluation_matched.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_5pct_v2_nonoverlap/Evaluation_overall.csv,02_experiments/5pct/Evaluation_overall.csv,KEPT,Retained evidence or reproduction input
+validation_5pct_v2_nonoverlap/Evaluator_Tests.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_5pct_v2_nonoverlap/Every_Edit_And_QC_Detection.csv,02_experiments/5pct/changes_and_detection.csv,KEPT,Retained evidence or reproduction input
+validation_5pct_v2_nonoverlap/Execution_Runtime.csv,02_experiments/5pct/Execution_Runtime.csv,KEPT,Retained evidence or reproduction input
+validation_5pct_v2_nonoverlap/Expected_Findings_And_Detection.csv,02_experiments/5pct/Expected_Findings_And_Detection.csv,KEPT,Retained evidence or reproduction input
+validation_5pct_v2_nonoverlap/Final_Verification.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_5pct_v2_nonoverlap/Ground_Truth_Additional_Interactions.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_5pct_v2_nonoverlap/Ground_Truth_Injected_Findings.csv,02_experiments/5pct/ground_truth.csv,CONSOLIDATED,Identical content consolidated into a shared canonical file
+validation_5pct_v2_nonoverlap/Manual_Edit_Detection_Coverage.csv,02_experiments/5pct/Manual_Edit_Detection_Coverage.csv,KEPT,Retained evidence or reproduction input
+validation_5pct_v2_nonoverlap/Nonoverlap_Validation.csv,02_experiments/5pct/Nonoverlap_Validation.csv,KEPT,Retained evidence or reproduction input
+validation_5pct_v2_nonoverlap/Package_Findings.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_5pct_v2_nonoverlap/QC_Check_Status.csv,02_experiments/5pct/QC_Check_Status.csv,KEPT,Retained evidence or reproduction input
+validation_5pct_v2_nonoverlap/QC_Detailed_Issues.csv,02_experiments/5pct/QC_Detailed_Issues.csv,KEPT,Retained evidence or reproduction input
+validation_5pct_v2_nonoverlap/QC_Report.xlsx,02_experiments/5pct/QC_Report.xlsx,KEPT,Retained evidence or reproduction input
+validation_5pct_v2_nonoverlap/QC_Reproducibility_Runs.csv,02_experiments/5pct/QC_Reproducibility_Runs.csv,KEPT,Retained evidence or reproduction input
+validation_5pct_v2_nonoverlap/QC_Summary_check_status.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_5pct_v2_nonoverlap/QC_Summary_domain.csv,02_experiments/5pct/QC_Summary_domain.csv,KEPT,Retained evidence or reproduction input
+validation_5pct_v2_nonoverlap/QC_Summary_issue_type.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_5pct_v2_nonoverlap/QC_Summary_overall.csv,02_experiments/5pct/QC_Summary_overall.csv,KEPT,Retained evidence or reproduction input
+validation_5pct_v2_nonoverlap/QC_Summary_rule_id.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_5pct_v2_nonoverlap/QC_Summary_severity.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_5pct_v2_nonoverlap/README_zh.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_5pct_v2_nonoverlap/RESULTS_zh.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_5pct_v2_nonoverlap/RUN_ALL.R,RUN_ALL.R,REPLACED_ENTRY_POINT,One entry point rebuilds both experiments and all tests into a separate runtime directory
+validation_5pct_v2_nonoverlap/Reference_Data_Flags.csv,01_data/baseline_findings.csv,CONSOLIDATED,Identical content consolidated into a shared canonical file
+validation_5pct_v2_nonoverlap/Reference_Flags_By_Rule.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_5pct_v2_nonoverlap/Reference_Prerequisite_Audit.csv,02_experiments/5pct/Reference_Prerequisite_Audit.csv,KEPT,Retained evidence or reproduction input
+validation_5pct_v2_nonoverlap/Reference_Summary.csv,01_data/baseline_summary.csv,CONSOLIDATED,Identical content consolidated into a shared canonical file
+validation_5pct_v2_nonoverlap/Rule_Test_Coverage.csv,04_tests/Rule_Test_Coverage.csv,CONSOLIDATED,Identical content consolidated into a shared canonical file
+validation_5pct_v2_nonoverlap/Unit_And_Integration_Test_Results.csv,04_tests/5pct_rule_and_integration_results.csv,KEPT,Retained evidence or reproduction input
+validation_5pct_v2_nonoverlap/Validation_Summary.xlsx,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_5pct_v2_nonoverlap/evaluation_results.rds,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_5pct_v2_nonoverlap/manifest.json,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_5pct_v2_nonoverlap/qc_corrupted.rds,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_5pct_v2_nonoverlap/qc_reference.rds,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_5pct_v2_nonoverlap/sessionInfo.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+injection_10pct_v3_nonoverlap/EXACT_CHANGES.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+injection_10pct_v3_nonoverlap/Injection_Audit.xlsx,02_experiments/10pct/Injection_Audit.xlsx,KEPT,Retained evidence or reproduction input
+injection_10pct_v3_nonoverlap/README_zh.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+injection_10pct_v3_nonoverlap/audit_data.json,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+injection_10pct_v3_nonoverlap/baseline_reference_qc.rds,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+injection_10pct_v3_nonoverlap/change_log.csv,02_experiments/10pct/changes_and_detection.csv,CONSOLIDATED,Canonical table retains all original edit fields and adds detection linkage; raw log regenerated at runtime
+injection_10pct_v3_nonoverlap/corrupted/ae.csv,02_experiments/10pct/data/ae.csv,KEPT,Retained evidence or reproduction input
+injection_10pct_v3_nonoverlap/corrupted/dm.csv,02_experiments/10pct/data/dm.csv,KEPT,Retained evidence or reproduction input
+injection_10pct_v3_nonoverlap/corrupted/lb.csv,02_experiments/10pct/data/lb.csv,KEPT,Retained evidence or reproduction input
+injection_10pct_v3_nonoverlap/corrupted_character.rds,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+injection_10pct_v3_nonoverlap/eligibility_pool.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+injection_10pct_v3_nonoverlap/expected_target_findings.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+injection_10pct_v3_nonoverlap/file_checksums.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+injection_10pct_v3_nonoverlap/ground_truth_helpers.R,workflows/injection_10pct/ground_truth_helpers.R,KEPT,Retained evidence or reproduction input
+injection_10pct_v3_nonoverlap/ground_truth_injected.csv,02_experiments/10pct/ground_truth.csv,KEPT,Retained evidence or reproduction input
+injection_10pct_v3_nonoverlap/inject_10pct.R,workflows/injection_10pct/inject_10pct.R,ADAPTED_IO_ONLY,Retained evidence or reproduction input
+injection_10pct_v3_nonoverlap/injection_bundle.rds,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+injection_10pct_v3_nonoverlap/injection_plan.csv,02_experiments/10pct/injection_plan.csv,KEPT,Retained evidence or reproduction input
+injection_10pct_v3_nonoverlap/injection_summary.csv,02_experiments/10pct/injection_summary.csv,KEPT,Retained evidence or reproduction input
+injection_10pct_v3_nonoverlap/nonoverlap_checks.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+injection_10pct_v3_nonoverlap/original_baseline_findings.csv,01_data/baseline_findings.csv,CONSOLIDATED,Identical content consolidated into a shared canonical file
+injection_10pct_v3_nonoverlap/reference/ae.csv,01_data/reference/ae.csv,CONSOLIDATED,Identical content consolidated into a shared canonical file
+injection_10pct_v3_nonoverlap/reference/dm.csv,01_data/reference/dm.csv,CONSOLIDATED,Identical content consolidated into a shared canonical file
+injection_10pct_v3_nonoverlap/reference/lb.csv,01_data/reference/lb.csv,CONSOLIDATED,Identical content consolidated into a shared canonical file
+injection_10pct_v3_nonoverlap/reference_character.rds,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+injection_10pct_v3_nonoverlap/reference_native.rds,01_data/reference_native.rds,CONSOLIDATED,Identical content consolidated into a shared canonical file
+injection_10pct_v3_nonoverlap/reference_prerequisite_audit.csv,02_experiments/10pct/Reference_Prerequisite_Audit.csv,CONSOLIDATED,Identical content consolidated into a shared canonical file
+injection_10pct_v3_nonoverlap/row_mapping.csv,02_experiments/10pct/row_mapping.csv,KEPT,Retained evidence or reproduction input
+injection_10pct_v3_nonoverlap/scenario_summary.csv,02_experiments/10pct/scenario_summary.csv,KEPT,Retained evidence or reproduction input
+injection_10pct_v3_nonoverlap/selected_records.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+injection_10pct_v3_nonoverlap/sessionInfo.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+injection_10pct_v3_nonoverlap/verification.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/01_run_qc.R,workflows/01_run_qc.R,SHARED_WORKFLOW,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/01_run_status.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/02_evaluate.R,workflows/02_evaluate.R,SHARED_WORKFLOW,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/02_evaluation_status.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/03_rule_tests.R,workflows/03_rule_tests.R,SHARED_WORKFLOW,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/03_tests_status.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/04_reproducibility.R,workflows/04_reproducibility.R,SHARED_WORKFLOW,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/04_reproducibility_status.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/05_supplementary_scenarios.R,workflows/05_supplementary_scenarios.R,SHARED_WORKFLOW,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/05_supplementary_status.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/Baseline_And_New_Findings_Summary.csv,02_experiments/10pct/Baseline_And_New_Findings_Summary.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/Classified_QC_Findings.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/Evaluation_By_Error_Type.csv,02_experiments/10pct/Evaluation_By_Error_Type.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/Evaluation_baseline_detections.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/Evaluation_by_domain.csv,02_experiments/10pct/Evaluation_by_domain.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/Evaluation_by_rule.csv,02_experiments/10pct/Evaluation_by_rule.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/Evaluation_false_negatives.csv,02_experiments/10pct/Evaluation_false_negatives.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/Evaluation_false_positives.csv,02_experiments/10pct/Evaluation_false_positives.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/Evaluation_matched.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/Evaluation_overall.csv,02_experiments/10pct/Evaluation_overall.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/Evaluator_Tests.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/Every_Edit_And_QC_Detection.csv,02_experiments/10pct/changes_and_detection.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/Execution_Runtime.csv,02_experiments/10pct/Execution_Runtime.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/Expected_Findings_And_Detection.csv,02_experiments/10pct/Expected_Findings_And_Detection.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/Final_Verification.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/Ground_Truth_Additional_Interactions.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/Ground_Truth_Injected_Findings.csv,02_experiments/10pct/ground_truth.csv,CONSOLIDATED,Identical content consolidated into a shared canonical file
+validation_10pct_v3_nonoverlap/Manual_Edit_Detection_Coverage.csv,02_experiments/10pct/Manual_Edit_Detection_Coverage.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/Nonoverlap_Validation.csv,02_experiments/10pct/Nonoverlap_Validation.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/QC_Check_Status.csv,02_experiments/10pct/QC_Check_Status.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/QC_Detailed_Issues.csv,02_experiments/10pct/QC_Detailed_Issues.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/QC_Report.xlsx,02_experiments/10pct/QC_Report.xlsx,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/QC_Reproducibility_Runs.csv,02_experiments/10pct/QC_Reproducibility_Runs.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/QC_Summary_check_status.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/QC_Summary_domain.csv,02_experiments/10pct/QC_Summary_domain.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/QC_Summary_issue_type.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/QC_Summary_overall.csv,02_experiments/10pct/QC_Summary_overall.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/QC_Summary_rule_id.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/QC_Summary_severity.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/README_zh.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/RESULTS_zh.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/RUN_ALL.R,RUN_ALL.R,REPLACED_ENTRY_POINT,One entry point rebuilds both experiments and all tests into a separate runtime directory
+validation_10pct_v3_nonoverlap/Reference_Data_Flags.csv,01_data/baseline_findings.csv,CONSOLIDATED,Identical content consolidated into a shared canonical file
+validation_10pct_v3_nonoverlap/Reference_Flags_By_Rule.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/Reference_Prerequisite_Audit.csv,02_experiments/10pct/Reference_Prerequisite_Audit.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/Reference_Summary.csv,01_data/baseline_summary.csv,CONSOLIDATED,Identical content consolidated into a shared canonical file
+validation_10pct_v3_nonoverlap/Rule_Injection_Coverage_27.csv,03_supplementary/Rule_Injection_Coverage_27.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/Rule_Test_Coverage.csv,04_tests/Rule_Test_Coverage.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/STOPPED_ERROR_REPORT_zh.txt,,OMITTED_ALIAS,Superseded name/status; current conclusions are in README and summary
+validation_10pct_v3_nonoverlap/Supplementary_Ground_Truth.csv,03_supplementary/Supplementary_Ground_Truth.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/Supplementary_Scenario_Results.csv,03_supplementary/Supplementary_Scenario_Results.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/Supplementary_Scenario_Verification.csv,03_supplementary/Supplementary_Scenario_Verification.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/Unit_And_Integration_Test_Results.csv,04_tests/10pct_rule_and_integration_results.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/Validation_Summary.xlsx,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/evaluation_results.rds,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/manifest.json,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/qc_corrupted.rds,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/qc_reference.rds,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/sessionInfo.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/Baseline_Findings.csv,01_data/baseline_findings.csv,CONSOLIDATED,Identical content consolidated into a shared canonical file
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/Control_Preparation_Log.csv,03_supplementary/GEN01_DROP_REQUIRED_COLUMN/Control_Preparation_Log.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/EXACT_CHANGES.csv,03_supplementary/GEN01_DROP_REQUIRED_COLUMN/EXACT_CHANGES.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/Evaluation_by_domain.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/Evaluation_by_rule.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/Evaluation_false_negatives.csv,03_supplementary/GEN01_DROP_REQUIRED_COLUMN/Evaluation_false_negatives.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/Evaluation_false_positives.csv,03_supplementary/GEN01_DROP_REQUIRED_COLUMN/Evaluation_false_positives.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/Evaluation_matched.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/Evaluation_overall.csv,03_supplementary/GEN01_DROP_REQUIRED_COLUMN/Evaluation_overall.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/Exact_Injection_Log.rds,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/Ground_Truth.csv,03_supplementary/GEN01_DROP_REQUIRED_COLUMN/Ground_Truth.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/Injection_Plan.csv,03_supplementary/GEN01_DROP_REQUIRED_COLUMN/Injection_Plan.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/QC_Detailed_Issues.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/QC_Report.xlsx,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/QC_Summary_check_status.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/QC_Summary_domain.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/QC_Summary_issue_type.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/QC_Summary_overall.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/QC_Summary_rule_id.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/QC_Summary_severity.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/README.txt,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/Scenario_Bundle.rds,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/corrupted/ae.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/corrupted/dm.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/corrupted/lb.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/reference/ae.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/reference/dm.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN/reference/lb.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/Baseline_Findings.csv,01_data/baseline_findings.csv,CONSOLIDATED,Identical content consolidated into a shared canonical file
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/Control_Preparation_Log.csv,03_supplementary/LB02_NOT_DONE_WITH_RESULT/Control_Preparation_Log.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/EXACT_CHANGES.csv,03_supplementary/LB02_NOT_DONE_WITH_RESULT/EXACT_CHANGES.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/Evaluation_by_domain.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/Evaluation_by_rule.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/Evaluation_false_negatives.csv,03_supplementary/LB02_NOT_DONE_WITH_RESULT/Evaluation_false_negatives.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/Evaluation_false_positives.csv,03_supplementary/LB02_NOT_DONE_WITH_RESULT/Evaluation_false_positives.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/Evaluation_matched.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/Evaluation_overall.csv,03_supplementary/LB02_NOT_DONE_WITH_RESULT/Evaluation_overall.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/Exact_Injection_Log.rds,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/Ground_Truth.csv,03_supplementary/LB02_NOT_DONE_WITH_RESULT/Ground_Truth.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/Injection_Plan.csv,03_supplementary/LB02_NOT_DONE_WITH_RESULT/Injection_Plan.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/QC_Detailed_Issues.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/QC_Report.xlsx,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/QC_Summary_check_status.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/QC_Summary_domain.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/QC_Summary_issue_type.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/QC_Summary_overall.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/QC_Summary_rule_id.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/QC_Summary_severity.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/README.txt,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/Scenario_Bundle.rds,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/corrupted/ae.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/corrupted/dm.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/corrupted/lb.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/reference/ae.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/reference/dm.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/reference/lb.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/Baseline_Findings.csv,01_data/baseline_findings.csv,CONSOLIDATED,Identical content consolidated into a shared canonical file
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/Control_Preparation_Log.csv,03_supplementary/VALID_AGE_CHANGE_NEGATIVE_CONTROL/Control_Preparation_Log.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/EXACT_CHANGES.csv,03_supplementary/VALID_AGE_CHANGE_NEGATIVE_CONTROL/EXACT_CHANGES.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/Evaluation_by_domain.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/Evaluation_by_rule.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/Evaluation_false_negatives.csv,03_supplementary/VALID_AGE_CHANGE_NEGATIVE_CONTROL/Evaluation_false_negatives.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/Evaluation_false_positives.csv,03_supplementary/VALID_AGE_CHANGE_NEGATIVE_CONTROL/Evaluation_false_positives.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/Evaluation_matched.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/Evaluation_overall.csv,03_supplementary/VALID_AGE_CHANGE_NEGATIVE_CONTROL/Evaluation_overall.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/Exact_Injection_Log.rds,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/Ground_Truth.csv,03_supplementary/VALID_AGE_CHANGE_NEGATIVE_CONTROL/Ground_Truth.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/Injection_Plan.csv,03_supplementary/VALID_AGE_CHANGE_NEGATIVE_CONTROL/Injection_Plan.csv,KEPT,Retained evidence or reproduction input
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/QC_Detailed_Issues.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/QC_Report.xlsx,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/QC_Summary_check_status.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/QC_Summary_domain.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/QC_Summary_issue_type.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/QC_Summary_overall.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/QC_Summary_rule_id.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/QC_Summary_severity.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/README.txt,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/Scenario_Bundle.rds,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/corrupted/ae.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/corrupted/dm.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/corrupted/lb.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/reference/ae.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/reference/dm.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+validation_10pct_v3_nonoverlap/supplementary_scenarios/VALID_AGE_CHANGE_NEGATIVE_CONTROL/reference/lb.csv,,REGENERATED,Full transient objects/data/reports regenerated in the external runtime directory
+comparison_5pct_10pct/All_Result_Locations.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+comparison_5pct_10pct/All_Result_Locations_CURRENT.csv,,OMITTED_ALIAS,Superseded name/status; current conclusions are in README and summary
+comparison_5pct_10pct/Archive_Verification.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+comparison_5pct_10pct/Comparison_CURRENT_PARTIAL.csv,,OMITTED_ALIAS,Superseded name/status; current conclusions are in README and summary
+comparison_5pct_10pct/Comparison_Summary.csv,00_summary/Comparison_Summary.csv,KEPT,Retained evidence or reproduction input
+comparison_5pct_10pct/File_SHA256.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+comparison_5pct_10pct/Final_Verification.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+comparison_5pct_10pct/Outline_Audit_CURRENT_PARTIAL.csv,,OMITTED_ALIAS,Superseded name/status; current conclusions are in README and summary
+comparison_5pct_10pct/Outline_Audit_CURRENT_PARTIAL_zh.txt,,OMITTED_ALIAS,Superseded name/status; current conclusions are in README and summary
+comparison_5pct_10pct/Outline_Compliance.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+comparison_5pct_10pct/Outline_Compliance_zh.txt,00_summary/Outline_Compliance_zh.txt,KEPT,Retained evidence or reproduction input
+comparison_5pct_10pct/Package_Findings.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+comparison_5pct_10pct/Prior_R_CMD_check_unchanged_commit.log,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+comparison_5pct_10pct/Results_and_Outline_Audit.xlsx,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+comparison_5pct_10pct/Rule_Coverage_Comparison.csv,00_summary/Rule_Coverage_Comparison.csv,KEPT,Retained evidence or reproduction input
+comparison_5pct_10pct/Rule_Injection_Coverage_CURRENT.csv,,OMITTED_ALIAS,Superseded name/status; current conclusions are in README and summary
+comparison_5pct_10pct/SOURCE_SHA256.json,00_summary/package_dependency.json,KEPT,Retained evidence or reproduction input
+comparison_5pct_10pct/START_HERE_CURRENT_zh.txt,,OMITTED_ALIAS,Superseded name/status; current conclusions are in README and summary
+comparison_5pct_10pct/START_HERE_zh.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+comparison_5pct_10pct/STOPPED_STATUS_zh.txt,,OMITTED_ALIAS,Superseded name/status; current conclusions are in README and summary
+comparison_5pct_10pct/Script_Fix_And_Resolution_zh.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+comparison_5pct_10pct/history_before_8_15_14_1_completion/Outline_Compliance.csv,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+comparison_5pct_10pct/history_before_8_15_14_1_completion/Outline_Compliance_zh.txt,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+comparison_5pct_10pct/history_before_8_15_14_1_completion/Results_and_Outline_Audit.xlsx,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+comparison_5pct_10pct/history_before_8_15_14_1_completion/START_HERE_zh.txt,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+comparison_5pct_10pct/history_before_script_fix/05_before_syntax_fix.R.txt,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+comparison_5pct_10pct/history_before_script_fix/All_Result_Locations_CURRENT.csv,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+comparison_5pct_10pct/history_before_script_fix/Comparison_CURRENT_PARTIAL.csv,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+comparison_5pct_10pct/history_before_script_fix/Outline_Audit_CURRENT_PARTIAL.csv,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+comparison_5pct_10pct/history_before_script_fix/Outline_Audit_CURRENT_PARTIAL_zh.txt,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+comparison_5pct_10pct/history_before_script_fix/Rule_Injection_Coverage_CURRENT.csv,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+comparison_5pct_10pct/history_before_script_fix/START_HERE_CURRENT_zh.txt,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+comparison_5pct_10pct/history_before_script_fix/STOPPED_ERROR_REPORT_zh.txt,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+comparison_5pct_10pct/history_before_script_fix/STOPPED_STATUS_zh.txt,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+comparison_5pct_10pct/outline_source_SHA256.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+comparison_5pct_10pct/outline_source_snapshot.txt,00_summary/outline_source_snapshot.txt,KEPT,Retained evidence or reproduction input
+package_source/.Rbuildignore,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/.gitignore,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/CTdataQCrPackage.Rproj,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/DESCRIPTION,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/NAMESPACE,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/R/check_missing.R,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/R/cross_domain_qc.R,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/R/domain_qc.R,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/R/evaluation.R,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/R/import_sdtm.R,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/R/launch_app.R,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/R/primary_dates.R,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/R/primary_qc.R,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/R/qc_helpers.R,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/R/reporting.R,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/R/run_qc.R,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/inst/extdata/controlled_terminology.csv,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/inst/extdata/domain_metadata.csv,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/inst/extdata/qc_rules.csv,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/man/check_ae.Rd,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/man/check_cross_domain.Rd,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/man/check_dates.Rd,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/man/check_dm.Rd,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/man/check_duplicates.Rd,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/man/check_lb.Rd,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/man/check_missing.Rd,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/man/check_range.Rd,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/man/check_structure.Rd,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/man/check_terminology.Rd,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/man/evaluate_qc.Rd,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/man/generate_qc_report.Rd,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/man/import_sdtm.Rd,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/man/inject_errors.Rd,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/man/launch_app.Rd,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/man/run_qc.Rd,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/man/summarize_qc.Rd,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/tests/domain-rules.R,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/tests/evaluation.R,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/tests/import-and-missing.R,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/tests/integrated_workflow.R,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+package_source/tests/primary-rules.R,,EXTERNAL_DEPENDENCY,Already provided by the original package; excluded from this testing delivery and supplied separately at reproduction time
+sections_8_15_and_14_1/01_extended_unit_tests.R,workflows/extended_unit_tests.R,KEPT,Retained evidence or reproduction input
+sections_8_15_and_14_1/02_verify_metadata.py,workflows/verify_metadata.py,ADAPTED_IO_ONLY,Retained evidence or reproduction input
+sections_8_15_and_14_1/14_1_Testing_And_Reproduction_zh.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+sections_8_15_and_14_1/14_1_status.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+sections_8_15_and_14_1/8_15_Standards_And_Compatibility_zh.txt,05_standards/8_15_Standards_And_Compatibility_zh.txt,KEPT,Retained evidence or reproduction input
+sections_8_15_and_14_1/8_15_status.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+sections_8_15_and_14_1/Baseline_LB06_Numeric_Review.csv,05_standards/Baseline_LB06_Numeric_Review.csv,KEPT,Retained evidence or reproduction input
+sections_8_15_and_14_1/Baseline_Representative_Records.csv,05_standards/Baseline_Representative_Records.csv,KEPT,Retained evidence or reproduction input
+sections_8_15_and_14_1/Baseline_Terminology_Compatibility.csv,05_standards/Baseline_Terminology_Compatibility.csv,KEPT,Retained evidence or reproduction input
+sections_8_15_and_14_1/Codelist_Completeness.csv,05_standards/Codelist_Completeness.csv,KEPT,Retained evidence or reproduction input
+sections_8_15_and_14_1/Completed_Core_Function_Coverage.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+sections_8_15_and_14_1/Controlled_Term_Traceability.csv,05_standards/Controlled_Term_Traceability.csv,KEPT,Retained evidence or reproduction input
+sections_8_15_and_14_1/Extended_Unit_Test_Execution_Log.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+sections_8_15_and_14_1/Extended_Unit_Test_Plan.csv,04_tests/Extended_Unit_Test_Plan.csv,KEPT,Retained evidence or reproduction input
+sections_8_15_and_14_1/Extended_Unit_Test_Results.csv,04_tests/Extended_Unit_Test_Results.csv,KEPT,Retained evidence or reproduction input
+sections_8_15_and_14_1/File_SHA256.csv,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+sections_8_15_and_14_1/Final_Verification.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+sections_8_15_and_14_1/Function_By_Category_Coverage.csv,04_tests/Function_By_Category_Coverage.csv,KEPT,Retained evidence or reproduction input
+sections_8_15_and_14_1/Laboratory_Code_Name_Mappings.csv,05_standards/Laboratory_Code_Name_Mappings.csv,KEPT,Retained evidence or reproduction input
+sections_8_15_and_14_1/Metadata_Audit_Summary.json,05_standards/Metadata_Audit_Summary.json,KEPT,Retained evidence or reproduction input
+sections_8_15_and_14_1/Official_Source_Provenance.csv,05_standards/Official_Source_Provenance.csv,KEPT,Retained evidence or reproduction input
+sections_8_15_and_14_1/Outline_Selected_Scope_Verification.csv,05_standards/Outline_Selected_Scope_Verification.csv,KEPT,Retained evidence or reproduction input
+sections_8_15_and_14_1/Reference_Data_Compatibility_Assessment.csv,05_standards/Reference_Data_Compatibility_Assessment.csv,KEPT,Retained evidence or reproduction input
+sections_8_15_and_14_1/Rule_Stability_And_Change_Control.csv,05_standards/Rule_Stability_And_Change_Control.csv,KEPT,Retained evidence or reproduction input
+sections_8_15_and_14_1/Runner_Fix_And_Resolution_zh.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+sections_8_15_and_14_1/SDTMIG_Metadata_Verification.csv,05_standards/SDTMIG_Metadata_Verification.csv,KEPT,Retained evidence or reproduction input
+sections_8_15_and_14_1/START_HERE_zh.txt,,OMITTED_REDUNDANT_VIEW,"Covered by canonical evidence, QC_Report.xlsx or reproducible workflow; original archived"
+sections_8_15_and_14_1/Source_And_Reference_Fingerprints.csv,05_standards/Source_And_Reference_Fingerprints.csv,KEPT,Retained evidence or reproduction input
+sections_8_15_and_14_1/Unit_Requirement_Scope.csv,05_standards/Unit_Requirement_Scope.csv,KEPT,Retained evidence or reproduction input
+sections_8_15_and_14_1/Variable_CT_Bindings.csv,05_standards/Variable_CT_Bindings.csv,KEPT,Retained evidence or reproduction input
+sections_8_15_and_14_1/history_before_runner_fix/01_extended_unit_tests_before_fix.R.txt,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+sections_8_15_and_14_1/history_before_runner_fix/14_1_status.txt,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+sections_8_15_and_14_1/history_before_runner_fix/ERROR.txt,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+sections_8_15_and_14_1/history_before_runner_fix/Extended_Unit_Test_Results.csv,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+sections_8_15_and_14_1/history_before_runner_fix/START_HERE_zh.txt,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+sections_8_15_and_14_1/sessionInfo.txt,04_tests/original_sessionInfo.txt,KEPT,Retained evidence or reproduction input
+sections_8_15_and_14_1/test_exports/empty_report.csv,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+sections_8_15_and_14_1/test_exports/empty_report.xlsx,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+sections_8_15_and_14_1/test_exports/header_only.csv,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+sections_8_15_and_14_1/test_exports/known_issue_report.csv,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+sections_8_15_and_14_1/test_exports/known_issues.csv,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+sections_8_15_and_14_1/test_exports/malformed.csv,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+sections_8_15_and_14_1/test_exports/multi_report.csv,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+sections_8_15_and_14_1/test_exports/multi_report.xlsx,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+sections_8_15_and_14_1/test_exports/multiple_issues.csv,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+sections_8_15_and_14_1/test_exports/quoted report.csv,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+sections_8_15_and_14_1/test_exports/quoted report.xlsx,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+sections_8_15_and_14_1/test_exports/utf8.csv,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+sections_8_15_and_14_1/test_exports/valid.csv,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged
+sections_8_15_and_14_1/test_exports/valid_report.csv,,ARCHIVE_ONLY,Development history or regenerated test exports; original full archive retained unchanged

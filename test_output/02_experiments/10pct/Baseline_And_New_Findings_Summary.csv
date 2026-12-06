@@ -1,0 +1,4 @@
+"domain","reference_flags","corrupted_flags","new_flags","expected_injected_findings"
+"DM",0,116,116,116
+"AE",637,802,165,165
+"LB",20023,26280,6257,6257

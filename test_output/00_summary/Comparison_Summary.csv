@@ -1,0 +1,6 @@
+﻿scenario,reporting_unit,modified_original_rows,cell_edits,expected_findings,TP,FP,FN,precision,recall,f1,actual_injected_rule_templates,baseline_findings,all_QC_findings,test_cases_or_groups_passed,seed,notes
+5% main,finding,3054,3628,3170,3170,0,0,1,1,1,21,20660,23830,133,20261205,"Main per-domain original-row rate; different seeds and error mixtures, not a paired causal rate comparison."
+10% main,finding,6108,7332,6538,6538,0,0,1,1,1,25,20660,27198,133,2026120510,"Main per-domain original-row rate; different seeds and error mixtures, not a paired causal rate comparison."
+GEN01_DROP_REQUIRED_COLUMN,column,,,1,1,0,0,1,1,1,1,20660,20661,,,Separate full-source-derived scenario outside main 10% denominator; negative-control metrics NA.
+LB02_NOT_DONE_WITH_RESULT,record,,,1,1,0,0,1,1,1,1,20660,20661,,,Separate full-source-derived scenario outside main 10% denominator; negative-control metrics NA.
+VALID_AGE_CHANGE_NEGATIVE_CONTROL,record,,,0,0,0,0,,,,0,20660,20660,,,Separate full-source-derived scenario outside main 10% denominator; negative-control metrics NA.

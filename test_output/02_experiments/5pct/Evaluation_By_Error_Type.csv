@@ -1,0 +1,9 @@
+"issue_type","n_true_positive","n_false_positive","n_false_negative","precision","recall","f1"
+"RANGE",195,0,0,1,1,1
+"TERMINOLOGY",391,0,0,1,1,1
+"DATE",209,0,0,1,1,1
+"MISSING",767,0,0,1,1,1
+"STRUCTURE",374,0,0,1,1,1
+"CROSS_DOMAIN",380,0,0,1,1,1
+"DUPLICATE",108,0,0,1,1,1
+"CONSISTENCY",746,0,0,1,1,1

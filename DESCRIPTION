@@ -1,11 +1,18 @@
 Package: CTdataQCrPackage
-Title: What the Package Does (One Line, Title Case)
+Title: Clinical Trial Data Quality Control for SDTM Datasets
 Version: 0.0.0.9000
 Authors@R: c(
     person("Jiahe", "Tian", email = "jiahetian.gwu@gmail.com", role = c("aut", "cre")),
     person("Feiran", "Zhang", role = "aut")
     )
-Description: What the package does (one paragraph).
+Description: Facilitates automated quality control of clinical trial datasets
+    structured according to selected Clinical Data Interchange Standards
+    Consortium (CDISC) Study Data Tabulation Model (SDTM) specifications.
+    Implements 27 rule templates for Demographics (DM), Adverse Events (AE),
+    and Laboratory Test Results (LB), covering structure, missing values,
+    duplicates, controlled terminology, sequence numbers, dates, and
+    within-domain and cross-domain consistency. Checks can be run from R or
+    through an interactive 'shiny' dashboard.
 License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
     license
 Encoding: UTF-8
@@ -13,6 +20,9 @@ Imports:
     jsonlite,
     readr (>= 2.0.0)
 Suggests:
+    bslib (>= 0.6.0),
+    DT,
+    ggplot2,
     shiny,
     writexl
 Roxygen: list(markdown = TRUE)

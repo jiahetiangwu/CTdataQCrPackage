@@ -1,0 +1,6 @@
+"operation","domain","row_id","variable","original_value","prepared_value","purpose"
+"add_optional_column","LB",,"LBSTAT","<COLUMN ABSENT>","Default missing for all rows","Create an explicit applicable, passing NOT DONE control; excluded from main 10% denominator"
+"set_control_value","LB",142,"LBSTAT","<MISSING>","NOT DONE","Create an explicit applicable, passing NOT DONE control; excluded from main 10% denominator"
+"set_control_value","LB",142,"LBORRES","85","<MISSING>","Create an explicit applicable, passing NOT DONE control; excluded from main 10% denominator"
+"set_control_value","LB",142,"LBSTRESC","4.71835","<MISSING>","Create an explicit applicable, passing NOT DONE control; excluded from main 10% denominator"
+"set_control_value","LB",142,"LBSTRESN","4.71835","<MISSING>","Create an explicit applicable, passing NOT DONE control; excluded from main 10% denominator"

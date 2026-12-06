@@ -1,0 +1,18 @@
+﻿domain,variable,official_SDTMIG_ct_cell,package_codelist,expected_codelist,package_variable_subset,expected_variable_subset,extensible,status,basis
+DM,AGEU,( AGEU ),AGEU,AGEU,,,FALSE,MATCH,SDTMIG domain row plus project outline8.3.5/8.4.8/8.5 (subset and matching policy); CT20191220 codelist header
+DM,SEX,( SEX ),SEX,SEX,,,FALSE,MATCH,SDTMIG domain row plus project outline8.3.5/8.4.8/8.5 (subset and matching policy); CT20191220 codelist header
+DM,RACE,( RACE ),RACE,RACE,,,FALSE,MATCH,SDTMIG domain row plus project outline8.3.5/8.4.8/8.5 (subset and matching policy); CT20191220 codelist header
+AE,AESEV,( AESEV ),AESEV,AESEV,,,FALSE,MATCH,SDTMIG domain row plus project outline8.3.5/8.4.8/8.5 (subset and matching policy); CT20191220 codelist header
+AE,AESER,( NY ),NY,NY,Y|N,Y|N,FALSE,MATCH,SDTMIG domain row plus project outline8.3.5/8.4.8/8.5 (subset and matching policy); CT20191220 codelist header
+AE,AEOUT,( OUT ),OUT,OUT,,,FALSE,MATCH,SDTMIG domain row plus project outline8.3.5/8.4.8/8.5 (subset and matching policy); CT20191220 codelist header
+AE,AESCONG,( NY ),NY,NY,Y|N,Y|N,FALSE,MATCH,SDTMIG domain row plus project outline8.3.5/8.4.8/8.5 (subset and matching policy); CT20191220 codelist header
+AE,AESDISAB,( NY ),NY,NY,Y|N,Y|N,FALSE,MATCH,SDTMIG domain row plus project outline8.3.5/8.4.8/8.5 (subset and matching policy); CT20191220 codelist header
+AE,AESDTH,( NY ),NY,NY,Y|N,Y|N,FALSE,MATCH,SDTMIG domain row plus project outline8.3.5/8.4.8/8.5 (subset and matching policy); CT20191220 codelist header
+AE,AESHOSP,( NY ),NY,NY,Y|N,Y|N,FALSE,MATCH,SDTMIG domain row plus project outline8.3.5/8.4.8/8.5 (subset and matching policy); CT20191220 codelist header
+AE,AESLIFE,( NY ),NY,NY,Y|N,Y|N,FALSE,MATCH,SDTMIG domain row plus project outline8.3.5/8.4.8/8.5 (subset and matching policy); CT20191220 codelist header
+AE,AESMIE,( NY ),NY,NY,Y|N,Y|N,FALSE,MATCH,SDTMIG domain row plus project outline8.3.5/8.4.8/8.5 (subset and matching policy); CT20191220 codelist header
+LB,LBTESTCD,( LBTESTCD ),LBTESTCD,LBTESTCD,,,TRUE,MATCH,SDTMIG domain row plus project outline8.3.5/8.4.8/8.5 (subset and matching policy); CT20191220 codelist header
+LB,LBSTRESU,( UNIT ),UNIT,UNIT,,,TRUE,MATCH,SDTMIG domain row plus project outline8.3.5/8.4.8/8.5 (subset and matching policy); CT20191220 codelist header
+LB,LBNRIND,( NRIND ),NRIND,NRIND,,,TRUE,MATCH,SDTMIG domain row plus project outline8.3.5/8.4.8/8.5 (subset and matching policy); CT20191220 codelist header
+LB,LBSTAT,( ND ),ND,ND,,,FALSE,MATCH,SDTMIG domain row plus project outline8.3.5/8.4.8/8.5 (subset and matching policy); CT20191220 codelist header
+LB,LBDRVFL,( NY ),NY,NY,Y,Y,FALSE,MATCH,SDTMIG domain row plus project outline8.3.5/8.4.8/8.5 (subset and matching policy); CT20191220 codelist header
