@@ -1,0 +1,4 @@
+"scenario_id","control_target_check","expected_baseline_overlap","original_flags_unchanged","input_values_preserved","csv_roundtrip","repeat_identical","status"
+"GEN01_DROP_REQUIRED_COLUMN","PASS",0,TRUE,TRUE,TRUE,TRUE,"PASS"
+"LB02_NOT_DONE_WITH_RESULT","PASS",0,TRUE,TRUE,TRUE,TRUE,"PASS"
+"VALID_AGE_CHANGE_NEGATIVE_CONTROL","PASS",0,TRUE,TRUE,TRUE,TRUE,"PASS"

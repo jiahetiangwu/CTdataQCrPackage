@@ -1,0 +1,473 @@
+精简包路径说明：本表保留原完整包的证据名称，当前位置及可重新生成的项目见根目录FILE_MAP.csv；省略的是重复副本/展示/中间对象，不改变原审计结论。
+
+按照原始outline逐项核对：8.15及14.1完成后的更新版
+
+原outline未修改，SHA256 b5fe6ca2b9363d27a4e1f41a3c512ac490178630af84746ff5cb186460ee7c17。
+8.15：已完成固定标准核验、来源追踪及参考数据兼容性说明；14.1：137个新增用例、112个函数/类别覆盖格全部通过。
+旧运行器错误已修复，失败证据在sections_8_15_and_14_1/history_before_runner_fix；当前状态PASS。
+原5%/10%数据和评分结果保持不变。5%实际注入21/27，10%主25/27加两个独立正补充达到27/27。
+先前每轮133项/组与本次137项新增用例分开记录，不把重复运行误作新增设计。
+
+已就绪：注入/评价、详细QC与汇总、可复现5%/10%结果、规则与接口测试、8.15标准审计和测试文档。
+仍未全部完成：1%和多seed研究、完整package README/vignette/License等发布整理、正式cross-review/GitHub整合及最终演示；baseline同键排除已知限制仍未改源码。
+Dashboard按用户暂缓；自动修复/插补/删除原记录被3.2排除。不得把逐条临床判定全部20660报警或穷尽所有输入组合作为8.15/14.1的额外硬性要求。
+完整标准审计为原实验后补工作，原先注入前已独立核对目标前提与保留baseline；不倒称原时间链已有完整审计。
+第14.3/17节的完整package文档仍部分完成，因此不能宣称四项deliverables全部结束或整个项目正式ready。
+
+状态：SATISFIED_FOR_TEST_SCOPE=列明测试范围内完成；PARTIAL=部分完成；DEFERRED_BY_USER=用户暂缓；NOT_PERFORMED_THIS_PHASE=本轮未实施；INFORMATIONAL_NOT_ACCEPTANCE_TASK=说明性内容。
+
+
+1. Section 1 / 1.1 — Package identity and release metadata
+状态：PARTIAL
+现状：现有 package 已安装并用于测试，27 规则及17个导出接口存在。
+剩余/边界：Title、Description、License 仍是模板；尚非正式发布状态。
+证据：package_source/DESCRIPTION; package_source/NAMESPACE
+归属：Joint: collaborator implementation + our validation
+
+2. Section 2.1 — Core QC, reporting, and evaluation objectives
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：已运行 DM/AE/LB 检测、报告与独立注入预期评分。
+剩余/边界：本轮结果限定于列明场景，不作总体准确率或监管验证声明。
+证据：validation_5pct_v2_nonoverlap; validation_10pct_v3_nonoverlap
+归属：Joint: collaborator implementation + our validation
+
+3. Section 2.1 / 3.1 / 11 — Interactive dashboard objective
+状态：DEFERRED_BY_USER
+现状：collaborator 已有 launch_app() 实现，本轮按用户要求不开发、不运行 dashboard。
+剩余/边界：后续若恢复该范围，需完成 UI 功能和端到端验收。
+证据：package_source/R/launch_app.R
+归属：Collaborator implementation; user-deferred validation
+
+4. Section 2.2 — Reproducibility, modularity and comprehensive documentation
+状态：PARTIAL
+现状：新增固定数据、seed、复现脚本、测试和可读说明；使用现有模块化函数。
+剩余/边界：完整 package README、vignette、发布文档和跨人员复核仍需补充。
+证据：RUN_ALL.R; README_zh.txt; sessionInfo.txt
+归属：Joint: collaborator implementation + our validation
+
+5. Section 2.3 — Target-user description (informational)
+状态：INFORMATIONAL_NOT_ACCEPTANCE_TASK
+现状：本节列出目标用户，不规定必须开展用户可用性研究；本轮提供程序化测试说明。
+剩余/边界：无需把未做用户研究列为outline缺口；Dashboard验收按用户要求暂缓。
+证据：Original outline Section2.3; README_zh.txt
+归属：Informational outline context
+
+6. Section 3.1 — CSV-based DM/AE/LB, within-domain and cross-domain QC
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：三个域及七种域组合、跨域键和 study ID 场景已测试，输出可导出。
+剩余/边界：其他域和额外格式不是首版必需任务。
+证据：03_rule_tests.R; QC_Report.xlsx
+归属：Joint: collaborator implementation + our validation
+
+7. Section 3.2 — Respect exclusions and preserve source data
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：原始快照不变，QC 输入执行前后不变，无自动修复、插补、删记录或 ADaM 验证。
+剩余/边界：自动修复被 outline 明确排除，不应列为尚未完成的交付要求。
+证据：reference_native.rds; Final_Verification.txt
+归属：Joint: collaborator implementation + our validation
+
+8. Section 4.1 — Selected domains and supported combinations
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：DM、AE、LB 实际数据及所有七种组合有执行证据。
+剩余/边界：不推广为其他 SDTM 域已验证。
+证据：Unit_And_Integration_Test_Results.csv
+归属：Joint: collaborator implementation + our validation
+
+9. Section 4.2 / 8.5 — Selected variables and supporting fields
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：5% 覆盖21规则；10% 主数据25规则，加 GEN01/LB02 源数据派生补充场景覆盖27规则。
+剩余/边界：并非每个变量的每一种组合均穷尽；LBSTAT 控制准备单独记录，不混入10%分母。
+证据：Rule_Injection_Coverage_27.csv; Control_Preparation_Log.csv
+归属：Joint: collaborator implementation + our validation
+
+10. Section 4.3 / 8.1 — Pinned SDTM and terminology standards
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：已独立对照官方SDTMIG3.3/SDTM1.7及CT2019-12-20，核对当前package metadata、摘录术语与适用范围，结果一致。
+剩余/边界：结论限当前选定域与metadata；不声称完整监管级验证或源数据天然符合此profile。
+证据：sections_8_15_and_14_1/Official_Source_Provenance.csv; SDTMIG_Metadata_Verification.csv; Codelist_Completeness.csv
+归属：Joint: collaborator implementation + our validation
+
+11. Section 5.1 — Reference-data source and provenance
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：使用 pharmaversesdtm1.6.0 公共 CDISCPILOT01 示例，固定原生快照并记录版本、来源、校验和。
+剩余/边界：项目软件 License 仍应由作者确定，与示例数据来源记录是两件事。
+证据：reference_native.rds; README_zh.txt; manifest.json
+归属：Joint: collaborator implementation + our validation
+
+12. Section 5.2 — Independent baseline quality assessment
+状态：PARTIAL
+现状：原注入前保留baseline并独立核对目标前提；本轮补充官方标准对照和全部报警类别兼容性说明。
+剩余/边界：最初注入前的独立评估主要针对目标前提，完整标准兼容性审计为本轮后补；不倒称此前已完成，也不要求逐条临床裁定20660条。
+证据：Reference_Prerequisite_Audit.csv; sections_8_15_and_14_1/Reference_Data_Compatibility_Assessment.csv
+归属：Joint: collaborator implementation + our validation
+
+13. Section 5.3 — Artificial corruptions matching the rules
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：缺失、完整重复、重复键、术语、数值、日期、时序、跨域、列缺失等有明确注入。
+剩余/边界：GEN01 与 LB02 在单独源数据派生场景执行；与10%行级修改率分开报告。
+证据：EXACT_CHANGES.txt; supplementary_scenarios
+归属：Joint: collaborator implementation + our validation
+
+14. Section 5.4 — Separate change, truth and stable-location logs
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：修改日志与规则违反预期分开，保存原值、新值、稳定ID、原始行映射和间接受影响记录。
+剩余/边界：原始baseline已保留并有独立兼容性分类；不把临床裁定当作本轮必需交付。
+证据：change_log.csv; ground_truth_injected.csv; row_mapping.csv
+归属：Joint: collaborator implementation + our validation
+
+15. Section 6.1 — Standardized import_sdtm()
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：复用 collaborator 导入函数，验证字符导入、前导零、空白、字面NA、CSV异常及重读。
+剩余/边界：无 XPT/Excel 导入，不是 CSV 首版缺陷。
+证据：package_source/R/import_sdtm.R; tests/import-and-missing.R
+归属：Joint: collaborator implementation + our validation
+
+16. Section 6.2 — Six reusable primary QC functions
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：现有六个通用函数通过基本规则用例及实际数据注入。
+剩余/边界：新增测试尚未通过 PR 集成至源码测试目录。
+证据：03_rule_tests.R; Rule_Test_Coverage.csv
+归属：Joint: collaborator implementation + our validation
+
+17. Section 6.3 — Domain-level DM/AE/LB QC
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：现有三个域函数执行，并覆盖 DM01-03、AE01-04、LB01-07。
+剩余/边界：不代表任何临床解释或特殊检验规则已穷尽。
+证据：Rule_Injection_Coverage_27.csv
+归属：Joint: collaborator implementation + our validation
+
+18. Section 6.4 — Cross-domain subject/study QC
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：CD01、CD02、CD03 注入与缺DM/域组合条件已测试。
+剩余/边界：更复杂依赖额外协议/域的检查属于当前排除范围。
+证据：03_rule_tests.R; Evaluation_by_rule.csv
+归属：Joint: collaborator implementation + our validation
+
+19. Section 6.5 — Integration, summaries and CSV/Excel export
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：现有 run_qc、summarize_qc、generate_qc_report 已实际执行并核对保存内容。
+剩余/边界：Dashboard 下载路径未纳入本轮验收。
+证据：QC_Report.xlsx; QC_Summary_*.csv; Final_Verification.txt
+归属：Joint: collaborator implementation + our validation
+
+20. Section 6.6 / 7.11 — Dashboard backend interface
+状态：DEFERRED_BY_USER
+现状：代码存在；本轮只验证 console/report 接口。
+剩余/边界：未开展上传、交互、下载以及 console 与 dashboard 的一致性验收。
+证据：package_source/R/launch_app.R
+归属：Explicitly excluded from this testing phase
+
+21. Section 6.7 — Supplementary injection/evaluation functions
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：复用 inject_errors/evaluate_qc，新增独立预期、无重叠审计、场景和复现脚本。
+剩余/边界：重叠 baseline 的已知限制未修改源码；本轮通过设计避免。
+证据：inject_10pct.R; ground_truth_helpers.R; 02_evaluate.R; RUN_ALL.R
+归属：Existing package helpers; our supplementary workflows
+
+22. Section 6.8 / 9.9 / 15 — Division of work and mock-object workflow
+状态：PARTIAL
+现状：本轮按用户收窄的四项交付承担测试、数据和评价工作；直接使用已有真实引擎。
+剩余/边界：outline 的责任表和 TBD 需双方更新；引擎已可用，无需补做早期 mock 才能完成本轮。
+证据：README_zh.txt; original outline Sections6.8,9.9,15
+归属：Joint: collaborator implementation + our validation
+
+23. Section 7.1 — Input contracts and seven domain configurations
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：支持的 CSV/数据框路径和所有域组合已执行，异常 CSV 有现有测试。
+剩余/边界：14.1新增137项已覆盖各核心接口七类情景；更多未列组合属后续扩展，不将穷尽所有输入作为本轮必需验收。
+证据：03_rule_tests.R; existing import tests
+归属：Joint: collaborator implementation + our validation
+
+24. Section 7.2 / 7.3 — Individual outputs and 13-column issues
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：issues/checks 结构、类型、行号、规则、严重程度和多变量顺序有用例及导出核验。
+剩余/边界：覆盖限定于已记录用例。
+证据：03_rule_tests.R; Expected_Findings_And_Detection.csv
+归属：Joint: collaborator implementation + our validation
+
+25. Section 7.4 — Four check statuses and eligibility counts
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：PASS/FAIL/SKIPPED/NOT_APPLICABLE、跳过原因及 n_issues 的NA约定有测试。
+剩余/边界：不把未执行或无适用记录解释为通过。
+证据：QC_Check_Status.csv; Rule_Test_Coverage.csv
+归属：Joint: collaborator implementation + our validation
+
+26. Section 7.5 / 7.6 — Integrated object and six summaries
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：四个组件和六类汇总已输出，计数与详细发现核对。
+剩余/边界：无 UI 汇总一致性结论。
+证据：QC_Summary_*.csv; Final_Verification.txt
+归属：Joint: collaborator implementation + our validation
+
+27. Section 7.7 — Issue/record/subject counting conventions
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：独立核对行级与列级计数、受影响记录/可识别主体和比例，不重复累计 worksheet 视图。
+剩余/边界：被损坏ID造成的新主体标签不等于真实新增患者，按 outline 约定解释。
+证据：Final_Verification.txt; QC_Summary_overall.csv
+归属：Joint: collaborator implementation + our validation
+
+28. Section 7.8 — Version, dataset and runtime metadata
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：记录 package/rule版本、提交、域维度、时间戳、runtime 和 sessionInfo。
+剩余/边界：跨机器时间与runtime不要求相同。
+证据：sessionInfo.txt; Execution_Runtime.csv; manifest.json
+归属：Joint: collaborator implementation + our validation
+
+29. Section 7.9 / 7.10 — Reporting function contracts
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：CSV含13列issue；Excel含约定15类页；返回路径及关键内容核验。
+剩余/边界：没有额外声称 HTML 报告或任意外部格式。
+证据：QC_Report.xlsx; 03_rule_tests.R
+归属：Joint: collaborator implementation + our validation
+
+30. Section 7.12 — Evaluation matching and reporting units
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：采用规则/域/变量/稳定行映射；GEN01列级与其他记录级预期分开；issue_id不用于GT匹配。
+剩余/边界：重叠 baseline 的处理边界仍须在未来修改前明确。
+证据：02_evaluate.R; 05_supplementary_scenarios.R
+归属：Joint: collaborator implementation + our validation
+
+31. Section 7.13 — Design principles, source preservation and reuse
+状态：PARTIAL
+现状：核心 console 约定、只报告不改源数据、前提不满足跳过已验证。
+剩余/边界：Dashboard 一致性和全部扩展条件未验收。
+证据：Final_Verification.txt; QC_Check_Status.csv
+归属：Joint: collaborator implementation + our validation
+
+32. Section 8.1 / 8.15 — Pinned standard reconciliation and compatibility audit
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：133个变量、4862条术语、11个术语表、17个绑定、2046组检验映射和50个范围条目对照一致；完成参考数据兼容性说明及变更控制记录。
+剩余/边界：无本轮标准审计缺口；临床裁定和正式联合发布不属于本次审计完成声明。规则改变前仍须按outline告知双方。
+证据：sections_8_15_and_14_1/8_15_Standards_And_Compatibility_zh.txt; Official_Source_Provenance.csv; Reference_Data_Compatibility_Assessment.csv
+归属：Joint: collaborator implementation + our validation
+
+33. Section 8.2 — 27-rule inventory
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：字典含27模板；实际注入套件覆盖27/27，单位测试27/27；5%主数据仅21/27明确保留。
+剩余/边界：不把规则覆盖率与检测precision混为一谈。
+证据：Rule_Injection_Coverage_27.csv; Rule_Test_Coverage.csv
+归属：Joint: collaborator implementation + our validation
+
+34. Section 8.3 — Missingness, types, terminology and reporting conventions
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：NA/空白/字面NA、有限数值、大小写/空格、扩展术语和所有重复成员等有测试。
+剩余/边界：不做完整ISO/SDTM监管验证。
+证据：existing primary/import tests; 03_rule_tests.R
+归属：Joint: collaborator implementation + our validation
+
+35. Section 8.4 — GEN01-GEN10 rule tests and injections
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：全部主规则有独立基本用例和实际注入；GEN01在单独列级场景执行。
+剩余/边界：更多异常参数组合可继续扩充。
+证据：Rule_Injection_Coverage_27.csv; supplementary_scenarios/GEN01_DROP_REQUIRED_COLUMN
+归属：Joint: collaborator implementation + our validation
+
+36. Section 8.5 — Domain metadata correctness
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：全部133个变量metadata的published core、type、label、role与官方表一致；outline50个字段的46个验证/4个支持范围及effective core开关核对一致。
+剩余/边界：未改变选定验证范围，不扩展为所有域或所有SDTM业务规则已验证。
+证据：sections_8_15_and_14_1/SDTMIG_Metadata_Verification.csv; Outline_Selected_Scope_Verification.csv
+归属：Joint: collaborator implementation + our validation
+
+37. Section 8.6 — DM01-DM03
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：含年龄/单位及所有年龄单位上下界；10%新增 ARM 映射矛盾并计入所有受影响成员。
+剩余/边界：阈值为项目定义，不作临床判断。
+证据：ground_truth_injected.csv; Rule_Test_Coverage.csv
+归属：Joint: collaborator implementation + our validation
+
+38. Section 8.7 — AE01-AE04
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：10%新增严重性矛盾及不同有效序号的潜在重复事件，与完全重复/重复键区分。
+剩余/边界：不做MedDRA编码正确性或确认事件应删改的临床裁定。
+证据：expected_target_findings.csv; Rule_Injection_Coverage_27.csv
+归属：Joint: collaborator implementation + our validation
+
+39. Section 8.8 — LB01-LB07
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：含映射、结果、范围、单位；LB02使用记录完整准备过程的适用通过控制，再注入结果。
+剩余/边界：源LB缺LBSTAT；准备数据与实际原始数据明确区分，不隐含其原先通过LB02。
+证据：supplementary_scenarios/LB02_NOT_DONE_WITH_RESULT/Control_Preparation_Log.csv
+归属：Joint: collaborator implementation + our validation
+
+40. Section 8.9 — CD01-CD03 and applicability
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：外来主体、错误study以及缺DM/缺域情景有测试和注入。
+剩余/边界：不扩展到额外协议域。
+证据：Evaluation_by_rule.csv; 03_rule_tests.R
+归属：Joint: collaborator implementation + our validation
+
+41. Section 8.10 — Dependencies and overlapping-rule handling
+状态：PARTIAL
+现状：测试并记录数值/日期/范围/结果前提、重复键与潜在事件排除及多规则共存。
+剩余/边界：既有baseline同键排除会隐藏变化的finding的限制仍未修复；新增测试避免该重叠。
+证据：03_rule_tests.R; Nonoverlap_Validation.csv; prior V1 evidence
+归属：Joint: collaborator implementation + our validation
+
+42. Section 8.11 — Severity and execution status
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：匹配预期时另核对issue_type、severity，WARNING也可导致check FAIL。
+剩余/边界：不解释为官方监管严重度等级。
+证据：Expected_Findings_And_Detection.csv; QC_Check_Status.csv
+归属：Joint: collaborator implementation + our validation
+
+43. Section 8.12 — Central rule dictionary and metadata tables
+状态：PARTIAL
+现状：字典27条可导出；相关metadata与11个完整固定版术语表已独立核对，未改动规则标识或政策。
+剩余/边界：共同维护和正式发布审核仍需双方开展；官方来源核验已在8.15完成。
+证据：package_source/inst/extdata; sections_8_15_and_14_1/Codelist_Completeness.csv; Rule_Stability_And_Change_Control.csv
+归属：Joint: collaborator implementation + our validation
+
+44. Section 8.13 — Minimum reproducible rule tests
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：27规则各有有效/无效/缺前提或空数据用例，加40个边界依赖；共133测试用例/组。
+剩余/边界：不宣称对每条规则所有变量、日期形式和API异常均穷尽。
+证据：03_rule_tests.R; Unit_And_Integration_Test_Results.csv
+归属：Joint: collaborator implementation + our validation
+
+45. Section 8.14 — Ground truth is violations, not edited cells
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：预期在新数据QC前冻结，完整重复含GEN05和GEN06双组；ARM及其他间接成员单独记录。
+剩余/边界：原始数据既有报警的临床真伪仍待独立裁定。
+证据：Ground_Truth_Injected_Findings.csv; Ground_Truth_Additional_Interactions.csv
+归属：Joint: collaborator implementation + our validation
+
+46. Section 9.1-9.6 — Complete console workflow and reporting
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：导入→域/跨域→整合→六类汇总→CSV/Excel已执行，保存后内容逐值核验。
+剩余/边界：UI上传/浏览/下载另属暂缓范围。
+证据：RUN_ALL.R; QC_Report.xlsx; Final_Verification.txt
+归属：Joint: collaborator implementation + our validation
+
+47. Section 9.7 — Dashboard workflow
+状态：DEFERRED_BY_USER
+现状：本轮未运行或扩展 dashboard。
+剩余/边界：上传、交互筛选、展示和下载与console一致性待专项验收。
+证据：package_source/R/launch_app.R
+归属：User-deferred
+
+48. Section 9.8 — Full data-preparation/evaluation workflow
+状态：PARTIAL
+现状：固定数据、注入、独立预期、QC、匹配和评分均完成；现已补齐标准兼容性与核心接口分类测试。
+剩余/边界：完整标准审计是原实验后补记录；未来复现可先运行8.15核验。临床裁定与自动修复不属该工作流。
+证据：README_zh.txt; Reference_Prerequisite_Audit.csv
+归属：Joint: collaborator implementation + our validation
+
+49. Section 9.10 — Workflow design principles
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：核心路径统一导入/检测/汇总/导出，输入保留，旧发现独立隔离，已给可追踪日志。
+剩余/边界：Dashboard相关原则另待验证。
+证据：Nonoverlap_Validation.csv; Classified_QC_Findings.csv
+归属：Joint: collaborator implementation + our validation
+
+50. Section 10.1 / 10.2 — Detection evaluation and matching framework
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：固定5%、10%及补充场景均按独立预期匹配，另用手工算例核验评分。
+剩余/边界：不能外推为所有真实错误上的总体性能。
+证据：Evaluation_overall.csv; Evaluator_Tests.txt
+归属：Joint: collaborator implementation + our validation
+
+51. Section 10.3 — TP/FP/FN, precision, recall, F1 and subgroups
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：按域、规则、错误类型、注入与检测规模、runtime输出；非适用指标保留NA。
+剩余/边界：不人为给零分母负对照定义100%precision或recall。
+证据：Evaluation_*.csv; Supplementary_Scenario_Results.csv
+归属：Joint: collaborator implementation + our validation
+
+52. Section 10.4 — 0%, 1%, 5%, 10% scenarios and repetitions
+状态：PARTIAL
+现状：原始0% reference已运行，5%和10%已评估，合法值变化负对照区分改变与规则违反。
+剩余/边界：1%尚未执行；尚无跨seed多重复稳健性研究，固定seed重跑仅验证确定性。
+证据：Reference_Summary.csv; RESULTS_zh.txt; Supplementary_Scenario_Results.csv
+归属：Joint: collaborator implementation + our validation
+
+53. Section 10.5 — Reproducibility requirements
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：固定seed、原始快照、每次修改、GT/映射、依赖/版本、可运行脚本、注入与QC重跑证据齐备。
+剩余/边界：显示用workbook不替代R脚本的底层计算与证据。
+证据：RUN_ALL.R; file_checksums.csv; QC_Reproducibility_Runs.csv
+归属：Joint: collaborator implementation + our validation
+
+54. Section 11.1-11.4 — Dashboard development and acceptance
+状态：DEFERRED_BY_USER
+现状：已有collaborator基础实现；本轮用户明确要求暂缓。
+剩余/边界：完整UI需求、可用性、前后端一致性未验收；在线部署与performance tab本来就是可选。
+证据：package_source/R/launch_app.R
+归属：User-deferred; no dashboard actions in this phase
+
+55. Section 12 — Dependency selection and separation
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：使用package现有readr/jsonlite，writexl导出、readxl仅作测试，依赖和环境有记录。
+剩余/边界：清单是拟议项，并不要求安装未使用的dplyr/haven/testthat等。
+证据：package_source/DESCRIPTION; sessionInfo.txt; README_zh.txt
+归属：Joint: collaborator implementation + our validation
+
+56. Section 13 — Package/evaluation directory structure
+状态：PARTIAL
+现状：package有R/man/inst/tests；evaluation脚本按允许的开发期独立目录交付。
+剩余/边界：新增测试与文档尚未合入package/仓库；README、NEWS、vignette未见；不要求目录名逐字相同。
+证据：package_source; validation_10pct_v3_nonoverlap
+归属：Joint: collaborator implementation + our validation
+
+57. Section 14.1 — Unit test breadth
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：新增137个用例全部通过；14个非dashboard核心接口及2个helper各覆盖七类情景，112格全PASS；修复运行器变量污染后完整重跑成功。
+剩余/边界：dashboard按用户暂缓；无需穷尽所有可能输入组合。本结论限已列明的接口与情景。
+证据：sections_8_15_and_14_1/Extended_Unit_Test_Results.csv; Function_By_Category_Coverage.csv; 14_1_Testing_And_Reproduction_zh.txt
+归属：Joint: collaborator implementation + our validation
+
+58. Section 14.2 — Integration testing
+状态：PARTIAL
+现状：七组合、整合计数、报告保存内容、输入不变均验证。
+剩余/边界：Dashboard与console一致性、上传后数据保留未作本轮验收。
+证据：Unit_And_Integration_Test_Results.csv; Final_Verification.txt
+归属：Joint: collaborator implementation + our validation
+
+59. Section 14.3 — Package and workflow documentation
+状态：PARTIAL
+现状：collaborator已有roxygen/man；我们提供测试/数据/复现/限制说明和可读结果。
+剩余/边界：完整package README、安装指南集成、vignette及dashboard用户指南仍未完成或未验收。
+证据：package_source/man; README_zh.txt; RESULTS_zh.txt
+归属：Joint: collaborator implementation + our validation
+
+60. Section 16 — GitHub issues, projects, branches, PR and cross-review
+状态：NOT_PERFORMED_THIS_PHASE
+现状：本地源码提交已固定，所有新工作独立交付，未改collaborator源码。
+剩余/边界：本轮未建Issues/Projects/PR、未推送或合并、未完成人员间正式交叉review；远端状态未核查。
+证据：SOURCE_SHA256.json; manifests
+归属：Not authorized or performed as external collaboration work
+
+61. Section 17 — Four agreed testing deliverables
+状态：PARTIAL
+现状：前三项（注入/评价工作流、详细报告与汇总、可复现5%/10%结果）就绪；第四项的测试和本轮测试文档就绪。
+剩余/边界：第四项若按原文完整package documentation要求验收，仍缺完整README/安装说明集成、vignette和用户指南；不能说四项全部完成。
+证据：All_Result_Locations.csv; four deliverable folders
+归属：Our testing phase, reusing collaborator package
+
+62. Section 17 — Remaining whole-project deliverables
+状态：PARTIAL
+现状：可安装核心包、公开示例、27规则字典已存在并有测试。
+剩余/边界：正式发布文档/License、完整dashboard验收、GitHub协作整合、最终展示尚待完成。
+证据：package_source/DESCRIPTION; README_zh.txt
+归属：Joint: collaborator implementation + our validation
+
+63. Section 18 — Development milestones
+状态：PARTIAL
+现状：本轮推进Phase2数据、Phase4报告整合验证、Phase6性能与测试。
+剩余/边界：Phase5按用户暂缓；Phase7文档整合、debug/review、presentation未全部结束，日期仍TBD。
+证据：original outline Section18; Comparison_Summary.csv
+归属：Joint: collaborator implementation + our validation
+
+64. Section 19 — Resolve and update open questions
+状态：PARTIAL
+现状：数据源、域、CSV范围、27规则、固定标准、匹配单位、错误率分母和5/10seed已明确。
+剩余/边界：License、责任表、deadline、1%/多seed计划及暂缓UI事项需双方更新；现有部分问题已过时。
+证据：README_zh.txt; original outline Section19
+归属：Joint: collaborator implementation + our validation
+
+65. Section 20 — Limitations and proof-of-concept positioning
+状态：SATISFIED_FOR_TEST_SCOPE
+现状：明确非监管级、非临床裁定、非自动修复；合法值改变负对照不产生新增finding。
+剩余/边界：不把100%受控测试结果表述为总体准确率。
+证据：RESULTS_zh.txt; VALID_AGE_CHANGE_NEGATIVE_CONTROL
+归属：Joint: collaborator implementation + our validation

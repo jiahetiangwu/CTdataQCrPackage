@@ -1,0 +1,4 @@
+"scenario_id","reporting_unit","expected_findings","n_true_positive","n_false_positive","n_false_negative","precision","recall","f1","baseline_overlap","baseline_findings"
+"GEN01_DROP_REQUIRED_COLUMN","column",1,1,0,0,1,1,1,0,20660
+"LB02_NOT_DONE_WITH_RESULT","record",1,1,0,0,1,1,1,0,20660
+"VALID_AGE_CHANGE_NEGATIVE_CONTROL","record",0,0,0,0,,,,0,20660

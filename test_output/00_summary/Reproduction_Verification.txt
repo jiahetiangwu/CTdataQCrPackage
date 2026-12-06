@@ -1,0 +1,16 @@
+精简包实际解压重跑核验：通过
+
+使用当前候选ZIP实际解压副本，把固定版本原package安装到独立运行目录，重新执行8.15标准核验、5%与10%注入、QC、导出、评分、两轮133项/组测试、完整QC重跑、三个补充场景和137项接口测试。原package源码由外部路径提供，不再随测试交付重复附带。
+98张保留证据表与重新生成的结果逐表一致；明确排除耗时等非确定性列。两轮错误数、独立预期、逐单元格修改、baseline零重叠、全部预期严重度/类型与27规则覆盖保持不变。
+5% TP3170/FP0/FN0；10%主TP6538/FP0/FN0。GEN01/LB02各TP1；合法AGE负对照新增0且指标NA。
+两轮133项/组均通过；新增137项全部通过，16接口七类112格通过。
+原完整归档、原有文件和package源码保持不变。详细运行日志和可重建大文件保留在工作区，未重新混入精简交付包。
+表级核验明细见Reproduction_Table_Checks.csv。输入MD5/SHA256见根目录MANIFEST.csv。
+官方来源核验使用与原审计相同的已下载固定版本原件；可联网重新获取，URL与原件校验和在05_standards/Official_Source_Provenance.csv。
+候选ZIP与最终ZIP的执行代码、固定输入及结果表一致；最终新增的是本核验说明、表级记录和更新后的清单/校验和。
+PASS: all slim-bundle reproduction stages completed.
+5% TP3170 FP0 FN0;10% main TP6538 FP0 FN0; main and supplementary injection suite covers27/27 rules.
+Both original133-case/group suites and all137 extended cases passed;112 interface/category cells passed.
+98 packaged evidence tables reproduced exactly, excluding runtime-dependent columns where declared.
+Pinned official standards audit rerun and retained tables matched.
+All bundled input file checksums unchanged; generated files remain in this separate runtime directory.

@@ -1,0 +1,2 @@
+"n_domains","n_records","n_issues","n_errors","n_warnings","n_affected_records","n_affected_subjects","affected_record_rate","n_checks","n_checks_passed","n_checks_failed","n_checks_skipped","n_checks_not_applicable"
+3,61077,20660,1821,18839,18789,254,0.307628076035169,155,140,6,7,2

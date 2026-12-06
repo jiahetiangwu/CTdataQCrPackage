@@ -1,0 +1,3555 @@
+# **CTdataQCrPackage — Package Design & Development Outline**
+
+**Developers:** Jiahe Tian and Feiran Zhang
+
+**GitHub Repository:** [https\://github.com/jiahetiangwu/CTdataQCrPackage](https://github.com/jiahetiangwu/CTdataQCrPackage)
+
+## **1\. Package Information**
+
+| Item | Proposed Information |
+| ----- | ----- |
+| Package Name | CTdataQCrPackage |
+| Package Title | Clinical Trial Data Quality Control for SDTM Datasets |
+| Version | 0.0.0.9000 (Development Version) |
+| Authors | Jiahe Tian and Feiran Zhang |
+| Maintainer | Jiahe Tian |
+| License | TBD |
+| Programming Language | R |
+| User Interface | Interactive Shiny Dashboard |
+| GitHub Visibility | Public |
+
+### **1.1 Package Description**
+
+An R package designed to facilitate automated quality control of clinical trial datasets structured according to selected Clinical Data Interchange Standards Consortium (CDISC) Study Data Tabulation Model (SDTM) specifications.
+
+The package will implement 27 QC rule templates for Demographics (DM), Adverse Events (AE), and Laboratory Test Results (LB). The checks cover structure, missing required values, duplicates, selected controlled terminology, sequence numbers, dates, and defined within-domain and cross-domain consistency rules.
+
+Users will be able to run QC from R or through a Shiny dashboard. Both interfaces use the same QC functions. The dashboard will accept CSV uploads, show issues and check status, and offer the downloadable reports described in Section 9\.
+
+Development will include a reproducible evaluation workflow that uses injected errors and independently defined expected QC findings.
+
+## **2\. Project Objectives**
+
+### **2.1 Primary Objectives**
+
+* Develop an R package for automated quality control of selected variables in DM, AE, and LB.  
+* Identify and report potential data quality issues using predefined validation rules.  
+* Provide standardized and interpretable QC outputs.  
+* Develop an interactive dashboard to improve accessibility and usability.  
+* Evaluate the performance of the package using datasets with known, artificially introduced errors.
+
+### **2.2 Secondary Objectives**
+
+* Improve the reproducibility and efficiency of clinical trial data quality control.  
+* Demonstrate the application of R package development in clinical data management and statistical programming.  
+* Establish a modular framework that can be extended to additional SDTM domains and validation rules in the future.  
+* Provide comprehensive documentation, reproducible examples, and unit tests.
+
+### **2.3 Target Users**
+
+* Clinical trial statisticians  
+* Statistical programmers  
+* Clinical data managers  
+* Clinical researchers  
+* Students interested in clinical trial data management
+
+## **3\. Project Scope**
+
+### **3.1 Included in the Project**
+
+* Quality control of existing DM, AE, and LB datasets using the validation scope in Section 8\. The first release accepts CSV files as its external input format.  
+* Dataset-level, variable-level, and record-level validation.  
+* Within-domain consistency checks.  
+* Cross-domain checks for subject references and study identifiers, when the submitted datasets and required fields support them.  
+* Automated data issue detection and reporting.  
+* Interactive visualization of QC results.  
+* Downloadable QC reports.  
+* Performance evaluation using artificially corrupted datasets.
+
+### **3.2 Excluded from the Project**
+
+* Raw clinical data to SDTM mapping.  
+* Automatic correction or imputation of erroneous values.  
+* Modification or deletion of flagged records.  
+* Comprehensive regulatory-grade SDTM compliance validation.  
+* Validation of all available SDTM domains.  
+* ADaM dataset validation.  
+* Handling of confidential or identifiable patient data.
+
+**Design Principle:** The package will identify and report potential data issues without modifying the original input datasets. Any subsequent data correction will require independent review by the user.
+
+## **4\. SDTM Domains and Data Standards**
+
+### **4.1 Selected SDTM Domains**
+
+The initial version of the package will focus on three fundamental SDTM domains: Demographics (DM), Adverse Events (AE), and Laboratory Test Results (LB).
+
+| Domain | Full Name | Data Structure | Priority |
+| ----- | ----- | ----- | ----- |
+| DM | Demographics | One record per subject | Primary |
+| AE | Adverse Events | Multiple event records per subject | Primary |
+| LB | Laboratory Test Results | Multiple laboratory test results per subject across tests and time points | Primary |
+
+These three domains were selected to represent different clinical trial data structures and a variety of data quality issues:
+
+* **DM:** Subject-level data, supporting checks for subject identifiers, demographic characteristics, and reference dates.  
+* **AE:** Event-level data, supporting checks for event identifiers, controlled terminology, and temporal consistency.  
+* **LB:** Repeated measurement data, supporting checks for numerical results, measurement units, laboratory reference ranges, and consistency between related variables.
+
+Any one of these domains can be checked on its own. AE-to-DM and LB-to-DM subject checks require the corresponding DM data. Study ID consistency is evaluated under the single-study policy in Section 8.9.
+
+### **4.2 Selected Variables and Supporting Fields**
+
+The tables summarize variables used by the initial checks and fields that provide context. Section 8.5 defines the validation scope. The full input dataset is retained, and fields used only for context do not introduce additional checks.
+
+**DM — Demographics**
+
+| Variable | Description | Potential QC Checks |
+| ----- | ----- | ----- |
+| STUDYID | Study Identifier | Missing values, cross-domain consistency |
+| DOMAIN | Domain Abbreviation | Valid domain value |
+| USUBJID | Unique Subject Identifier | Missing values, duplicate keys |
+| AGE | Age | Numeric type compatibility and age plausibility (DM02) |
+| AGEU | Age Units | Controlled terminology and age-unit completeness (DM01) |
+| SEX | Sex | Controlled terminology |
+| RACE | Race | Controlled terminology |
+| RFSTDTC | Subject Reference Start Date/Time | Date format, chronological consistency |
+| RFENDTC | Subject Reference End Date/Time | Date format, chronological consistency |
+
+**AE — Adverse Events**
+
+| Variable | Description | Potential QC Checks |
+| ----- | ----- | ----- |
+| STUDYID | Study Identifier | Missing values, cross-domain consistency |
+| DOMAIN | Domain Abbreviation | Valid domain value |
+| USUBJID | Unique Subject Identifier | Missing values, cross-domain consistency |
+| AESEQ | Sequence Number | Missing values, duplicate keys |
+| AETERM | Reported Term for the Adverse Event | Missing values |
+| AEDECOD | Dictionary-Derived Term | Completeness, where applicable |
+| AESEV | Severity/Intensity | Controlled terminology |
+| AESER | Serious Event | Controlled terminology |
+| AESTDTC | Start Date/Time of Adverse Event | Date format, chronological consistency |
+| AEENDTC | End Date/Time of Adverse Event | Date format, chronological consistency |
+| AEOUT | Outcome of Adverse Event | Controlled terminology |
+
+**LB — Laboratory Test Results**
+
+| Variable | Description | Potential QC Checks |
+| ----- | ----- | ----- |
+| STUDYID | Study Identifier | Missing values, cross-domain consistency |
+| DOMAIN | Domain Abbreviation | Valid domain value |
+| USUBJID | Unique Subject Identifier | Missing values, cross-domain consistency |
+| LBSEQ | Sequence Number | Missing values, duplicate keys |
+| LBTESTCD | Lab Test or Examination Short Name | Missing values, controlled terminology |
+| LBTEST | Lab Test or Examination Name | Required-value completeness and test-code mapping (LB01) |
+| LBORRES | Result or Finding in Original Units | Completeness, where applicable |
+| LBORRESU | Original Units | Supporting original unit information |
+| LBSTRESC | Character Result/Finding in Std Format | Completeness, consistency with LBSTRESN where applicable |
+| LBSTRESN | Numeric Result/Finding in Standard Units | Numeric type compatibility, standardized result consistency, and reference range checks |
+| LBSTRESU | Standard Units | Standard unit completeness for selected tests and terminology checks |
+| LBSTNRLO | Reference Range Lower Limit in Std Units | Numerical validity, consistency with LBSTNRHI |
+| LBSTNRHI | Reference Range Upper Limit in Std Units | Numerical validity, consistency with LBSTNRLO |
+| LBNRIND | Reference Range Indicator | Controlled terminology, consistency with laboratory results and reference limits |
+| LBSTAT | Completion Status | Controlled terminology, consistency with result availability |
+| LBREASND | Reason Test Not Done | Supporting information for tests marked not done |
+| LBDTC | Date/Time of Specimen Collection | Date format validity |
+| VISITNUM | Visit Number | Numeric type compatibility |
+| VISIT | Visit Name | Supporting visit information |
+
+Laboratory checks depend on the result and test. Reference range indicator checks require applicable two-sided numeric limits. Standard unit completeness applies to selected tests, and general laboratory plausibility ranges are outside the initial scope.
+
+### **4.3 Reference Standards**
+
+The development of QC rules will be guided by the following standards and specifications:
+
+* CDISC Study Data Tabulation Model (SDTM)  
+* SDTM Implementation Guide (SDTMIG)  
+* CDISC Controlled Terminology  
+* ISO 8601 date and time representations  
+* Domain-specific variable definitions and requirements  
+* Project-specific data quality and plausibility rules
+
+The initial release uses SDTM v1.7, SDTMIG v3.3, the CDISC Controlled Terminology release dated 2019-12-20, and project QC Rule Specification v1.0. Compatibility with the selected reference datasets remains to be assessed.
+
+The package will distinguish between formal SDTM requirements and project-specific data quality rules. It will also account for Required, Expected, and Permissible variables, as well as conditional validation requirements where applicable.
+
+Detected issues will be classified as errors or warnings based on the nature of the violated rule. The package will report potential data quality issues without modifying the original datasets.
+
+## **5\. Data Sources and Preparation**
+
+### **5.1 Potential Data Sources**
+
+Publicly available SDTM datasets will be used for package development, demonstration, and performance evaluation.
+
+Potential sources include:
+
+* `pharmaversesdtm` R package  
+* CDISC SDTM Pilot Project datasets  
+* Other publicly available clinical trial example datasets  
+* Existing R packages containing SDTM-formatted example data
+
+**Proposed primary data source:** `pharmaversesdtm`
+
+Reference: [https\://pharmaverse.github.io/pharmaversesdtm/](https://pharmaverse.github.io/pharmaversesdtm/)
+
+Dataset availability, licensing, domain coverage, and compatibility with the selected SDTM standard will be reviewed before final selection.
+
+### **5.2 Reference Dataset**
+
+The selected datasets will serve as the original reference datasets after baseline quality assessment.
+
+The reference datasets should:
+
+* Follow the selected SDTM structure.  
+* Include the variables required for the proposed QC functions.  
+* Contain sufficient observations for testing different types of data issues.  
+* Have no known violations of the selected QC rules, or have existing issues independently documented before error injection.
+
+### **5.3 Artificially Corrupted Dataset**
+
+Artificial data quality issues will be introduced into copies of the reference datasets to generate testing datasets with known ground-truth errors.
+
+Examples should correspond to the selected rules in Section 8\. For numerical range tests, use invalid AE or LB sequence numbers or implausible DM ages.
+
+* Missing values  
+* Duplicate records  
+* Duplicate subject or record identifiers  
+* Invalid categorical values  
+* Implausible numerical values  
+* Invalid date formats  
+* Chronological inconsistencies  
+* Cross-domain inconsistencies  
+* Missing Required or Expected columns  
+* Values incompatible with expected SDTM types
+
+### **5.4 Error-Injection and Ground-Truth Logs**
+
+Record intentional data modifications in an injection log and resulting expected rule violations in a separate ground-truth log. Link the logs using stable reference-record IDs and a mapping to row positions in the corrupted dataset. A single modification may produce multiple expected violations.
+
+The following fields illustrate information recorded across the two logs.
+
+| Variable | Description |
+| ----- | ----- |
+| error\_id | Unique identifier for the injected error |
+| domain | SDTM domain |
+| record\_id | Stable reference-record identifier linked to the corresponding corrupted row or rows |
+| variable | Affected variable |
+| error\_type | Type of injected error |
+| rule\_id | Corresponding QC rule |
+| original\_value | Original reference value |
+| corrupted\_value | Value after error injection |
+
+Evaluate QC by matching expected violations using rule ID, domain, affected variables, and the record, column, or dataset location appropriate to the reporting unit. Account for pre-existing issues separately. The ground-truth log is used only for evaluation.
+
+## **6\. Package Architecture and Proposed Functions**
+
+The package will adopt a modular quality control (QC) framework for three selected SDTM domains: Demographics (DM), Adverse Events (AE), and Laboratory Test Results (LB).
+
+The framework will consist of the following components:
+
+* Data import functions  
+* Primary QC functions shared across SDTM domains  
+* Domain-specific QC functions  
+* Cross-domain QC functions  
+* Integration and reporting functions  
+* Dashboard interface functions  
+* Supplementary testing and evaluation functions
+
+The initial implementation covers the 27 QC rule templates listed in Section 8\.
+
+The package will identify and report potential data quality issues without automatically correcting, imputing, or modifying the original input datasets.
+
+### **6.1 Data Import Function**
+
+| No. | Function | Purpose |
+| ----- | ----- | ----- |
+| 1 | `import_sdtm()` | Import SDTM datasets from CSV files into R data frames or tibbles while preserving original data values. |
+
+The initial version will support CSV files as the only external input file format.
+
+The standardized import function will ensure consistent data import behavior across programmatic usage, performance evaluation, and the Shiny dashboard.
+
+All subsequent QC functions will operate on R data frames or tibbles rather than directly on external files.
+
+### **6.2 Primary QC Functions**
+
+Primary QC functions will implement reusable validation algorithms applicable to multiple SDTM domains.
+
+Domain-specific parameters, including required variables, expected variable types, record keys, controlled terminology, numerical ranges, and date variables, will be defined separately.
+
+| No. | Function | Purpose | Example Checks |
+| ----- | ----- | ----- | ----- |
+| 2 | `check_structure()` | Validate dataset and variable structure | Missing required columns, values incompatible with expected variable types, invalid domain identifiers |
+| 3 | `check_missing()` | Identify missing values in selected variables designated Required | Missing USUBJID, AETERM, or LBTESTCD |
+| 4 | `check_duplicates()` | Identify exact duplicate records and non-unique record keys | Duplicate subjects in DM, duplicate AESEQ or LBSEQ within a subject |
+| 5 | `check_terminology()` | Validate categorical values against applicable controlled terminology | Invalid SEX, AESER, AESEV, or LBNRIND values |
+| 6 | `check_range()` | Apply the positive-integer convention to AE and LB sequence numbers | Zero, negative, or noninteger AESEQ or LBSEQ |
+| 7 | `check_dates()` | Validate date representations and chronological consistency | Invalid calendar dates, adverse event end date preceding start date |
+
+These functions will be shared across DM, AE, and LB to minimize redundant code and facilitate future extensions to additional SDTM domains.
+
+### **6.3 Domain-Specific QC Functions**
+
+Each domain-level function will execute applicable primary QC checks and additional domain-specific validation rules.
+
+| No. | Function | Purpose | Domain-Specific Checks |
+| ----- | ----- | ----- | ----- |
+| 8 | `check_dm()` | Execute all implemented QC checks applicable to the DM domain | Age-unit completeness (DM01), age plausibility (DM02), and planned treatment arm mapping (DM03) |
+| 9 | `check_ae()` | Execute all implemented QC checks applicable to the AE domain | Seriousness consistency, resolved-event end date completeness, coding completeness, and potential duplicate events |
+| 10 | `check_lb()` | Execute all implemented QC checks applicable to the LB domain | Laboratory test mapping, test completion status, standardized result consistency, measurement units, reference range consistency |
+
+Additional internal helper functions may be developed to implement individual domain-specific rules where necessary.
+
+The domain-level functions will serve as convenient interfaces for users who wish to perform all applicable QC checks within a single SDTM domain.
+
+### **6.4 Cross-Domain QC Function**
+
+| No. | Function | Purpose | Example Checks |
+| ----- | ----- | ----- | ----- |
+| 11 | `check_cross_domain()` | Identify inconsistencies across SDTM domains | Subjects appearing in AE or LB but not in DM; inconsistent study identifiers |
+
+The initial implementation will focus on:
+
+* Subject-level referential integrity between DM and AE.  
+* Subject-level referential integrity between DM and LB.  
+* Study identifier consistency across submitted datasets.
+
+More complex cross-domain checks requiring additional study protocol information will be excluded from the initial implementation.
+
+### **6.5 Integration and Reporting Functions**
+
+| No. | Function | Purpose |
+| ----- | ----- | ----- |
+| 12 | `run_qc()` | Execute all applicable primary, domain-specific, and cross-domain QC checks and consolidate the results. |
+| 13 | `summarize_qc()` | Generate or retrieve aggregated QC summaries by domain, rule, issue type, severity, or check execution status. |
+| 14 | `generate_qc_report()` | Generate and export standardized QC reports containing detailed issues, summary statistics, and check execution information. |
+
+The integrated QC function will allow users to perform comprehensive QC within the implemented scope without manually executing individual QC functions.
+
+The reporting functions will operate on existing QC results rather than repeat the validation process.
+
+### **6.6 Dashboard Interface Function**
+
+| No. | Function | Purpose |
+| ----- | ----- | ----- |
+| 15 | `launch_app()` | Launch the interactive Shiny dashboard. |
+
+The dashboard will utilize the existing data import, QC, summarization, and reporting functions rather than implement independent validation algorithms.
+
+Detailed dashboard design and implementation are described in Section 11\.
+
+### **6.7 Supplementary Testing and Evaluation Functions**
+
+| Function | Purpose |
+| ----- | ----- |
+| `inject_errors()` | Introduce predefined or randomly generated data quality issues into reference datasets and generate ground-truth error logs. |
+| `evaluate_qc()` | Compare detected data issues against ground-truth violations and calculate performance metrics. |
+
+These functions may be implemented as supplementary package functions or separate development and evaluation scripts.
+
+Detailed testing and performance evaluation procedures are described in Section 10\.
+
+### **6.8 Function Allocation**
+
+| Function Category | Number of Main Functions |
+| ----- | ----- |
+| Data Import | 1 |
+| Primary QC | 6 |
+| Domain-Specific QC | 3 |
+| Cross-Domain QC | 1 |
+| Integration and Reporting | 3 |
+| Dashboard Interface | 1 |
+| **Total Main Functions** | **15** |
+| Supplementary Testing and Evaluation | 2 |
+
+The number of internal helper functions will not be restricted.
+
+**Development responsibilities:**
+
+* Developer A: Data import, QC rule definition, primary QC functions, domain-specific QC functions, cross-domain QC functions, integrated QC execution, and reporting functions.  
+* Developer B: Reference dataset identification, data preparation, error injection, testing, performance evaluation, and Shiny dashboard development.
+
+Both developers will follow the standardized technical interface defined in Section 7\.
+
+---
+
+## **7\. Function Interface and Output Design**
+
+**Interface Specification Version: 1.0**
+
+This section defines the standardized technical interface for data import, QC functions, integrated QC execution, reporting functions, performance evaluation, and the Shiny dashboard.
+
+The input and output structures specified in this section will serve as the shared development specification for both developers.
+
+### **7.1 Input Data Structure**
+
+#### **7.1.1 Supported Domains**
+
+The package will support the following three SDTM domains:
+
+* DM — Demographics  
+* AE — Adverse Events  
+* LB — Laboratory Test Results
+
+The initial implementation will assume that all submitted datasets belong to a single clinical study.
+
+#### **7.1.2 Supported Input File Format**
+
+The initial version of the package and the Shiny dashboard will support CSV (.csv) files as the only external input file format.
+
+Each CSV file will represent one supported SDTM domain.
+
+Example input files:
+
+* dm.csv  
+* ae.csv  
+* lb.csv
+
+Support for additional file formats, including SAS XPT, SAS7BDAT, and Excel, may be considered in future versions.
+
+#### **7.1.3 Standardized Data Import**
+
+The `import_sdtm()` function will convert CSV files into R data frames or tibbles before QC execution.
+
+Example:
+
+```
+dm <- import_sdtm("dm.csv")
+ae <- import_sdtm("ae.csv")
+lb <- import_sdtm("lb.csv")
+```
+
+The import procedure will preserve original data values wherever possible, including:
+
+* Subject and record identifiers.  
+* Leading zeros in identifiers.  
+* Original character values.  
+* Leading and trailing whitespace.  
+* SDTM partial dates.  
+* Character-based laboratory results.  
+* Potentially invalid numerical or categorical values.  
+* Original variable names and record order.
+
+CSV files will initially be imported using character-based column types to avoid automatic type inference that may obscure existing data quality issues.
+
+A consistent CSV import procedure will be implemented using settings similar to the following:
+
+```
+readr::read_csv(
+  file,
+  col_types = readr::cols(
+    .default = readr::col_character()
+  ),
+  trim_ws = FALSE,
+  na = "",
+  name_repair = "minimal",
+  show_col_types = FALSE
+)
+```
+
+This example represents the intended import behavior rather than the complete implementation of `import_sdtm()`.
+
+Empty CSV fields will be represented as missing values. Literal strings such as "NA", "NULL", or "." will not automatically be converted into missing values unless explicitly defined by the agreed import or validation rules.
+
+Malformed CSV files and ambiguous column structures will be handled explicitly rather than silently repaired.
+
+CSV files do not retain the original SDTM variable type metadata. Therefore, variable type validation will assess compatibility with expected SDTM variable types rather than rely solely on inferred R column types.
+
+Temporary type conversion may be performed internally when required for numerical or chronological validation. Original input values will remain unchanged.
+
+The same import procedure will be used for programmatic usage, performance evaluation, and the Shiny dashboard.
+
+#### **7.1.4 Internal Input Data Types**
+
+All core QC functions will accept R data frames or tibbles rather than file paths.
+
+Existing R datasets may also be supplied directly without first being exported to CSV.
+
+This design separates file import from QC execution and allows the package to support additional file formats in future versions without modifying the core validation algorithms.
+
+#### **7.1.5 Individual QC Function Input**
+
+Primary QC functions will accept a dataset and its corresponding domain identifier.
+
+Example:
+
+```
+check_missing(
+  data = dm,
+  domain = "DM"
+)
+```
+
+The domain argument will accept the following values:
+
+* "DM"  
+* "AE"  
+* "LB"
+
+Domain-specific validation parameters will be retrieved internally from predefined domain metadata.
+
+Domain-level QC functions will accept the corresponding dataset directly.
+
+```
+dm_results <- check_dm(dm)
+
+ae_results <- check_ae(ae)
+
+lb_results <- check_lb(lb)
+```
+
+#### **7.1.6 Integrated QC Function Input**
+
+The main QC function will accept a named list of SDTM datasets.
+
+```
+datasets <- list(
+  DM = dm,
+  AE = ae,
+  LB = lb
+)
+
+qc_results <- run_qc(datasets)
+```
+
+The following input configurations will be supported:
+
+* A single supported SDTM domain.  
+* Any combination of two supported SDTM domains.  
+* All three supported SDTM domains.
+
+Only applicable QC checks will be executed.
+
+Cross-domain checks will require the corresponding datasets to be available.
+
+Unsupported domain names, duplicated list names, invalid input types, and empty input lists will produce informative input validation errors.
+
+Dataset-level structural issues, such as missing required columns, will be reported as QC issues rather than automatically terminating the entire QC process.
+
+Checks requiring unavailable variables will be skipped, while unrelated QC checks will continue to execute.
+
+### **7.2 Individual QC Function Output**
+
+Each primary QC function, domain-level QC function, and cross-domain QC function will return a named list containing two components:
+
+```
+list(
+  issues = issue_table,
+  checks = check_status_table
+)
+```
+
+| Component | Data Type | Description |
+| ----- | ----- | ----- |
+| issues | data.frame / tibble | Detailed data issues detected by the function |
+| checks | data.frame / tibble | Execution status of the applicable QC checks |
+
+The same output structure will be maintained regardless of whether any data issues are detected.
+
+If no issues are detected, the issues component will contain a zero-row data frame with the predefined column names and data types.
+
+The checks component will indicate whether the corresponding checks passed, failed, were skipped, or were not applicable.
+
+Example:
+
+```
+missing_results <- check_missing(
+  data = dm,
+  domain = "DM"
+)
+
+missing_results$issues
+missing_results$checks
+```
+
+### **7.3 Standardized QC Issue Table**
+
+All QC functions will use the same issue-level output structure.
+
+Each row will represent one reported violation of a QC rule associated with a dataset, variable, or affected record.
+
+| Column | Data Type | Description |
+| ----- | ----- | ----- |
+| issue\_id | character | Unique issue identifier assigned during integrated result consolidation |
+| rule\_id | character | Identifier of the violated QC rule |
+| domain | character | SDTM domain containing the reported issue |
+| study\_id | character | STUDYID of the affected record, where available |
+| subject\_id | character | USUBJID of the affected record, where available |
+| row\_id | integer | Original row number of the affected record |
+| record\_id | character | Domain-specific record identifier, where available |
+| variable | character | Affected variable or combination of variables |
+| issue\_type | character | Category of the reported data issue |
+| observed\_value | character | Observed value or condition |
+| expected\_value | character | Expected value, range, or logical condition |
+| severity | character | ERROR or WARNING |
+| message | character | Human-readable explanation of the reported issue |
+
+#### **7.3.1 Column Conventions**
+
+**issue\_id**
+
+A unique identifier assigned sequentially within a consolidated QC result.
+
+Example:
+
+`ISSUE000001`
+
+Individual QC functions will return NA\_character\_ for issue\_id. Final issue identifiers will be assigned by `run_qc()` during result consolidation.
+
+Issue identifiers are unique within a QC run but are not intended to remain stable across separate QC runs.
+
+**rule\_id**
+
+A project-specific QC rule identifier defined in the centralized QC rule dictionary.
+
+Examples:
+
+* GEN04  
+* DM02  
+* AE01  
+* LB06  
+* CD02
+
+**domain**
+
+The SDTM domain associated with the affected record or dataset.
+
+Allowed values:
+
+* DM  
+* AE  
+* LB
+
+For cross-domain issues, the domain value will identify the dataset containing the affected record.
+
+For example, an AE subject not found in DM will be reported under the AE domain.
+
+Cross-domain issues will be identified through their rule\_id and issue\_type rather than through a separate domain value.
+
+**study\_id and subject\_id**
+
+Character representations of STUDYID and USUBJID, respectively.
+
+Original identifier values will be preserved wherever available.
+
+Missing or unavailable identifiers will be represented using NA\_character\_.
+
+**row\_id**
+
+The one-based row number of the affected record in the original input dataset.
+
+Row identifiers must be preserved throughout QC execution, regardless of internal filtering, sorting, or joining operations.
+
+For dataset-level or column-level issues without an associated record, row\_id will be NA\_integer\_.
+
+The combination of domain and row\_id will be used as the primary record location mechanism.
+
+**record\_id**
+
+A character representation of the available domain-specific record identifier.
+
+| Domain | Record Identifier |
+| ----- | ----- |
+| DM | USUBJID |
+| AE | AESEQ |
+| LB | LBSEQ |
+
+The combination of domain, study\_id, subject\_id, and record\_id may provide additional record identification.
+
+However, row\_id will remain the primary mechanism for locating an affected record when identifiers are missing, invalid, or duplicated.
+
+**variable**
+
+The SDTM variable associated with the reported issue.
+
+For rules involving multiple variables, variable names will be separated by a comma and a space using a consistent order defined in the rule dictionary.
+
+Examples:
+
+* AGE  
+* USUBJID  
+* AGE, AGEU  
+* LBSTRESC, LBSTRESN
+
+Dataset-level issues without a specific associated variable will use NA\_character\_.
+
+**issue\_type**
+
+The following standardized categories will be used:
+
+| Value | Description |
+| ----- | ----- |
+| STRUCTURE | Missing columns, incompatible variable values, or invalid dataset structure |
+| MISSING | Missing required or conditionally expected values |
+| DUPLICATE | Exact duplicate records, duplicate keys, or potentially duplicated events |
+| TERMINOLOGY | Invalid categorical or controlled terminology values |
+| RANGE | Numerical range or plausibility violations |
+| DATE | Invalid date representations or chronological inconsistencies |
+| CONSISTENCY | Within-domain logical inconsistencies |
+| CROSS\_DOMAIN | Inconsistencies involving multiple SDTM domains |
+
+**observed\_value and expected\_value**
+
+Both fields will use character representations to accommodate numerical, categorical, date, and multi-variable validation results.
+
+For checks involving multiple variables, the observed values may be represented using labeled character strings.
+
+Example:
+
+`LBSTRESC=100; LBSTRESN=150`
+
+Actual missing values may be represented using NA\_character\_.
+
+**severity**
+
+Allowed values:
+
+* ERROR  
+* WARNING
+
+ERROR represents a violation of an explicitly defined validation requirement.
+
+WARNING represents a potential data quality issue requiring further review.
+
+#### **7.3.2 Illustrative QC Issue Table**
+
+The following table illustrates a subset of the standardized output columns.
+
+| rule\_id | domain | subject\_id | row\_id | variable | observed\_value | expected\_value | severity |
+| ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
+| GEN04 | DM | NA | 25 | USUBJID | NA | Non-missing identifier | ERROR |
+| DM02 | DM | SUB-012 | 12 | AGE, AGEU | \-5 YEARS | Plausible age | WARNING |
+| GEN07 | AE | SUB-025 | 48 | AESER | MAYBE | Y or N | ERROR |
+| GEN10 | AE | SUB-032 | 62 | AESTDTC, AEENDTC | End date before start date | Valid chronological order | ERROR |
+| LB04 | LB | SUB-045 | 105 | LBSTRESC, LBSTRESN | 100, 150 | Consistent standardized results | ERROR |
+| LB06 | LB | SUB-052 | 120 | LBSTRESN, LBSTNRLO, LBSTNRHI, LBNRIND | Inconsistent reference range indicator | Consistent reference range indicator | WARNING |
+| CD02 | LB | SUB-999 | 156 | STUDYID, USUBJID | Subject key not found | Subject key present in DM | ERROR |
+
+The actual output will contain all 13 predefined columns.
+
+The example values and severity classifications are illustrative.
+
+### **7.4 Standardized QC Check Status Table**
+
+In addition to detected issues, all QC functions will provide information about the execution status of individual checks.
+
+This information is required to distinguish successfully completed checks from checks that could not be performed.
+
+#### **7.4.1 Check Status Categories**
+
+| Status | Description |
+| ----- | ----- |
+| PASS | The check was successfully executed on eligible data and no violations were detected. |
+| FAIL | The check was successfully executed and one or more violations were detected. |
+| SKIPPED | The check could not be executed because required prerequisites were unavailable. |
+| NOT\_APPLICABLE | The rule does not apply to the provided dataset or no eligible records are available. |
+
+A check classified as FAIL may produce either ERROR or WARNING issues, depending on the severity assigned to the corresponding rule.
+
+Check execution status and issue severity represent different concepts.
+
+#### **7.4.2 Check Status Table Structure**
+
+| Column | Data Type | Description |
+| ----- | ----- | ----- |
+| rule\_id | character | QC rule identifier |
+| domain | character | Domain to which the check was applied |
+| variable | character | Variable or combination of variables evaluated |
+| status | character | PASS, FAIL, SKIPPED, or NOT\_APPLICABLE |
+| n\_evaluated | integer | Number of applicable records evaluated, where relevant |
+| n\_issues | integer | Number of reported issues associated with the check |
+| reason | character | Additional explanation of the execution status |
+
+Each row will represent a specific execution instance of a QC rule.
+
+A shared rule may therefore appear multiple times when applied to different domains or variables.
+
+The combination of rule\_id, domain, and variable will identify an individual check execution instance within a QC run.
+
+For dataset-level checks, n\_evaluated may be NA\_integer\_.
+
+For skipped and non-applicable checks, n\_issues will be NA\_integer\_ rather than zero.
+
+When a rule is applicable to only a subset of records, n\_evaluated will represent the number of records actually evaluated.
+
+If some records cannot be evaluated because of missing or invalid prerequisites, the reason field will document the limitation where applicable.
+
+#### **7.4.3 Illustrative Check Status Table**
+
+| rule\_id | domain | variable | status | n\_evaluated | n\_issues | reason |
+| ----- | ----- | ----- | ----- | ----- | ----- | ----- |
+| GEN04 | DM | USUBJID | FAIL | 100 | 1 | Missing identifier detected |
+| GEN07 | AE | AESER | PASS | 400 | 0 | NA |
+| LB04 | LB | LBSTRESC, LBSTRESN | SKIPPED | NA | NA | LBSTRESN column unavailable |
+| LB06 | LB | LBSTRESN, LBSTNRLO, LBSTNRHI, LBNRIND | NOT\_APPLICABLE | 0 | NA | No eligible quantitative laboratory records |
+
+### **7.5 Integrated QC Result Object**
+
+The `run_qc()` function will consolidate all individual QC outputs into a standardized named list containing four components.
+
+```
+qc_results <- list(
+  issues = issue_table,
+  summary = summary_list,
+  checks = check_status_table,
+  metadata = metadata_list
+)
+```
+
+| Component | Data Type | Description |
+| ----- | ----- | ----- |
+| issues | data.frame / tibble | Consolidated detailed data issues |
+| summary | list | Overall and grouped QC summary tables |
+| checks | data.frame / tibble | Consolidated check execution status |
+| metadata | list | Input dataset and QC execution information |
+
+The names and structures of these four components will remain consistent across all supported input configurations.
+
+#### **7.5.1 Issues Component**
+
+```
+qc_results$issues
+```
+
+Contains all data issues reported by primary, domain-specific, and cross-domain QC functions.
+
+Each reported issue will follow the standardized structure defined in Section 7.3.
+
+#### **7.5.2 Checks Component**
+
+```
+qc_results$checks
+```
+
+Contains the planned QC check execution instances and their final execution statuses.
+
+This component will support reporting of completed, failed, skipped, and non-applicable checks.
+
+#### **7.5.3 Summary Component**
+
+The summary component will contain six named data frames.
+
+```
+qc_results$summary <- list(
+  overall = overall_summary,
+  by_domain = domain_summary,
+  by_issue_type = issue_type_summary,
+  by_rule = rule_summary,
+  by_severity = severity_summary,
+  by_check_status = check_status_summary
+)
+```
+
+| Component | Description |
+| ----- | ----- |
+| overall | Overall QC summary for the current run |
+| by\_domain | QC summary by SDTM domain |
+| by\_issue\_type | Number of issues by issue category |
+| by\_rule | Number of issues by QC rule |
+| by\_severity | Number of issues by severity |
+| by\_check\_status | Number of check execution instances by status |
+
+These summary tables will be generated from the consolidated issues, checks, and input dataset information.
+
+The dashboard will directly utilize these summary tables rather than independently reimplement the aggregation logic.
+
+### **7.6 QC Summary Table Specifications**
+
+#### **7.6.1 Overall Summary**
+
+```
+qc_results$summary$overall
+```
+
+The overall summary will be a one-row data frame containing the following columns.
+
+| Column | Data Type | Description |
+| ----- | ----- | ----- |
+| n\_domains | integer | Number of submitted SDTM domains |
+| n\_records | integer | Total number of input records across submitted domains |
+| n\_issues | integer | Total number of reported issues |
+| n\_errors | integer | Total number of ERROR issues |
+| n\_warnings | integer | Total number of WARNING issues |
+| n\_affected\_records | integer | Number of distinct affected records |
+| n\_affected\_subjects | integer | Number of distinct identifiable affected subjects |
+| affected\_record\_rate | numeric | Proportion of input records associated with at least one reported issue |
+| n\_checks | integer | Total number of planned check execution instances |
+| n\_checks\_passed | integer | Number of PASS check instances |
+| n\_checks\_failed | integer | Number of FAIL check instances |
+| n\_checks\_skipped | integer | Number of SKIPPED check instances |
+| n\_checks\_not\_applicable | integer | Number of NOT\_APPLICABLE check instances |
+
+#### **7.6.2 Domain-Level Summary**
+
+```
+qc_results$summary$by_domain
+```
+
+| Column | Data Type |
+| ----- | ----- |
+| domain | character |
+| n\_records | integer |
+| n\_issues | integer |
+| n\_errors | integer |
+| n\_warnings | integer |
+| n\_affected\_records | integer |
+| n\_affected\_subjects | integer |
+| affected\_record\_rate | numeric |
+
+All submitted domains will appear in the summary, including domains with zero detected issues.
+
+Illustrative output showing selected columns:
+
+| domain | n\_records | n\_issues | n\_errors | n\_warnings | n\_affected\_records | affected\_record\_rate |
+| ----- | ----- | ----- | ----- | ----- | ----- | ----- |
+| DM | 100 | 5 | 3 | 2 | 4 | 0.040 |
+| AE | 400 | 10 | 8 | 2 | 8 | 0.020 |
+| LB | 800 | 15 | 10 | 5 | 12 | 0.015 |
+
+#### **7.6.3 Issue Type Summary**
+
+```
+qc_results$summary$by_issue_type
+```
+
+| Column | Data Type |
+| ----- | ----- |
+| issue\_type | character |
+| n\_issues | integer |
+
+All eight predefined issue categories will be included, even when their counts are zero.
+
+#### **7.6.4 Rule-Level Summary**
+
+```
+qc_results$summary$by_rule
+```
+
+| Column | Data Type |
+| ----- | ----- |
+| rule\_id | character |
+| n\_issues | integer |
+
+Implemented rules will be included even when their issue counts are zero.
+
+A zero issue count does not necessarily indicate that the rule was successfully executed. Execution status should be obtained from the checks component.
+
+#### **7.6.5 Severity Summary**
+
+```
+qc_results$summary$by_severity
+```
+
+| Column | Data Type |
+| ----- | ----- |
+| severity | character |
+| n\_issues | integer |
+
+Both ERROR and WARNING categories will be included, even when their counts are zero.
+
+#### **7.6.6 Check Status Summary**
+
+```
+qc_results$summary$by_check_status
+```
+
+| Column | Data Type |
+| ----- | ----- |
+| status | character |
+| n\_checks | integer |
+
+All four check status categories will be included, even when their counts are zero.
+
+### **7.7 Counting Conventions**
+
+To ensure consistency between QC functions, reports, performance evaluation, and the Shiny dashboard, the following counting conventions will be adopted.
+
+#### **7.7.1 Number of Issues**
+
+The total number of reported issues will be defined as the number of rows in the consolidated issue table.
+
+A single record may contribute multiple issues if it violates multiple distinct QC rules.
+
+Repeated reports of the same violation under the same rule should be avoided.
+
+For duplicate record and duplicate key checks, each affected record will be reported separately to facilitate record-level review.
+
+#### **7.7.2 Number of Affected Records**
+
+An affected record is an input record associated with at least one reported issue.
+
+Distinct affected records will be identified using the combination of:
+
+* domain  
+* row\_id
+
+Dataset-level and column-level issues without a row identifier will not contribute to the affected record count.
+
+#### **7.7.3 Number of Affected Subjects**
+
+An affected subject is an identifiable subject associated with at least one reported issue.
+
+Distinct affected subjects will be identified using the combination of:
+
+* study\_id  
+* subject\_id
+
+Records with missing or unusable identifiers that prevent subject identification will not contribute to the affected subject count.
+
+The same identifiable subject appearing in multiple domains will be counted once in the overall affected subject count.
+
+Subject counts represent identifiable subjects based on available input identifiers and may be affected by corrupted identifiers.
+
+#### **7.7.4 Affected Record Rate**
+
+The affected record rate will be defined as:
+
+**Affected Record Rate \= Number of Distinct Affected Records / Total Number of Input Records**
+
+The rate will be stored as a numeric proportion between 0 and 1\.
+
+The dashboard may convert the proportion to a percentage for display.
+
+When the denominator is zero, affected\_record\_rate will be NA\_real\_.
+
+This metric represents the proportion of submitted records with detected issues rather than the true underlying data error rate.
+
+#### **7.7.5 Number of QC Checks**
+
+The number of QC checks will refer to the number of execution instances recorded in the check status table rather than the number of unique rule templates.
+
+For example, a shared missing value rule applied to three variables across three domains may generate nine separate check execution instances.
+
+Therefore, the number of executed QC checks may exceed the total number of implemented QC rule templates.
+
+The following counting relationships will be maintained:
+
+```
+n_issues = n_errors + n_warnings
+
+n_checks = n_checks_passed
+         + n_checks_failed
+         + n_checks_skipped
+         + n_checks_not_applicable
+```
+
+### **7.8 Execution Metadata**
+
+The metadata component will provide information about the input datasets and QC execution process.
+
+```
+qc_results$metadata <- list(
+  qc_timestamp = qc_timestamp,
+  package_version = package_version,
+  rule_version = rule_version,
+  domains = domains,
+  dataset_info = dataset_info,
+  runtime_seconds = runtime_seconds
+)
+```
+
+| Component | Data Type | Description |
+| ----- | ----- | ----- |
+| qc\_timestamp | character | QC execution timestamp in ISO 8601 format |
+| package\_version | character | Version of the R package |
+| rule\_version | character | Version of the implemented QC rule dictionary |
+| domains | character vector | Submitted SDTM domains |
+| dataset\_info | data.frame / tibble | Summary information for the submitted datasets |
+| runtime\_seconds | numeric | Total QC execution time in seconds |
+
+The dataset\_info table will contain:
+
+| Column | Data Type |
+| ----- | ----- |
+| domain | character |
+| n\_records | integer |
+| n\_variables | integer |
+
+Only submitted datasets will be included in dataset\_info.
+
+### **7.9 Reporting Function Interfaces**
+
+#### **7.9.1 QC Summarization**
+
+The `summarize_qc()` function will return the requested summary table from an integrated QC result object.
+
+```
+summarize_qc(
+  qc_results,
+  group_by = "domain"
+)
+```
+
+Supported grouping options:
+
+| group\_by | Returned Summary |
+| ----- | ----- |
+| overall | Overall summary |
+| domain | Domain-level summary |
+| issue\_type | Issue type summary |
+| rule\_id | Rule-level summary |
+| severity | Severity summary |
+| check\_status | Check status summary |
+
+The default grouping option will be "overall".
+
+The function will return a data frame or tibble and will not rerun QC checks.
+
+#### **7.9.2 QC Report Generation**
+
+The `generate_qc_report()` function will export existing QC results.
+
+```
+generate_qc_report(
+  qc_results,
+  format = "xlsx",
+  file = "QC_Report.xlsx"
+)
+```
+
+Supported output formats:
+
+* csv  
+* xlsx
+
+CSV output will contain the consolidated issue table.
+
+Excel output will contain the consolidated issue table, summary tables, check execution status, rule information, and execution metadata.
+
+The function will return the path to the generated report file as a character value.
+
+The function will not modify the QC result object or rerun QC checks.
+
+The Shiny dashboard will use the same reporting function to generate downloadable reports.
+
+### **7.10 Function Interface Summary**
+
+| Function | Required Input | Return Value |
+| ----- | ----- | ----- |
+| `import_sdtm()` | file | Data frame / tibble |
+| `check_structure()` | data, domain | List: issues, checks |
+| `check_missing()` | data, domain | List: issues, checks |
+| `check_duplicates()` | data, domain | List: issues, checks |
+| `check_terminology()` | data, domain | List: issues, checks |
+| `check_range()` | data, domain | List: issues, checks |
+| `check_dates()` | data, domain | List: issues, checks |
+| `check_dm()` | data | List: issues, checks |
+| `check_ae()` | data | List: issues, checks |
+| `check_lb()` | data | List: issues, checks |
+| `check_cross_domain()` | datasets | List: issues, checks |
+| `run_qc()` | datasets | List: issues, summary, checks, metadata |
+| `summarize_qc()` | qc\_results | Summary data frame / tibble |
+| `generate_qc_report()` | qc\_results, format, file | Generated file path |
+| `launch_app()` | No required arguments | Interactive Shiny application |
+
+Additional optional arguments may be introduced when necessary without changing the standardized output structures.
+
+### **7.11 Dashboard Integration Interface**
+
+The Shiny dashboard will use `import_sdtm()` for CSV import and `run_qc()` as the primary QC backend function.
+
+The dashboard will access the following components directly.
+
+| Dashboard Component | Backend Data Source |
+| ----- | ----- |
+| Overall KPI cards | qc\_results$summary$overall |
+| Domain-level summary | qc\_results$summary$by\_domain |
+| Issue category visualization | qc\_results$summary$by\_issue\_type |
+| Rule-level visualization | qc\_results$summary$by\_rule |
+| Severity visualization | qc\_results$summary$by\_severity |
+| Check status visualization | qc\_results$summary$by\_check\_status |
+| Detailed QC issue table | qc\_results\$issues |
+| Detailed check execution table | qc\_results\$checks |
+| Dataset information | qc\_results$metadata$dataset\_info |
+| QC execution information | qc\_results\$metadata |
+| Downloadable QC report | generate\_qc\_report() |
+
+The dashboard may filter, sort, format, and visualize the QC outputs but will not independently implement or modify QC validation rules.
+
+Mock QC results following the standardized output structure may be used during dashboard development before the complete QC engine becomes available.
+
+Detailed dashboard design and implementation are described in Section 11\.
+
+### **7.12 Performance Evaluation Interface**
+
+The performance evaluation framework will primarily use the consolidated issues component:
+
+```
+qc_results$issues
+```
+
+Detected issues will be matched against independently generated ground-truth violations using:
+
+* rule\_id  
+* domain  
+* Stable reference-record identifiers or original row mapping  
+* Affected variable or combination of variables
+
+For dataset-level and column-level violations, matching criteria will be adjusted to reflect the relevant evaluation unit.
+
+The issue\_id field will not be used as a ground-truth matching key because it is assigned independently for each QC run.
+
+The error injection framework should maintain stable reference-record identifiers and their corresponding corrupted dataset row positions.
+
+This will allow performance evaluation even when subject identifiers or domain-specific record keys have been corrupted.
+
+The ground-truth error log should distinguish intentionally modified values from the resulting rule violations, because one injected modification may trigger multiple QC rules.
+
+The checks component may additionally be used to assess whether the relevant QC rules were successfully executed.
+
+Detailed evaluation methods and performance metrics are described in Section 10\.
+
+### **7.13 Function Design Principles**
+
+* Consistent function naming conventions.  
+* Consistent input arguments and output structures.  
+* Modular and reusable validation algorithms.  
+* Standardized issue-level reporting.  
+* Preservation of original input values and record order.  
+* No automatic data correction, imputation, or record deletion.  
+* Explicit handling of missing or invalid inputs.  
+* Explicit documentation of rule applicability.  
+* Appropriate handling of optional SDTM variables.  
+* Appropriate handling of valid SDTM partial dates.  
+* Distinction between abnormal clinical values and data quality issues.  
+* Continued execution of unrelated checks when certain prerequisites are unavailable.  
+* Consistent results across programmatic usage, reporting functions, and the Shiny dashboard.  
+* Compatibility with the performance evaluation framework.
+
+Any subsequent changes to the shared interface specification must be communicated to both developers before implementation.
+
+---
+
+## **8\. QC Rules and Validation Logic**
+
+**Rule Specification Version: 1.0**
+
+This section defines the QC rules, applicability conditions, validation logic, severity classifications, reporting conventions, and rule dependencies for the initial implementation of CTdataQCrPackage.
+
+The package will implement 27 QC rule templates across three selected SDTM domains: Demographics (DM), Adverse Events (AE), and Laboratory Test Results (LB).
+
+The rules specified in this section will serve as the technical reference for QC function development, error injection, unit testing, performance evaluation, and reporting.
+
+### **8.1 Reference Standards and Validation Scope**
+
+#### **8.1.1 Reference Standards**
+
+| Standard | Version |
+| ----- | ----- |
+| SDTM Implementation Guide | SDTMIG v3.3 |
+| SDTM Model | SDTM v1.7 |
+| CDISC Controlled Terminology | 2019-12-20 release, pending compatibility assessment with reference datasets |
+| Date and Time Representation | ISO 8601, as applicable to SDTMIG v3.3 |
+| Project-Specific QC Rules | CTdataQCrPackage Rule Specification v1.0 |
+
+References:
+
+* CDISC SDTMIG v3.3: [https\://www\.cdisc.org/standards/foundational/sdtmig/sdtmig-v3-3/html](https://www.cdisc.org/standards/foundational/sdtmig/sdtmig-v3-3/html)  
+* CDISC Controlled Terminology: [https\://www\.cdisc.org/standards/terminology/controlled-terminology](https://www.cdisc.org/standards/terminology/controlled-terminology)  
+* NCI SDTM Controlled Terminology Repository: [https\://evs.nci.nih.gov/ftp1/CDISC/SDTM/](https://evs.nci.nih.gov/ftp1/CDISC/SDTM/)
+
+#### **8.1.2 Validation Scope**
+
+The original SDTM datasets will retain their available variables. However, QC validation will focus on the selected variables and implemented rules defined in this section.
+
+Variables outside the defined validation scope will not automatically be reported as invalid or unnecessary.
+
+The package will not perform comprehensive SDTM regulatory conformance validation.
+
+#### **8.1.3 Rule Source Classification**
+
+Each implemented rule will be classified according to its primary source.
+
+| Source Type | Description |
+| ----- | ----- |
+| SDTM | Rules based on SDTM or SDTMIG requirements and assumptions |
+| CONTROLLED\_TERMINOLOGY | Rules based on version-specific CDISC controlled terminology |
+| CUSTOM | Project-specific plausibility, completeness, or consistency rules |
+
+A rule may have multiple supporting references. Where a rule introduces project-specific thresholds or reporting conventions, these will be documented explicitly.
+
+### **8.2 QC Rule Inventory**
+
+| Rule Category | Rule IDs | Number of Rule Templates |
+| ----- | ----- | ----- |
+| Primary QC Rules | GEN01–GEN10 | 10 |
+| DM-Specific Rules | DM01–DM03 | 3 |
+| AE-Specific Rules | AE01–AE04 | 4 |
+| LB-Specific Rules | LB01–LB07 | 7 |
+| Cross-Domain Rules | CD01–CD03 | 3 |
+| **Total** |  | **27** |
+
+The total represents rule templates rather than individual domain-variable combinations.
+
+A primary QC rule may be executed multiple times across different variables and domains using the corresponding domain metadata.
+
+### **8.3 General Validation Conventions**
+
+#### **8.3.1 Missing Value Definition**
+
+The package will use a consistent definition of missing values.
+
+| Input Value | Classification |
+| ----- | ----- |
+| R NA | Missing |
+| Empty character string | Missing |
+| Whitespace-only character string | Missing |
+| Literal string "NA" | Non-missing |
+| Literal string "NULL" | Non-missing |
+| Literal string "." | Non-missing |
+| "UNKNOWN" | Non-missing |
+| "NOT DONE" | Non-missing |
+
+Literal character values will be preserved and evaluated using the applicable validation rules.
+
+Whitespace-only detection may use temporary string trimming for validation purposes. Original input values will not be modified.
+
+#### **8.3.2 Variable Core Designations**
+
+The package will distinguish between Required, Expected, and Permissible SDTM variables within the selected validation scope.
+
+| Core Designation | Column Absent | Value Missing |
+| ----- | ----- | ----- |
+| Required | ERROR | ERROR |
+| Expected | WARNING | Not automatically flagged |
+| Permissible | Not automatically flagged | Not automatically flagged |
+
+Conditional completeness rules may identify additional missing value issues where applicable.
+
+The above classifications represent the package's reporting policy. The severity assignments are not intended to reproduce all official regulatory validation severity classifications.
+
+#### **8.3.3 Expected Variable Types**
+
+Expected variable types will be obtained from the selected SDTMIG specifications and maintained in domain metadata.
+
+Because CSV files do not retain native SAS variable type metadata, numeric variables imported as character will be evaluated for compatibility with valid numerical representations.
+
+A valid numerical value stored as character will not automatically constitute a type violation.
+
+Temporary numerical conversion will be permitted internally without changing the original input dataset.
+
+#### **8.3.4 Numerical Validation**
+
+Numeric compatibility checks will require a complete, valid, finite numerical representation.
+
+Examples of acceptable representations include integers, decimal numbers, negative numbers, and scientific notation.
+
+Values such as NaN, Inf, \-Inf, and non-numeric text will not be accepted as valid finite numerical results.
+
+Numerical range validation will only be performed on values that have passed the applicable numerical compatibility checks.
+
+#### **8.3.5 Character and Terminology Validation**
+
+Controlled terminology validation will use case-sensitive exact matching.
+
+Automatic case conversion, whitespace removal, or value normalization will not be used to make invalid terminology values appear valid.
+
+For non-extensible codelists, unrecognized values will be reported as ERROR.
+
+For extensible codelists, values outside the selected standard terminology will be reported as WARNING for further review.
+
+A case or whitespace variation of an existing standard term will be treated as a terminology formatting violation rather than automatically accepted as a valid extension.
+
+#### **8.3.6 Reporting Conventions**
+
+Each reported issue will follow the standardized issue table defined in Section 7.3.
+
+Unless otherwise specified:
+
+* Record-level rules will report one issue per affected record and validation instance.  
+* Variable-level rules will report one issue per affected variable.  
+* Dataset-level rules will report one issue per affected dataset and validation instance.  
+* Multiple-variable rules will use a consistent variable order defined in the rule dictionary.  
+* Duplicate record checks will report all affected records.  
+* Original input row numbers will be preserved.  
+* Original input values will remain unchanged.
+
+### **8.4 Primary QC Rules**
+
+Primary QC rules will be implemented through six reusable functions:
+
+* check\_structure()  
+* check\_missing()  
+* check\_duplicates()  
+* check\_terminology()  
+* check\_range()  
+* check\_dates()
+
+#### **8.4.1 Primary Rule Summary**
+
+| Rule ID | Rule Name | Function | Issue Type | Severity |
+| ----- | ----- | ----- | ----- | ----- |
+| GEN01 | Required and Expected Column Presence | check\_structure() | STRUCTURE | ERROR / WARNING |
+| GEN02 | Variable Type Compatibility | check\_structure() | STRUCTURE | ERROR |
+| GEN03 | Domain Identifier Validity | check\_structure() | STRUCTURE | ERROR |
+| GEN04 | Required Value Completeness | check\_missing() | MISSING | ERROR |
+| GEN05 | Exact Duplicate Records | check\_duplicates() | DUPLICATE | ERROR |
+| GEN06 | Record Key Uniqueness | check\_duplicates() | DUPLICATE | ERROR |
+| GEN07 | Controlled Terminology Validity | check\_terminology() | TERMINOLOGY | ERROR / WARNING |
+| GEN08 | Numerical Range and Sequence Validity | check\_range() | RANGE | ERROR |
+| GEN09 | Date Representation Validity | check\_dates() | DATE | ERROR |
+| GEN10 | Chronological Consistency | check\_dates() | DATE | ERROR |
+
+#### **8.4.2 GEN01 — Required and Expected Column Presence**
+
+**Applicable domains:** DM, AE, LB
+
+**Source type:** SDTM
+
+**Applicability:** All submitted datasets.
+
+**Validation logic:**
+
+Compare the observed column names against the selected required and expected variables defined in domain metadata.
+
+**Violation conditions:**
+
+* A selected Required variable is absent.  
+* A selected Expected variable is absent.
+
+**Severity:**
+
+* Required column absent: ERROR.  
+* Expected column absent: WARNING.  
+* Permissible column absent: No issue.
+
+**Reporting unit:** One issue per absent variable.
+
+**Dependencies:** None.
+
+**Example test cases:**
+
+| Condition | Expected Result |
+| ----- | ----- |
+| All selected Required and Expected columns are present | PASS |
+| USUBJID is absent | ERROR |
+| A selected Expected variable is absent | WARNING |
+| A Permissible variable is absent | No issue |
+
+Checks requiring an unavailable column will be skipped without preventing unrelated checks from being performed.
+
+#### **8.4.3 GEN02 — Variable Type Compatibility**
+
+**Applicable domains:** DM, AE, LB
+
+**Source type:** SDTM
+
+**Applicability:** Available selected variables with predefined expected types.
+
+**Validation logic:**
+
+For variables expected to contain numeric values, evaluate whether each non-missing value can be interpreted as a valid finite number.
+
+For variables expected to contain character information, verify appropriate R representations when native type information is available. CSV-imported character columns will not be considered invalid merely because they contain numeric-looking identifiers.
+
+**Violation condition:** An observed non-missing value is incompatible with the expected variable type.
+
+**Severity:** ERROR.
+
+**Reporting unit:** One issue per incompatible record-variable combination. Native column-level type violations may be reported at the column level.
+
+**Dependencies:** GEN01.
+
+**Example test cases:**
+
+| Variable | Observed Value | Expected Result |
+| ----- | ----- | ----- |
+| AGE | "45" | PASS |
+| AGE | "45.5" | PASS |
+| AGE | "ABC" | ERROR |
+| AGE | "Inf" | ERROR |
+| AGE | "-5" | PASS for GEN02 |
+| USUBJID | "00123" | PASS |
+| AGE | NA | Not evaluated by GEN02 |
+
+Numerical plausibility will be evaluated separately.
+
+#### **8.4.4 GEN03 — Domain Identifier Validity**
+
+**Applicable domains:** DM, AE, LB
+
+**Variables:** DOMAIN
+
+**Source type:** SDTM
+
+**Applicability:** Records with available, non-missing DOMAIN values.
+
+**Violation condition:** The observed DOMAIN value does not exactly match the submitted domain identifier.
+
+**Severity:** ERROR.
+
+**Reporting unit:** One issue per affected record.
+
+**Dependencies:** GEN01 and GEN04.
+
+**Example test cases:**
+
+| Submitted Domain | DOMAIN Value | Expected Result |
+| ----- | ----- | ----- |
+| DM | DM | PASS |
+| DM | AE | ERROR |
+| AE | ae | ERROR |
+| LB | "LB " | ERROR |
+| LB | NA | Handled by GEN04 |
+
+#### **8.4.5 GEN04 — Required Value Completeness**
+
+**Applicable domains:** DM, AE, LB
+
+**Source type:** SDTM
+
+**Applicability:** Available selected variables designated as Required.
+
+**Violation condition:** An applicable required variable contains a missing value according to Section 8.3.1.
+
+**Severity:** ERROR.
+
+**Reporting unit:** One issue per affected record-variable combination.
+
+**Dependencies:** GEN01.
+
+**Example test cases:**
+
+| Variable | Observed Value | Expected Result |
+| ----- | ----- | ----- |
+| USUBJID | "SUB001" | PASS |
+| USUBJID | NA | ERROR |
+| AETERM | Empty string | ERROR |
+| LBTESTCD | Whitespace only | ERROR |
+
+Missing values in Expected or Permissible variables will not automatically be flagged by GEN04.
+
+Conditional completeness checks will be implemented through the applicable domain-specific rules.
+
+#### **8.4.6 GEN05 — Exact Duplicate Records**
+
+**Applicable domains:** DM, AE, LB
+
+**Variables:** All original dataset columns.
+
+**Source type:** CUSTOM, supporting dataset integrity assessment.
+
+**Applicability:** All submitted records.
+
+**Violation condition:** Two or more records contain identical values across all original dataset variables.
+
+Missing values in corresponding positions will be treated as equal for duplicate identification.
+
+Internal row identifiers generated by the QC engine will not be included in the duplicate comparison.
+
+**Severity:** ERROR.
+
+**Reporting unit:** One issue per record belonging to an exact duplicate group.
+
+All records in a duplicate group will be reported, including the first occurrence.
+
+**Example test cases:**
+
+| Condition | Expected Result |
+| ----- | ----- |
+| All records are distinct | PASS |
+| Two identical records | Two reported issues |
+| Three identical records | Three reported issues |
+| Identical subject IDs but different remaining values | No GEN05 issue |
+
+GEN06 will separately assess record key uniqueness.
+
+#### **8.4.7 GEN06 — Record Key Uniqueness**
+
+**Applicable domains:** DM, AE, LB
+
+**Source type:** SDTM, with project-defined record identification keys.
+
+**Domain-specific keys:**
+
+| Domain | Record Key |
+| ----- | ----- |
+| DM | STUDYID, USUBJID |
+| AE | STUDYID, USUBJID, AESEQ |
+| LB | STUDYID, USUBJID, LBSEQ |
+
+**Applicability:** Records with complete and usable record keys.
+
+Numeric sequence components will be compared using their valid numerical representations.
+
+**Violation condition:** Two or more records share the same domain-specific record key.
+
+**Severity:** ERROR.
+
+**Reporting unit:** One issue per affected record belonging to a duplicate key group.
+
+All records within the duplicate key group will be reported.
+
+**Dependencies:** GEN01, GEN02, and GEN04.
+
+**Example test cases:**
+
+| Domain | Condition | Expected Result |
+| ----- | ----- | ----- |
+| DM | Unique subject keys | PASS |
+| DM | Same subject key appears twice | Two issues |
+| AE | Same subject has AESEQ 1 and 2 | PASS |
+| AE | Same subject has two AESEQ 1 records | Two issues |
+| LB | Different subjects have LBSEQ 1 | PASS |
+| LB | One component of the record key is missing | Excluded from GEN06 matching |
+
+Exact duplicate records may legitimately produce both GEN05 and GEN06 issues because they violate two distinct validation requirements.
+
+#### **8.4.8 GEN07 — Controlled Terminology Validity**
+
+**Applicable domains:** DM, AE, LB
+
+**Source type:** CONTROLLED\_TERMINOLOGY
+
+**Selected variables:**
+
+| Domain | Variables |
+| ----- | ----- |
+| DM | SEX, RACE, AGEU |
+| AE | AESEV, AESER, AEOUT, available seriousness criteria |
+| LB | LBTESTCD, LBSTAT, LBNRIND, LBDRVFL, LBSTRESU where applicable |
+
+The selected codelists will be extracted from the fixed CDISC Controlled Terminology release and stored in package metadata.
+
+**Applicability:** Available, non-missing values with a defined terminology mapping.
+
+**Violation condition:** The observed value does not match an applicable allowed submission value.
+
+**Severity:**
+
+* Invalid value in a non-extensible codelist: ERROR.  
+* Unrecognized value in an extensible codelist: WARNING.  
+* Incorrect formatting of a recognized standard value: ERROR.  
+* Violation of an applicable variable-specific terminology restriction: ERROR.
+
+Variable-specific restrictions will take precedence over general codelist membership.
+
+For example, a flag restricted to "Y" or missing will not automatically accept "N" merely because "N" exists in the broader Yes/No codelist.
+
+**Reporting unit:** One issue per affected record-variable combination.
+
+**Dependencies:** GEN01 and GEN04.
+
+**Example test cases:**
+
+| Variable | Observed Value | Expected Result |
+| ----- | ----- | ----- |
+| AESER | Y | PASS |
+| AESER | N | PASS |
+| AESER | MAYBE | ERROR |
+| AESER | y | ERROR |
+| LBSTAT | NOT DONE | PASS |
+| LBDRVFL | Y | PASS |
+| LBDRVFL | N | ERROR |
+| LBTESTCD | Unrecognized extension | WARNING |
+
+Allowed values and extensibility status will be determined using the selected terminology version.
+
+#### **8.4.9 GEN08 — Numerical Range and Sequence Validity**
+
+**Applicable domains:** AE, LB
+
+**Variables:** AESEQ, LBSEQ
+
+**Source type:** CUSTOM
+
+**Applicability:** Available, non-missing sequence numbers that have passed GEN02.
+
+**Validation logic:** Sequence numbers must satisfy the project-defined positive integer convention.
+
+**Violation conditions:**
+
+* Sequence number is less than or equal to zero.  
+* Sequence number is not an integer.
+
+**Severity:** ERROR under the project-defined sequence convention.
+
+**Reporting unit:** One issue per affected record-variable combination.
+
+**Dependencies:** GEN01, GEN02, and GEN04.
+
+**Example test cases:**
+
+| Observed Value | Expected Result |
+| ----- | ----- |
+| 1 | PASS |
+| 100 | PASS |
+| 0 | ERROR |
+| \-1 | ERROR |
+| 1.5 | ERROR |
+| "ABC" | Handled by GEN02 |
+| NA | Handled by GEN04 |
+
+Sequence numbers will not be required to start at 1 or form consecutive sequences.
+
+Age plausibility will be evaluated exclusively through DM02.
+
+General laboratory numerical plausibility checks will not be included in the initial implementation.
+
+#### **8.4.10 GEN09 — Date Representation Validity**
+
+**Applicable domains:** DM, AE, LB
+
+**Source type:** SDTM
+
+**Selected variables:**
+
+| Domain | Date Variables |
+| ----- | ----- |
+| DM | RFSTDTC, RFENDTC |
+| AE | AESTDTC, AEENDTC |
+| LB | LBDTC |
+
+**Applicability:** Available, non-missing date or date-time values.
+
+The initial implementation will support commonly used SDTM date and date-time representations.
+
+| Representation | Example |
+| ----- | ----- |
+| Year | 2025 |
+| Year and month | 2025-01 |
+| Complete date | 2025-01-15 |
+| Date and hour/minute | 2025-01-15T14:30 |
+| Date and hour/minute/second | 2025-01-15T14:30:25 |
+| Date-time with fractional seconds | 2025-01-15T14:30:25.123 |
+| Date-time with time zone | 2025-01-15T14:30:25Z |
+
+The validation procedure will evaluate format structure and calendar validity, including leap years, valid month ranges, and valid day ranges.
+
+**Violation condition:** A non-missing date value contains a demonstrably invalid date or date-time representation.
+
+**Severity:** ERROR.
+
+**Reporting unit:** One issue per affected record-variable combination.
+
+**Dependencies:** GEN01.
+
+**Example test cases:**
+
+| Observed Value | Expected Result |
+| ----- | ----- |
+| 2025 | PASS |
+| 2025-01 | PASS |
+| 2024-02-29 | PASS |
+| 2025-02-29 | ERROR |
+| 2025-02-30 | ERROR |
+| 2025-13 | ERROR |
+| 01/15/2025 | ERROR |
+| 2025-01-15T14:30 | PASS |
+| NA | Not evaluated |
+
+Valid but unsupported SDTM representations, including more complex incomplete date structures, will be documented as unsupported and excluded from dependent date comparisons rather than automatically classified as invalid.
+
+The initial implementation will not claim complete ISO 8601 validation coverage.
+
+#### **8.4.11 GEN10 — Chronological Consistency**
+
+**Applicable domains:** DM, AE
+
+**Source type:** SDTM
+
+**Date pairs:**
+
+| Domain | Start Variable | End Variable |
+| ----- | ----- | ----- |
+| DM | RFSTDTC | RFENDTC |
+| AE | AESTDTC | AEENDTC |
+
+**Applicability:** Records with available, valid, and comparable start and end dates.
+
+Partial dates will be represented internally as intervals of possible dates or times.
+
+For example:
+
+| Date Value | Possible Date Interval |
+| ----- | ----- |
+| 2025 | January 1–December 31, 2025 |
+| 2025-02 | February 1–February 28, 2025 |
+| 2025-03-15 | Entire calendar day of March 15, 2025 |
+
+Let the possible start interval be represented by S\_min and S\_max, and the possible end interval by E\_min and E\_max.
+
+**Validation logic:**
+
+* Definite violation: E\_max is earlier than S\_min.  
+* Definite valid ordering: E\_min is on or after S\_max, or exact comparable values establish valid ordering.  
+* Otherwise: Ordering cannot be determined with certainty.
+
+Identical complete calendar dates without time information will not be flagged as chronological violations.
+
+**Severity:** ERROR for definite chronological violations only.
+
+**Reporting unit:** One issue per affected record and date pair.
+
+**Dependencies:** GEN09.
+
+**Example test cases:**
+
+| Start Date | End Date | Expected Result |
+| ----- | ----- | ----- |
+| 2025-01-01 | 2025-01-15 | PASS |
+| 2025-01-15 | 2025-01-01 | ERROR |
+| 2025-04-01 | 2025-02 | ERROR |
+| 2025-01-01 | 2025-03 | PASS |
+| 2025-03-15 | 2025-03 | Indeterminate; no issue |
+| 2025-02-30 | 2025-03-01 | Comparison excluded |
+| 2025-01-01 | NA | Comparison excluded |
+
+Indeterminate comparisons will not generate chronological error issues.
+
+The number of records that cannot be evaluated will be documented through the check execution information.
+
+### **8.5 Domain Metadata**
+
+Domain metadata will specify the selected variables, core designations, expected types, record keys, terminology mappings, and date variables required by the primary and domain-specific checks.
+
+The following tables define the working validation scope. Variable core designations will be reconciled with the official SDTMIG v3.3 variable specifications before implementation.
+
+#### **8.5.1 DM Metadata**
+
+| Variable | Expected Type | Validation Purpose |
+| ----- | ----- | ----- |
+| STUDYID | Character | Structure, completeness, keys, cross-domain consistency |
+| DOMAIN | Character | Structure, completeness, domain validity |
+| USUBJID | Character | Structure, completeness, keys, cross-domain consistency |
+| SUBJID | Character | Subject identifier completeness |
+| AGE | Numeric | Type compatibility, age plausibility |
+| AGEU | Character | Terminology, age consistency |
+| SEX | Character | Completeness where required, terminology |
+| RACE | Character | Terminology |
+| RFSTDTC | Character | Date validity and chronological consistency |
+| RFENDTC | Character | Date validity and chronological consistency |
+| ARMCD | Character | Treatment arm mapping |
+| ARM | Character | Treatment arm mapping |
+
+Record key: STUDYID, USUBJID.
+
+#### **8.5.2 AE Metadata**
+
+| Variable | Expected Type | Validation Purpose |
+| ----- | ----- | ----- |
+| STUDYID | Character | Structure, completeness, keys, cross-domain consistency |
+| DOMAIN | Character | Structure, completeness, domain validity |
+| USUBJID | Character | Structure, completeness, keys, cross-domain consistency |
+| AESEQ | Numeric | Completeness, key uniqueness, sequence validity |
+| AETERM | Character | Completeness, potential duplicate events |
+| AEDECOD | Character | Coding completeness |
+| AESEV | Character | Controlled terminology |
+| AESER | Character | Controlled terminology, seriousness consistency |
+| AEOUT | Character | Controlled terminology, outcome consistency |
+| AESTDTC | Character | Date validity, chronology, potential duplicate events |
+| AEENDTC | Character | Date validity, chronology, outcome consistency |
+| AESDTH | Character | Death-related seriousness criterion |
+| AESLIFE | Character | Life-threatening seriousness criterion |
+| AESHOSP | Character | Hospitalization seriousness criterion |
+| AESDISAB | Character | Disability seriousness criterion |
+| AESCONG | Character | Congenital anomaly seriousness criterion |
+| AESMIE | Character | Other medically important seriousness criterion |
+| AEGRPID | Character | Optional support for potential duplicate event assessment |
+
+Record key: STUDYID, USUBJID, AESEQ.
+
+The seriousness criterion variables and AEGRPID will be used when available.
+
+#### **8.5.3 LB Metadata**
+
+| Variable | Expected Type | Validation Purpose |
+| ----- | ----- | ----- |
+| STUDYID | Character | Structure, completeness, keys, cross-domain consistency |
+| DOMAIN | Character | Structure, completeness, domain validity |
+| USUBJID | Character | Structure, completeness, keys, cross-domain consistency |
+| LBSEQ | Numeric | Completeness, key uniqueness, sequence validity |
+| LBTESTCD | Character | Completeness, terminology, test mapping |
+| LBTEST | Character | Completeness, test mapping |
+| LBORRES | Character | Original result completeness |
+| LBORRESU | Character | Supporting original unit information |
+| LBSTRESC | Character | Standardized result consistency |
+| LBSTRESN | Numeric | Type compatibility, result consistency, reference range assessment |
+| LBSTRESU | Character | Standard unit completeness and terminology |
+| LBSTNRLO | Numeric | Reference range consistency |
+| LBSTNRHI | Numeric | Reference range consistency |
+| LBNRIND | Character | Terminology, reference range indicator consistency |
+| LBSTAT | Character | Terminology, completion status consistency |
+| LBREASND | Character | Supporting test completion information |
+| LBDRVFL | Character | Derived result identification |
+| LBDTC | Character | Date validity |
+| VISITNUM | Numeric | Type compatibility |
+| VISIT | Character | Supporting visit information |
+
+Record key: STUDYID, USUBJID, LBSEQ.
+
+Variables used only as supporting information will not automatically introduce additional QC rules.
+
+### **8.6 DM-Specific QC Rules**
+
+The following three rule templates will be incorporated into check\_dm().
+
+| Rule ID | Rule Name | Issue Type | Severity | Source Type |
+| ----- | ----- | ----- | ----- | ----- |
+| DM01 | Age Unit Completeness | MISSING | WARNING | SDTM |
+| DM02 | Age Plausibility | RANGE | WARNING | CUSTOM |
+| DM03 | Treatment Arm Mapping Consistency | CONSISTENCY | WARNING | CUSTOM |
+
+#### **8.6.1 DM01 — Age Unit Completeness**
+
+**Variables:** AGE, AGEU
+
+**Applicability:** Records with a valid, non-missing AGE.
+
+**Violation condition:** AGE is available, but AGEU is missing.
+
+**Severity:** WARNING.
+
+**Reporting unit:** One issue per affected record.
+
+**Dependencies:** GEN01, GEN02, and GEN04.
+
+**Example test cases:**
+
+| AGE | AGEU | Expected Result |
+| ----- | ----- | ----- |
+| 45 | YEARS | PASS |
+| 24 | MONTHS | PASS |
+| 45 | NA | WARNING |
+| NA | NA | Not applicable |
+| 45 | INVALID | Handled by GEN07 |
+
+If AGEU is unavailable as a column, GEN01 will report the corresponding column issue when applicable, and DM01 will be skipped.
+
+#### **8.6.2 DM02 — Age Plausibility**
+
+**Variables:** AGE, AGEU
+
+**Applicability:** Records with numerically valid AGE values and supported, valid age units.
+
+**Project-defined plausible age ranges:**
+
+| AGEU | Minimum | Maximum |
+| ----- | ----- | ----- |
+| YEARS | 0 | 120 |
+| MONTHS | 0 | 1,440 |
+| WEEKS | 0 | 6,262 |
+| DAYS | 0 | 43,830 |
+
+These thresholds are project-specific plausibility limits rather than official CDISC age requirements.
+
+Only age units supported by the selected controlled terminology and package metadata will be evaluated.
+
+**Violation condition:** AGE is below the applicable minimum or above the applicable maximum.
+
+Boundary values will be included in the permitted range.
+
+**Severity:** WARNING.
+
+**Reporting unit:** One issue per affected record.
+
+**Dependencies:** GEN02, GEN07, and DM01.
+
+**Example test cases:**
+
+| AGE | AGEU | Expected Result |
+| ----- | ----- | ----- |
+| 45 | YEARS | PASS |
+| 0 | YEARS | PASS |
+| 120 | YEARS | PASS |
+| 121 | YEARS | WARNING |
+| \-5 | YEARS | WARNING |
+| 180 | DAYS | PASS |
+| 180 | YEARS | WARNING |
+| 24 | MONTHS | PASS |
+| 45 | NA | Excluded; handled by DM01 |
+
+#### **8.6.3 DM03 — Treatment Arm Mapping Consistency**
+
+**Variables:** STUDYID, ARMCD, ARM
+
+**Applicability:** Records with available, non-missing study identifiers, planned arm codes, and planned arm descriptions.
+
+**Validation logic:**
+
+Within each study, evaluate whether an ARMCD value maps consistently to a single ARM description.
+
+**Violation condition:** The same ARMCD is associated with more than one distinct ARM description within the same study.
+
+**Severity:** WARNING.
+
+**Reporting unit:** One issue per affected record belonging to an inconsistent mapping group.
+
+All records associated with the inconsistent mapping will be reported.
+
+The package will not assume which arm description is correct.
+
+**Dependencies:** GEN01.
+
+**Example test cases:**
+
+| ARMCD | ARM | Expected Result |
+| ----- | ----- | ----- |
+| PBO | Placebo | PASS when mapping is consistent |
+| TRT | Active Treatment | PASS when mapping is consistent |
+| PBO | Active Treatment | WARNING when PBO also maps to Placebo |
+| NA | NA | Not evaluated |
+
+Missing planned arm information will not automatically constitute a DM03 violation.
+
+Validation against the Trial Arms (TA) domain will not be included in the initial implementation.
+
+### **8.7 AE-Specific QC Rules**
+
+The following four rule templates will be incorporated into check\_ae().
+
+| Rule ID | Rule Name | Issue Type | Severity | Source Type |
+| ----- | ----- | ----- | ----- | ----- |
+| AE01 | Seriousness Consistency | CONSISTENCY | ERROR | SDTM |
+| AE02 | Resolved Event End Date Completeness | MISSING | WARNING | CUSTOM |
+| AE03 | Adverse Event Coding Completeness | MISSING | WARNING | CUSTOM |
+| AE04 | Potential Duplicate Clinical Events | DUPLICATE | WARNING | CUSTOM |
+
+#### **8.7.1 AE01 — Seriousness Consistency**
+
+**Variables:**
+
+* AESER  
+* AEOUT  
+* AESDTH  
+* AESLIFE  
+* AESHOSP  
+* AESDISAB  
+* AESCONG  
+* AESMIE
+
+**Applicability:** Records with valid available seriousness information.
+
+Available seriousness criteria will be evaluated without requiring all optional seriousness criterion columns to be present.
+
+**Violation conditions:**
+
+* AEOUT equals FATAL, but AESER equals N.  
+* At least one available seriousness criterion equals Y, but AESER equals N.
+
+**Severity:** ERROR.
+
+**Reporting unit:** One issue per affected record.
+
+If multiple seriousness contradictions are identified for the same record, the observed\_value and message fields will summarize the triggered conditions within one AE01 issue.
+
+**Dependencies:** GEN01 and GEN07.
+
+**Example test cases:**
+
+| AEOUT | AESER | AESHOSP | Expected Result |
+| ----- | ----- | ----- | ----- |
+| FATAL | Y | NA | PASS |
+| FATAL | N | NA | ERROR |
+| RECOVERED/RESOLVED | N | Y | ERROR |
+| RECOVERED/RESOLVED | Y | Y | PASS |
+| RECOVERED/RESOLVED | Y | NA | No contradiction identified |
+
+AESER equal to Y with missing seriousness criterion information will not automatically be considered invalid.
+
+Adverse event severity will not be used to determine seriousness.
+
+#### **8.7.2 AE02 — Resolved Event End Date Completeness**
+
+**Variables:** AEOUT, AEENDTC
+
+**Applicability:** Records with valid AEOUT equal to RECOVERED/RESOLVED.
+
+**Violation condition:** AEENDTC is missing.
+
+**Severity:** WARNING.
+
+**Reporting unit:** One issue per affected record.
+
+**Dependencies:** GEN01 and GEN07.
+
+**Example test cases:**
+
+| AEOUT | AEENDTC | Expected Result |
+| ----- | ----- | ----- |
+| RECOVERED/RESOLVED | 2025-01-15 | PASS |
+| RECOVERED/RESOLVED | 2025-01 | PASS for completeness |
+| RECOVERED/RESOLVED | NA | WARNING |
+| NOT RECOVERED/NOT RESOLVED | NA | Not applicable |
+| UNKNOWN | NA | Not applicable |
+
+The rule will assess completeness rather than infer an event end date.
+
+Invalid available dates will be handled by GEN09.
+
+#### **8.7.3 AE03 — Adverse Event Coding Completeness**
+
+**Variables:** AETERM, AEDECOD
+
+**Applicability:** Records with available, non-missing reported adverse event terms.
+
+**Violation condition:** AETERM is available, but AEDECOD is missing.
+
+**Severity:** WARNING.
+
+**Reporting unit:** One issue per affected record.
+
+**Dependencies:** GEN01 and GEN04.
+
+**Example test cases:**
+
+| AETERM | AEDECOD | Expected Result |
+| ----- | ----- | ----- |
+| Pounding headache | Headache | PASS |
+| Pounding headache | NA | WARNING |
+| NA | NA | Not applicable; AETERM handled by GEN04 |
+
+The initial implementation will assess coding completeness only.
+
+The package will not validate the clinical correctness of a MedDRA coding decision or require access to the MedDRA dictionary.
+
+#### **8.7.4 AE04 — Potential Duplicate Clinical Events**
+
+**Variables:**
+
+* STUDYID  
+* USUBJID  
+* AESEQ  
+* AETERM  
+* AESTDTC  
+* AEENDTC  
+* AEGRPID, where available
+
+**Applicability:** Records with complete subject identifiers, valid sequence numbers, non-missing AETERM, and valid supported AESTDTC values.
+
+AEENDTC may be missing.
+
+**Validation logic:**
+
+Identify records sharing identical values for the following matching variables:
+
+* STUDYID  
+* USUBJID  
+* AETERM  
+* AESTDTC  
+* AEENDTC
+
+Two missing AEENDTC values may be considered equal for potential duplicate matching.
+
+Matching will use preserved character values without automatic case conversion or text normalization.
+
+**Violation condition:** Multiple records share the defined event characteristics but have distinct valid AESEQ values.
+
+**Severity:** WARNING.
+
+**Reporting unit:** One issue per affected record belonging to a potential duplicate event group.
+
+**Dependencies:** GEN02, GEN04, GEN06, GEN08, and GEN09.
+
+**Example test cases:**
+
+| Subject | AESEQ | AETERM | Start Date | End Date | Expected Result |
+| ----- | ----- | ----- | ----- | ----- | ----- |
+| SUB001 | 1 | HEADACHE | 2025-01-01 | NA | WARNING |
+| SUB001 | 2 | HEADACHE | 2025-01-01 | NA | WARNING |
+| SUB001 | 3 | HEADACHE | 2025-01-15 | NA | No issue |
+
+Potential duplicate events will not be interpreted as confirmed duplicate records.
+
+Where available, AEGRPID and other supporting information may be included in the issue description to facilitate review of legitimately split or repeated event records.
+
+### **8.8 LB-Specific QC Rules**
+
+The following seven rule templates will be incorporated into check\_lb().
+
+| Rule ID | Rule Name | Issue Type | Severity | Source Type |
+| ----- | ----- | ----- | ----- | ----- |
+| LB01 | Laboratory Test Mapping Consistency | CONSISTENCY | ERROR / WARNING | CONTROLLED\_TERMINOLOGY / CUSTOM |
+| LB02 | Test Completion and Result Consistency | CONSISTENCY | ERROR | SDTM |
+| LB03 | Laboratory Result Completeness | MISSING | WARNING | SDTM / CUSTOM |
+| LB04 | Standardized Result Consistency | CONSISTENCY | ERROR / WARNING | SDTM |
+| LB05 | Reference Range Ordering | CONSISTENCY | ERROR | CUSTOM |
+| LB06 | Reference Range Indicator Consistency | CONSISTENCY | WARNING | CUSTOM |
+| LB07 | Standard Unit Completeness | MISSING | WARNING | CUSTOM |
+
+#### **8.8.1 LB01 — Laboratory Test Mapping Consistency**
+
+**Variables:** LBTESTCD, LBTEST
+
+**Applicability:** Records with available, non-missing laboratory test codes and names.
+
+**Validation logic:**
+
+For laboratory test codes included in the selected CDISC terminology release, compare the observed test name against the corresponding permitted test name mapping.
+
+For laboratory test codes outside the standard extensible codelist, evaluate whether each code is associated with a consistent test name within the submitted study.
+
+**Violation conditions and severity:**
+
+| Condition | Severity |
+| ----- | ----- |
+| Recognized standard code paired with an incompatible standard test name | ERROR |
+| Non-standard extension code associated with multiple inconsistent test names | WARNING |
+| Extension code with a consistent internal mapping | No LB01 issue |
+
+Unrecognized terminology values may be separately reported through GEN07.
+
+**Reporting unit:** One issue per affected record.
+
+**Dependencies:** GEN01 and GEN07.
+
+**Example test cases:**
+
+| LBTESTCD | LBTEST | Expected Result |
+| ----- | ----- | ----- |
+| GLUC | Glucose | PASS |
+| ALB | Albumin | PASS |
+| GLUC | Albumin | ERROR |
+| Extension code | Consistent extension name | No LB01 issue |
+| Extension code | Multiple incompatible names | WARNING |
+
+Official test code-name mappings will be obtained from the selected terminology release rather than inferred exclusively from the reference datasets.
+
+#### **8.8.2 LB02 — Test Completion and Result Consistency**
+
+**Variables:** LBSTAT, LBORRES, LBSTRESC, LBSTRESN
+
+**Applicability:** Records with LBSTAT equal to NOT DONE.
+
+**Violation condition:** At least one available result variable contains a non-missing laboratory result.
+
+**Severity:** ERROR.
+
+**Reporting unit:** One issue per affected record.
+
+When multiple result variables are populated, their values will be included in a single consolidated issue message.
+
+**Dependencies:** GEN01 and GEN07.
+
+**Example test cases:**
+
+| LBSTAT | LBORRES | LBSTRESC | LBSTRESN | Expected Result |
+| ----- | ----- | ----- | ----- | ----- |
+| NOT DONE | NA | NA | NA | PASS |
+| NOT DONE | 100 | NA | NA | ERROR |
+| NOT DONE | NA | 100 | 100 | ERROR |
+| NA | 100 | 100 | 100 | Not applicable |
+
+#### **8.8.3 LB03 — Laboratory Result Completeness**
+
+**Variables:** LBSTAT, LBDRVFL, LBORRES, LBSTRESC, LBSTRESN
+
+**Applicability:** Records not explicitly marked as NOT DONE.
+
+**Validation logic:**
+
+For non-derived records, evaluate the availability of the original laboratory result.
+
+For derived records identified by LBDRVFL equal to Y, allow LBORRES to be missing when appropriate standardized result information is available.
+
+**Violation conditions:**
+
+* A non-derived record has a missing original result where one is expected.  
+* A derived record has no available original or standardized result information.
+
+**Severity:** WARNING.
+
+**Reporting unit:** One issue per affected record.
+
+**Dependencies:** GEN01, GEN02, and GEN07.
+
+**Example test cases:**
+
+| LBSTAT | LBDRVFL | LBORRES | LBSTRESC | LBSTRESN | Expected Result |
+| ----- | ----- | ----- | ----- | ----- | ----- |
+| NOT DONE | NA | NA | NA | NA | Not applicable |
+| NA | NA | 100 | 100 | 100 | PASS |
+| NA | NA | NA | NA | NA | WARNING |
+| NA | Y | NA | 100 | 100 | PASS |
+| NA | Y | NA | NA | NA | WARNING |
+
+If derivation information is unavailable and an original result is missing while standardized results exist, the package will conservatively flag the record for review rather than assert a confirmed error.
+
+#### **8.8.4 LB04 — Standardized Result Consistency**
+
+**Variables:** LBSTRESC, LBSTRESN
+
+**Applicability:** Completed laboratory records with available standardized result information.
+
+**Validation logic:**
+
+Where LBSTRESC contains a valid finite numerical representation, compare its numerical value against LBSTRESN.
+
+A numerical tolerance will be used to account for floating-point representation differences.
+
+The proposed tolerance condition is:
+
+Absolute difference ≤ 1 × 10⁻⁸ × max(1, absolute value of the character-based numerical result, absolute value of the numeric result).
+
+**Violation conditions and severity:**
+
+* Both results are numerically valid but differ beyond the tolerance: ERROR.  
+* LBSTRESC contains a valid numerical result, but LBSTRESN is missing: WARNING.  
+* LBSTRESN is available but LBSTRESC is missing: WARNING.
+
+**Reporting unit:** One issue per affected record.
+
+**Dependencies:** GEN01, GEN02, and LB02.
+
+**Example test cases:**
+
+| LBSTRESC | LBSTRESN | Expected Result |
+| ----- | ----- | ----- |
+| "100" | 100 | PASS |
+| "100.00" | 100 | PASS |
+| "0.3" | 0.30000000000000004 | PASS |
+| "100" | 150 | ERROR |
+| "100" | NA | WARNING |
+| NA | 100 | WARNING |
+| "POSITIVE" | NA | Not applicable |
+| "NEGATIVE" | NA | Not applicable |
+| "\<5" | NA | Not applicable to numerical equality |
+
+Qualitative results, inequality-based results, and other non-numeric standardized character representations will not be subjected to numerical equality comparisons.
+
+The initial implementation will not attempt to interpret or convert special laboratory result representations.
+
+#### **8.8.5 LB05 — Reference Range Ordering**
+
+**Variables:** LBSTNRLO, LBSTNRHI
+
+**Applicability:** Records with two available, valid, finite numerical reference limits.
+
+**Violation condition:** LBSTNRLO is greater than LBSTNRHI.
+
+**Severity:** ERROR.
+
+**Reporting unit:** One issue per affected record.
+
+**Dependencies:** GEN01 and GEN02.
+
+**Example test cases:**
+
+| LBSTNRLO | LBSTNRHI | Expected Result |
+| ----- | ----- | ----- |
+| 70 | 100 | PASS |
+| 100 | 70 | ERROR |
+| 70 | 70 | PASS |
+| NA | 100 | Not evaluated |
+| 70 | NA | Not evaluated |
+
+Records with invalid reference range ordering will be excluded from LB06.
+
+#### **8.8.6 LB06 — Reference Range Indicator Consistency**
+
+**Variables:** LBSTRESN, LBSTNRLO, LBSTNRHI, LBNRIND
+
+**Applicability:**
+
+Records satisfying all of the following conditions:
+
+* A valid numerical standardized result is available.  
+* Both numerical reference limits are available.  
+* Reference limits satisfy LB05.  
+* LBNRIND is available and equals LOW, NORMAL, or HIGH.  
+* The result and reference limits are understood to use comparable standardized units.  
+* No known test-specific interpretation prevents direct numerical comparison.
+
+**Validation logic:**
+
+| Condition | Expected Indicator |
+| ----- | ----- |
+| LBSTRESN is below LBSTNRLO | LOW |
+| LBSTRESN is between LBSTNRLO and LBSTNRHI, inclusive | NORMAL |
+| LBSTRESN is above LBSTNRHI | HIGH |
+
+**Violation condition:** The observed LBNRIND differs from the expected indicator under the defined numerical comparison.
+
+**Severity:** WARNING.
+
+**Reporting unit:** One issue per affected record.
+
+**Dependencies:** GEN02, GEN07, LB02, LB04, and LB05.
+
+**Example test cases:**
+
+| LBSTRESN | LBSTNRLO | LBSTNRHI | LBNRIND | Expected Result |
+| ----- | ----- | ----- | ----- | ----- |
+| 80 | 70 | 100 | NORMAL | PASS |
+| 150 | 70 | 100 | HIGH | PASS |
+| 50 | 70 | 100 | LOW | PASS |
+| 150 | 70 | 100 | NORMAL | WARNING |
+| 70 | 70 | 100 | NORMAL | PASS |
+| 100 | 70 | 100 | HIGH | WARNING |
+| 80 | 100 | 70 | NORMAL | Excluded; handled by LB05 |
+| 80 | NA | 100 | NORMAL | Not evaluated |
+
+The initial implementation will not evaluate one-sided reference ranges, character-based reference ranges, or special reference range indicator categories.
+
+Clinically abnormal laboratory results will not automatically be classified as data quality issues.
+
+#### **8.8.7 LB07 — Standard Unit Completeness**
+
+**Variables:** LBTESTCD, LBSTRESN, LBSTRESU
+
+**Applicability:** Records with valid numerical standardized results for selected laboratory tests known to require measurement units.
+
+A small project-specific metadata table will identify laboratory tests for which standard unit completeness is expected.
+
+**Violation condition:** A numerical standardized result is available for a selected unit-requiring test, but LBSTRESU is missing.
+
+**Severity:** WARNING.
+
+**Reporting unit:** One issue per affected record.
+
+**Dependencies:** GEN01, GEN02, and LB02.
+
+**Example test cases:**
+
+| Laboratory Test | LBSTRESN | LBSTRESU | Expected Result |
+| ----- | ----- | ----- | ----- |
+| Glucose | 100 | mg/dL | PASS for completeness |
+| Glucose | 100 | NA | WARNING |
+| Selected unit-requiring test | NA | NA | Not applicable |
+| Unitless numerical test | 1.2 | NA | Not applicable |
+
+Non-missing standardized units will be evaluated through GEN07 using the applicable controlled terminology.
+
+LB07 will not independently duplicate terminology violations reported by GEN07.
+
+The initial implementation will not validate test-specific unit mappings, perform laboratory unit conversion, or establish clinical plausibility ranges for laboratory measurements.
+
+### **8.9 Cross-Domain QC Rules**
+
+Cross-domain QC rules will be incorporated into check\_cross\_domain().
+
+| Rule ID | Rule Name | Issue Type | Severity | Source Type |
+| ----- | ----- | ----- | ----- | ----- |
+| CD01 | AE-to-DM Subject Referential Integrity | CROSS\_DOMAIN | ERROR | SDTM |
+| CD02 | LB-to-DM Subject Referential Integrity | CROSS\_DOMAIN | ERROR | SDTM |
+| CD03 | Single-Study Identifier Consistency | CROSS\_DOMAIN | ERROR | CUSTOM |
+
+#### **8.9.1 CD01 — AE-to-DM Subject Referential Integrity**
+
+**Domains:** DM, AE
+
+**Variables:** STUDYID, USUBJID
+
+**Applicability:** Both DM and AE are submitted, and the necessary key variables are available.
+
+AE records must have complete, usable subject keys.
+
+**Validation logic:**
+
+Compare each eligible AE subject key against the subject keys available in DM.
+
+**Violation condition:** An eligible AE subject key has no corresponding DM subject key.
+
+**Severity:** ERROR.
+
+**Reporting unit:** One issue per affected AE record.
+
+The domain field will equal AE.
+
+**Dependencies:** GEN01, GEN04, and CD03.
+
+**Example test cases:**
+
+| AE Subject Key | Present in DM | Expected Result |
+| ----- | ----- | ----- |
+| STUDY001, SUB001 | Yes | PASS |
+| STUDY001, SUB999 | No | ERROR |
+| STUDY001, NA | Not applicable | Handled by GEN04 |
+
+If AE is submitted without DM, the rule will be classified as SKIPPED.
+
+Records already excluded because of a confirmed study identifier mismatch under CD03 will not generate an additional CD01 issue for the same mismatch.
+
+#### **8.9.2 CD02 — LB-to-DM Subject Referential Integrity**
+
+**Domains:** DM, LB
+
+**Variables:** STUDYID, USUBJID
+
+**Applicability:** Both DM and LB are submitted, and the necessary key variables are available.
+
+LB records must have complete, usable subject keys.
+
+**Validation logic:**
+
+Compare each eligible LB subject key against the subject keys available in DM.
+
+**Violation condition:** An eligible LB subject key has no corresponding DM subject key.
+
+**Severity:** ERROR.
+
+**Reporting unit:** One issue per affected LB record.
+
+The domain field will equal LB.
+
+**Dependencies:** GEN01, GEN04, and CD03.
+
+**Example test cases:**
+
+| LB Subject Key | Present in DM | Expected Result |
+| ----- | ----- | ----- |
+| STUDY001, SUB001 | Yes | PASS |
+| STUDY001, SUB999 | No | ERROR |
+| STUDY001, NA | Not applicable | Handled by GEN04 |
+
+If LB is submitted without DM, the rule will be classified as SKIPPED.
+
+Records already excluded because of a confirmed study identifier mismatch under CD03 will not generate an additional CD02 issue for the same mismatch.
+
+#### **8.9.3 CD03 — Single-Study Identifier Consistency**
+
+**Domains:** DM, AE, LB
+
+**Variables:** STUDYID
+
+**Applicability:** Submitted datasets containing available, non-missing study identifiers.
+
+The package assumes that all submitted datasets belong to a single clinical study.
+
+**Validation logic:**
+
+If DM contains one distinct non-missing STUDYID, use it as the reference study identifier for the other submitted datasets.
+
+If DM is unavailable or does not establish a unique study identifier, evaluate study identifier consistency without selecting an arbitrary reference value.
+
+**Violation conditions:**
+
+* A record in AE or LB contains a study identifier different from the established DM reference.  
+* A submitted dataset contains more than one distinct non-missing study identifier.  
+* Multiple submitted datasets contain inconsistent study identifiers when no valid DM reference is available.
+
+**Severity:** ERROR.
+
+**Reporting unit:**
+
+* When a valid DM reference exists: One issue per record with an inconsistent study identifier.  
+* When no reliable reference can be established: Dataset-level issues identifying the affected datasets without assuming which study identifier is correct.
+
+For within-domain multiple-study violations without a reliable reference, one dataset-level issue will be reported for each affected domain.
+
+Missing STUDYID values will be handled by GEN04 rather than CD03.
+
+**Example test cases:**
+
+| DM STUDYID | AE STUDYID | LB STUDYID | Expected Result |
+| ----- | ----- | ----- | ----- |
+| STUDY001 | STUDY001 | STUDY001 | PASS |
+| STUDY001 | STUDY001 | STUDY002 | ERROR for inconsistent LB records |
+| Not submitted | STUDY001 | STUDY002 | Dataset-level inconsistency; no reference selected |
+| Multiple study IDs | STUDY001 | STUDY001 | DM dataset-level issue |
+| Not submitted | STUDY001 | Not submitted | No inconsistency identified |
+
+CD03 will also evaluate the single-study assumption within individual submitted datasets.
+
+Cross-dataset comparisons will only be performed when multiple datasets are available.
+
+#### **8.9.4 Cross-Domain Applicability Matrix**
+
+| Submitted Domains | CD01 | CD02 | CD03 |
+| ----- | ----- | ----- | ----- |
+| DM only | NOT\_APPLICABLE | NOT\_APPLICABLE | Within-dataset check |
+| AE only | SKIPPED | NOT\_APPLICABLE | Within-dataset check |
+| LB only | NOT\_APPLICABLE | SKIPPED | Within-dataset check |
+| DM \+ AE | Execute | NOT\_APPLICABLE | Execute |
+| DM \+ LB | NOT\_APPLICABLE | Execute | Execute |
+| AE \+ LB | SKIPPED | SKIPPED | Execute |
+| DM \+ AE \+ LB | Execute | Execute | Execute |
+
+Missing required columns or unavailable prerequisites may result in additional skipped check instances.
+
+Subjects appearing in DM without corresponding AE or LB records will not automatically be considered data quality issues.
+
+### **8.10 Rule Dependencies and Execution Order**
+
+#### **8.10.1 Proposed Execution Order**
+
+QC checks will follow a dependency-aware execution sequence.
+
+**Stage 1 — Structural and Basic Value Validation**
+
+* GEN01: Column presence.  
+* GEN02: Variable type compatibility.  
+* GEN03: Domain identifier validity.  
+* GEN04: Required value completeness.  
+* GEN07: Controlled terminology validity.
+
+**Stage 2 — Primary Record-Level Validation**
+
+* GEN05: Exact duplicate records.  
+* GEN06: Record key uniqueness.  
+* GEN08: Sequence validity.  
+* GEN09: Date representation validity.  
+* GEN10: Chronological consistency.
+
+**Stage 3 — Domain-Specific Validation**
+
+* DM01, DM02, DM03.  
+* AE01, AE02, AE03, AE04.  
+* LB01, LB02, LB03, LB04, LB05, LB06, LB07.
+
+**Stage 4 — Cross-Domain Validation**
+
+* CD03: Study identifier consistency.  
+* CD01: AE-to-DM subject referential integrity.  
+* CD02: LB-to-DM subject referential integrity.
+
+The implementation may adjust the internal execution order where necessary to satisfy specific rule dependencies.
+
+#### **8.10.2 Dependency Management**
+
+| Upstream Condition | Downstream Handling |
+| ----- | ----- |
+| Required column is absent | Skip checks requiring that column |
+| Required value is missing | Exclude the affected value from checks requiring non-missing information |
+| Numeric value is invalid under GEN02 | Exclude from dependent numerical comparisons |
+| Controlled terminology value is invalid | Exclude from dependent rules requiring valid terminology |
+| Date representation is invalid under GEN09 | Exclude from chronological comparisons |
+| AGEU is unavailable or invalid | Exclude the record from DM02 |
+| AE record key is incomplete or invalid | Exclude from AE04 |
+| LB record is marked NOT DONE with inconsistent results | Report LB02 and exclude inappropriate dependent result checks |
+| Standardized laboratory results are inconsistent under LB04 | Exclude the affected result from LB06 |
+| Reference limits are invalid under LB05 | Exclude from LB06 |
+| Confirmed study identifier mismatch under CD03 | Avoid redundant CD01 or CD02 issues caused solely by the same mismatch |
+
+A violation of one rule will not automatically prevent unrelated checks from evaluating the same record.
+
+#### **8.10.3 Overlapping Rule Management**
+
+The package will distinguish separate rule violations from redundant reports of the same underlying condition.
+
+The following overlaps are intentionally retained:
+
+* An exact duplicate record may violate both GEN05 and GEN06.  
+* An invalid terminology value may coexist with an independently established consistency violation when the relevant conditions can still be evaluated.
+
+The following redundant reports will be avoided:
+
+* Reporting the same age plausibility violation through both GEN08 and DM02.  
+* Reporting the same missing identifier through both GEN04 and cross-domain referential integrity rules.  
+* Reporting the same invalid laboratory unit through both GEN07 and LB07.  
+* Reporting a reference range indicator inconsistency when the underlying reference limits are invalid.  
+* Reporting AE04 solely because records already share an identical record key.
+
+### **8.11 Severity and Check Execution Status**
+
+#### **8.11.1 Severity**
+
+| Severity | Definition |
+| ----- | ----- |
+| ERROR | A violation of an explicitly defined structural, terminology, or logical validation requirement |
+| WARNING | A potential data quality issue requiring further investigation or additional context |
+
+Each issue will be assigned exactly one severity level.
+
+A project-specific ERROR classification does not necessarily represent an official CDISC regulatory severity designation.
+
+#### **8.11.2 Check Execution Status**
+
+The check status categories defined in Section 7 will be applied consistently.
+
+| Status | Implementation Rule |
+| ----- | ----- |
+| PASS | The check evaluated eligible data and detected no issues |
+| FAIL | The check evaluated eligible data and detected one or more ERROR or WARNING issues |
+| SKIPPED | The check could not be performed because necessary prerequisites were unavailable |
+| NOT\_APPLICABLE | The rule does not apply to the submitted domain or no eligible records exist |
+
+When a check evaluates only a subset of records, the status will reflect the evaluated records.
+
+The reason field will document relevant evaluation limitations, including the presence of records excluded because of invalid values or insufficient information.
+
+A PASS status will not imply that excluded records have been validated.
+
+### **8.12 Centralized QC Rule Dictionary**
+
+A centralized rule dictionary will document all 27 rule templates and their execution specifications.
+
+The rule dictionary will be maintained jointly as a shared reference for function development, testing, reporting, and dashboard implementation.
+
+| Variable | Description |
+| ----- | ----- |
+| rule\_id | Unique project-specific rule identifier |
+| rule\_name | Descriptive rule name |
+| domain | Applicable domain or domains |
+| variables | Variables involved in the rule |
+| function\_name | QC function responsible for execution |
+| issue\_type | Standardized issue category |
+| source\_type | SDTM, CONTROLLED\_TERMINOLOGY, or CUSTOM |
+| source\_reference | Supporting standard or project specification |
+| standard\_version | Applicable standard version |
+| applicability | Conditions required for evaluation |
+| violation\_condition | Condition that triggers an issue |
+| severity | Deterministic severity or documented conditional severity |
+| reporting\_unit | Record-level, variable-level, or dataset-level |
+| dependencies | Required upstream checks or validation conditions |
+| expected\_condition | Expected value, range, or logical relationship |
+| enabled | Whether the rule is included in the implemented QC framework |
+
+The rule dictionary may be stored as a CSV file or an internal R data frame.
+
+Separate metadata tables will contain:
+
+* Selected domain variable specifications.  
+* Required, Expected, and Permissible designations.  
+* Expected variable types.  
+* Domain-specific record keys.  
+* Selected controlled terminology codelists.  
+* Codelist extensibility information.  
+* Laboratory test code-name mappings.  
+* Age-unit-specific plausibility limits.  
+* Selected unit-requiring laboratory tests.  
+* Supported date variables and date pairs.
+
+The initial implementation will use reusable QC functions and predefined metadata rather than develop a comprehensive dynamic rule engine.
+
+### **8.13 Rule Testing Requirements**
+
+Each implemented rule must have documented expected outputs and reproducible test cases.
+
+At minimum, each rule should include:
+
+1. A valid case satisfying the rule.  
+2. An invalid case triggering the rule.  
+3. A missing prerequisite or non-applicable case, where relevant.  
+4. A boundary or special case, where relevant.  
+5. The expected rule\_id, issue\_type, severity, and affected record or variable.  
+6. The expected check execution status.
+
+Testing should additionally evaluate whether:
+
+* Original input values remain unchanged.  
+* Original row identifiers are preserved.  
+* All affected duplicate records are reported.  
+* Legitimate missing values are not incorrectly flagged.  
+* Valid partial dates are handled appropriately.  
+* Clinically abnormal laboratory results are distinguished from data quality issues.  
+* Dependent checks are skipped or restricted when prerequisites are unavailable.  
+* Multiple related rules are handled according to the dependency specifications.  
+* Individual QC outputs and integrated QC outputs are consistent.
+
+### **8.14 Ground-Truth Definition for Rule Validation**
+
+The ground-truth error log used for performance evaluation will represent expected rule violations rather than only the cells intentionally modified.
+
+A single injected data modification may trigger multiple rule violations.
+
+For example, introducing one exact duplicate AE record may generate:
+
+* Two GEN05 issues, corresponding to the two records in the exact duplicate group.  
+* Two GEN06 issues, corresponding to the two records sharing the same AE record key.
+
+The expected number of reported issues is therefore four, even though only one additional record was introduced.
+
+Ground-truth matching will follow the standardized reporting units, rule identifiers, domain identifiers, affected variables, and original row mapping conventions established in Section 7\.
+
+Pre-existing issues in the reference datasets must be independently documented or accounted for before performance evaluation.
+
+Potential issues classified as WARNING should be evaluated against the defined warning rule conditions rather than assumed to represent confirmed clinical data errors.
+
+Detailed error injection procedures and performance metrics are described in Section 10\.
+
+### **8.15 Rule Specification Maintenance and Limitations**
+
+The 27 rule identifiers and their primary validation objectives will remain stable throughout the initial development cycle.
+
+Before release, verify the metadata against the baseline in Section 8.1 and document reference-data compatibility.
+
+* Selected variable core designations based on SDTMIG v3.3.  
+* Traceability of the extracted controlled terms to the pinned release.  
+* Variable-specific terminology restrictions and codelist extensibility.  
+* Laboratory test code-name mappings.  
+* Selected laboratory tests requiring standard units.  
+* Compatibility of the selected reference datasets with the implemented validation scope.
+
+Any changes affecting rule identifiers, applicability conditions, severity, reporting units, or expected outputs must be communicated to both developers before implementation.
+
+The package will not claim comprehensive regulatory-grade validation, clinical adjudication, or detection of all possible data errors.
+
+The original datasets will remain unchanged throughout the QC process.
+
+All detected issues will be reported for independent review.
+
+## **9\. Package Workflow and Reporting**
+
+### **9.1 Overall Package Workflow**
+
+The package will follow a modular QC workflow:
+
+1. Import or upload CSV files representing supported SDTM domains.  
+2. Convert the input files into R data frames or tibbles.  
+3. Identify the submitted SDTM domains.  
+4. Validate dataset structure and available variables.  
+5. Identify applicable QC rules.  
+6. Execute primary QC checks.  
+7. Execute domain-specific QC checks.  
+8. Execute applicable cross-domain QC checks.  
+9. Consolidate detected data issues.  
+10. Generate summary statistics and check execution information.  
+11. Display and export QC results.
+
+The original input datasets will remain unchanged throughout the workflow.
+
+### **9.2 Levels of QC Execution**
+
+Users will be able to perform QC at three levels depending on their needs.
+
+#### **9.2.1 Level 1 — Individual QC Checks**
+
+Users may execute a specific QC function to investigate a particular category of data issues.
+
+Example:
+
+```
+dm <- import_sdtm("dm.csv")
+
+missing_results <- check_missing(
+  data = dm,
+  domain = "DM"
+)
+
+missing_results$issues
+missing_results$checks
+```
+
+Additional examples:
+
+```
+duplicate_results <- check_duplicates(
+  data = dm,
+  domain = "DM"
+)
+
+date_results <- check_dates(
+  data = dm,
+  domain = "DM"
+)
+```
+
+Each function will return detailed issues and check execution status.
+
+#### **9.2.2 Level 2 — Domain-Level QC**
+
+Users may execute all implemented primary and domain-specific checks applicable to a selected SDTM domain.
+
+Example:
+
+```
+dm <- import_sdtm("dm.csv")
+ae <- import_sdtm("ae.csv")
+lb <- import_sdtm("lb.csv")
+
+dm_results <- check_dm(dm)
+
+ae_results <- check_ae(ae)
+
+lb_results <- check_lb(lb)
+```
+
+Each domain-level function will automatically execute the corresponding primary and domain-specific checks.
+
+Users will not be required to execute individual QC functions manually.
+
+#### **9.2.3 Level 3 — Integrated Study-Level QC**
+
+Users may execute all applicable QC checks across multiple SDTM datasets using a single main function.
+
+Example:
+
+```
+datasets <- list(
+  DM = dm,
+  AE = ae,
+  LB = lb
+)
+
+qc_results <- run_qc(datasets)
+```
+
+The main QC function will automatically coordinate execution of the relevant QC functions, consolidate their outputs, and generate an integrated QC result object.
+
+The integrated function will also support a single submitted domain.
+
+```
+qc_results <- run_qc(
+  datasets = list(DM = dm)
+)
+```
+
+This allows users to obtain the complete summary and reporting functionality even when performing QC on only one domain.
+
+### **9.3 Integrated QC Execution**
+
+The `run_qc()` function will serve as the main entry point for integrated QC.
+
+Conceptual workflow:
+
+```
+CSV Input Files
+        |
+        v
+  import_sdtm()
+        |
+        v
+Named List of SDTM Datasets
+        |
+        v
+      run_qc()
+        |
+        +-- check_dm()
+        |     +-- Primary QC checks
+        |     +-- DM-specific checks
+        |
+        +-- check_ae()
+        |     +-- Primary QC checks
+        |     +-- AE-specific checks
+        |
+        +-- check_lb()
+        |     +-- Primary QC checks
+        |     +-- LB-specific checks
+        |
+        +-- check_cross_domain()
+        |
+        v
+Consolidated QC Result Object
+        |
+        +-- Detailed Issue Table
+        +-- QC Summary Tables
+        +-- Check Execution Status
+        +-- Execution Metadata
+        |
+        +-- summarize_qc()
+        |
+        +-- generate_qc_report()
+        |
+        +-- Shiny Dashboard
+```
+
+Primary QC functions will be called through the domain-level functions to avoid unnecessary repeated execution.
+
+The integrated QC function will consolidate issue and check status tables using their standardized structures.
+
+Unique issue identifiers will be assigned after consolidation.
+
+Summary statistics will be generated from the consolidated results and input dataset information.
+
+### **9.4 QC Summarization**
+
+The `summarize_qc()` function will provide convenient access to aggregated QC results.
+
+Example:
+
+```
+summarize_qc(
+  qc_results,
+  group_by = "overall"
+)
+```
+
+Additional grouping options:
+
+```
+summarize_qc(
+  qc_results,
+  group_by = "domain"
+)
+
+summarize_qc(
+  qc_results,
+  group_by = "issue_type"
+)
+
+summarize_qc(
+  qc_results,
+  group_by = "severity"
+)
+
+summarize_qc(
+  qc_results,
+  group_by = "rule_id"
+)
+
+summarize_qc(
+  qc_results,
+  group_by = "check_status"
+)
+```
+
+The summary outputs will follow the predefined structures described in Section 7.6.
+
+Illustrative domain-level QC summary:
+
+| Domain | Total Records | Total Issues | Errors | Warnings | Affected Records | Affected Record Rate |
+| ----- | ----- | ----- | ----- | ----- | ----- | ----- |
+| DM | 100 | 5 | 3 | 2 | 4 | 4.0% |
+| AE | 400 | 10 | 8 | 2 | 8 | 2.0% |
+| LB | 800 | 15 | 10 | 5 | 12 | 1.5% |
+| **Overall** | **1,300** | **30** | **21** | **9** | **24** | **1.85%** |
+
+The same summary outputs will be available to both programmatic users and dashboard users.
+
+### **9.5 Comprehensive QC Report**
+
+The `generate_qc_report()` function will generate standardized, downloadable reports based on existing integrated QC results.
+
+The initial version will support CSV and Excel output formats.
+
+#### **9.5.1 CSV Report**
+
+The CSV report will contain the complete consolidated issue table.
+
+Example:
+
+```
+generate_qc_report(
+  qc_results,
+  format = "csv",
+  file = "QC_Issues.csv"
+)
+```
+
+The report will include all 13 standardized issue-level columns defined in Section 7.3.
+
+Users will be able to filter, sort, or review the exported data issues using external software.
+
+#### **9.5.2 Excel Report**
+
+The Excel report will provide a comprehensive QC workbook containing detailed issues, summary statistics, check execution information, and relevant rule definitions.
+
+Example:
+
+```
+generate_qc_report(
+  qc_results,
+  format = "xlsx",
+  file = "QC_Report.xlsx"
+)
+```
+
+The workbook will contain the following worksheets:
+
+| Worksheet | Content |
+| ----- | ----- |
+| Overview | Overall QC summary |
+| Domain Summary | QC summary by submitted SDTM domain |
+| All Issues | Complete consolidated issue-level results |
+| DM Issues | All detected issues associated with DM, if submitted |
+| AE Issues | All detected issues associated with AE, if submitted |
+| LB Issues | All detected issues associated with LB, if submitted |
+| Cross-Domain Issues | Issues with issue\_type equal to CROSS\_DOMAIN |
+| Issue Type Summary | Number of issues by issue category |
+| Rule Summary | Number of issues by QC rule |
+| Severity Summary | Number of ERROR and WARNING issues |
+| Check Status | Detailed check execution status |
+| Check Status Summary | Number of checks by execution status |
+| Dataset Info | Submitted domain names, record counts, and variable counts |
+| Run Metadata | QC timestamp, package version, rule version, and runtime |
+| Rule Dictionary | Definitions and references for implemented QC rules |
+
+Domain-specific and cross-domain worksheets will provide filtered views of the consolidated issue table.
+
+Issues appearing in multiple worksheets will not be counted more than once in the overall QC summary.
+
+When no issues are detected, the report will still contain the applicable worksheet structures, summary information, and check execution status.
+
+The absence of reported issues will not automatically be interpreted as successful completion of all QC checks.
+
+Potential R packages for Excel export include `writexl` and `openxlsx`.
+
+One Excel export package will be selected during implementation.
+
+### **9.6 Complete Programmatic End-User Workflow**
+
+A user should be able to perform integrated QC and generate downloadable reports with minimal R code.
+
+```
+library(CTdataQCrPackage)
+
+# Step 1: Import SDTM datasets
+
+dm <- import_sdtm("dm.csv")
+ae <- import_sdtm("ae.csv")
+lb <- import_sdtm("lb.csv")
+
+# Step 2: Prepare the input dataset list
+
+datasets <- list(
+  DM = dm,
+  AE = ae,
+  LB = lb
+)
+
+# Step 3: Execute integrated QC
+
+qc_results <- run_qc(datasets)
+
+# Step 4: Review detailed data issues
+
+qc_results$issues
+
+# Step 5: Review overall QC summary
+
+qc_results$summary$overall
+
+# Step 6: Review domain-level summary
+
+summarize_qc(
+  qc_results,
+  group_by = "domain"
+)
+
+# Step 7: Review check execution status
+
+qc_results$checks
+
+# Step 8: Export CSV report
+
+generate_qc_report(
+  qc_results,
+  format = "csv",
+  file = "QC_Issues.csv"
+)
+
+# Step 9: Export comprehensive Excel report
+
+generate_qc_report(
+  qc_results,
+  format = "xlsx",
+  file = "QC_Report.xlsx"
+)
+```
+
+The user will not be required to execute every individual QC function manually.
+
+### **9.7 Dashboard Integration Workflow**
+
+The Shiny dashboard will provide an interactive interface for the existing data import, QC, summarization, and reporting functions.
+
+The dashboard workflow will be:
+
+1. Upload one or multiple CSV files representing supported SDTM domains.  
+2. Assign or confirm the domain associated with each uploaded file.  
+3. Import the uploaded files using `import_sdtm()`.  
+4. Preview uploaded datasets and dataset information.  
+5. Prepare the named list of submitted SDTM datasets.  
+6. Execute the main `run_qc()` function.  
+7. Display overall QC summary statistics.  
+8. Visualize detected issues by domain, category, rule, and severity.  
+9. Display QC check execution status.  
+10. Review and filter detailed QC issues.  
+11. Download CSV or Excel QC reports.
+
+The dashboard will use the standardized QC result object defined in Section 7.5.
+
+It will not independently implement validation algorithms or modify the original input datasets.
+
+Detailed dashboard design and implementation are described in Section 11\.
+
+### **9.8 Development and Evaluation Workflow**
+
+The development and evaluation workflow will include:
+
+1. Obtain publicly available SDTM datasets for DM, AE, and LB.  
+2. Perform independent baseline quality assessment.  
+3. Establish reference datasets and document pre-existing data issues.  
+4. Introduce artificial data quality issues.  
+5. Record injected modifications and resulting ground-truth rule violations.  
+6. Execute the proposed QC functions.  
+7. Generate consolidated QC results.  
+8. Match detected issues against independently established ground-truth violations.  
+9. Evaluate error detection performance.
+
+The standardized issue table and check execution status table will provide the primary inputs for performance evaluation.
+
+Detailed error injection procedures, evaluation scenarios, matching criteria, and performance metrics are described in Section 10\.
+
+### **9.9 Parallel Development Workflow**
+
+To facilitate parallel development, both developers will follow the shared technical interface defined in Section 7\.
+
+Developer A will implement:
+
+* Standardized CSV import.  
+* Domain metadata and rule dictionary.  
+* Primary QC functions.  
+* Domain-specific QC functions.  
+* Cross-domain QC functions.  
+* Integrated QC execution.  
+* Standardized output generation.  
+* QC summarization.  
+* CSV and Excel reporting.
+
+Developer B will implement:
+
+* Reference dataset identification and preparation.  
+* Artificial error injection.  
+* Ground-truth error logs.  
+* Unit and integration testing.  
+* Performance evaluation.  
+* Shiny dashboard UI and server logic.  
+* Dashboard testing.
+
+A mock integrated QC result object following the standardized interface will be prepared before the complete QC engine becomes available.
+
+The mock object will contain:
+
+```
+mock_qc_results <- list(
+  issues = mock_issue_table,
+  summary = mock_summary_list,
+  checks = mock_check_status_table,
+  metadata = mock_metadata_list
+)
+```
+
+The mock result object will allow dashboard development and interface testing to proceed independently of QC algorithm implementation.
+
+Once the QC engine is available, the dashboard will replace the mock result object with actual output generated by `run_qc()`.
+
+### **9.10 Workflow Design Principles**
+
+* Support standardized CSV import.  
+* Support individual, domain-level, and integrated QC execution.  
+* Maintain consistent input and output interfaces.  
+* Avoid unnecessary repeated execution of QC functions.  
+* Preserve original input data values and record order.  
+* Provide transparent and traceable issue reporting.  
+* Distinguish reported data issues from skipped or non-applicable checks.  
+* Maintain consistent results across programmatic usage, reports, and the dashboard.  
+* Support independent function development, testing, and dashboard development.  
+* Allow users to download QC results without modifying or correcting the source data.  
+* Maintain an educational and proof-of-concept scope rather than comprehensive regulatory-grade validation.
+
+## **10\. Performance Evaluation**
+
+### **10.1 Evaluation Objective**
+
+Assess the ability of the proposed QC functions to accurately identify known data quality issues introduced into reference SDTM datasets.
+
+### **10.2 Evaluation Framework**
+
+Detected data issues will be compared against the ground-truth error log using predefined matching criteria.
+
+A potential matching key is:
+
+`Domain + Stable Record ID + Variable + Rule ID`
+
+Separate matching criteria may be required for dataset-level, record-level, and variable-level errors.
+
+### **10.3 Performance Metrics**
+
+| Metric | Definition |
+| ----- | ----- |
+| True Positive (TP) | A ground-truth error correctly detected by the package |
+| False Positive (FP) | An issue reported by the package that is not a true violation under the selected QC rules |
+| False Negative (FN) | A ground-truth error not detected by the package |
+| Sensitivity / Recall | TP / (TP \+ FN) |
+| Precision | TP / (TP \+ FP) |
+| F1 Score | 2 × Precision × Recall / (Precision \+ Recall) |
+
+Additional evaluation measures may include:
+
+* Detection performance by error type.  
+* Detection performance by SDTM domain.  
+* Number of detected versus injected errors.  
+* Computational runtime.  
+* Robustness to different levels of data corruption.
+
+### **10.4 Proposed Error Injection Scenarios**
+
+| Scenario | Proposed Error Rate |
+| ----- | ----- |
+| Baseline | 0% |
+| Low | 1% |
+| Moderate | 5% |
+| High | 10% |
+
+The definition of error rate, error injection mechanisms, and number of repetitions will be determined during development.
+
+Evaluation should distinguish detectable rule violations from corrupted values that remain valid under the selected QC rules.
+
+### **10.5 Reproducibility**
+
+* Set random seeds for error injection.  
+* Document all error generation mechanisms.  
+* Preserve the original reference datasets.  
+* Maintain ground-truth error logs.  
+* Provide reproducible evaluation scripts.
+
+## **11\. Interactive Shiny Dashboard**
+
+### **11.1 Dashboard Objective**
+
+Provide a user-friendly interface for performing automated SDTM data quality control without requiring users to write R code.
+
+### **11.2 Proposed Dashboard Components**
+
+**Tab 1 — Data Upload**
+
+* Upload SDTM datasets.  
+* Identify or select the corresponding domain.  
+* Preview uploaded datasets.  
+* Display dataset dimensions and variable names.  
+* Select applicable QC checks.  
+* Run QC analysis.
+
+**Tab 2 — QC Overview**
+
+* Number of uploaded domains.  
+* Number of records evaluated.  
+* Total number of detected issues.  
+* Number of affected records.  
+* Number of errors and warnings.  
+* Distribution of issues by domain.  
+* Distribution of issues by error category.  
+* QC check completion status.
+
+**Tab 3 — Detailed Data Issues**
+
+* Interactive issue-level table.  
+* Filter by domain, variable, issue type, or severity.  
+* Search for specific subjects or records.  
+* Display observed values and expected conditions.  
+* Provide descriptions of violated QC rules.  
+* Review flagged records alongside relevant original data.
+
+**Tab 4 — Report and Download**
+
+* Download detailed QC issue reports.  
+* Download QC summary tables.  
+* Download flagged records for further review.  
+* Export reports in selected formats.
+
+**Tab 5 — Performance Evaluation (Optional)**
+
+* Load or select demonstration datasets with known errors.  
+* Display injected versus detected issues.  
+* Visualize true positives, false positives, and false negatives.  
+* Display sensitivity, precision, and F1 scores.
+
+### **11.3 Proposed Input and Output Formats**
+
+| Category | Proposed Format |
+| ----- | ----- |
+| Input datasets | CSV, SAS XPT (optional) |
+| Detailed QC report | CSV |
+| QC summary report | CSV or HTML |
+| Flagged records | CSV |
+| Dashboard | Locally launched Shiny application |
+| Online deployment | Optional |
+
+### **11.4 Proposed Dashboard Technologies**
+
+* `shiny`  
+* `bslib`  
+* `DT`  
+* `ggplot2`
+
+The Shiny dashboard will call the existing R package functions rather than implement separate QC algorithms.
+
+## **12\. Proposed R Package Dependencies**
+
+| R Package | Intended Purpose |
+| ----- | ----- |
+| dplyr | Data manipulation |
+| tibble | Standardized tabular outputs |
+| tidyr | Data restructuring |
+| purrr | Applying QC functions across domains |
+| stringr | Character and terminology validation |
+| lubridate | Date handling, where applicable |
+| readr | CSV data import and export |
+| haven | SAS XPT data import |
+| ggplot2 | Data visualization |
+| shiny | Interactive application |
+| bslib | Dashboard layout and styling |
+| DT | Interactive data tables |
+| pharmaversesdtm | Example SDTM datasets |
+| testthat | Unit testing |
+| roxygen2 | Function documentation |
+| devtools | Package development |
+| usethis | Package infrastructure |
+
+Final dependencies will be selected based on implementation needs. Unnecessary dependencies should be avoided, and development-only tools will not be included as runtime dependencies.
+
+## **13\. Proposed Package Structure**
+
+```
+CTdataQCrPackage/
+├── DESCRIPTION
+├── NAMESPACE
+├── README.md
+├── NEWS.md
+├── R/
+│   ├── check_structure.R
+│   ├── check_missing.R
+│   ├── check_duplicates.R
+│   ├── check_terminology.R
+│   ├── check_range.R
+│   ├── check_dates.R
+│   ├── check_cross_domain.R
+│   ├── run_qc.R
+│   ├── generate_qc_report.R
+│   ├── launch_app.R
+│   ├── inject_errors.R
+│   └── evaluate_qc.R
+├── man/
+├── data/
+├── data-raw/
+├── inst/
+│   └── shiny/
+├── tests/
+│   └── testthat/
+├── vignettes/
+└── evaluation/
+```
+
+The final directory structure may be adjusted during development. Development-only evaluation scripts will be excluded from the package build where appropriate.
+
+## **14\. Testing and Documentation**
+
+### **14.1 Unit Testing**
+
+Each core QC function should include tests covering:
+
+* Valid input with no detected issues.  
+* Input containing known data issues.  
+* Missing or invalid input arguments.  
+* Empty datasets.  
+* Multiple errors within a dataset.  
+* Domain-specific edge cases.  
+* Consistency of output structure.
+
+### **14.2 Integration Testing**
+
+* Verify that `run_qc()` correctly executes applicable QC functions.  
+* Verify that individual QC outputs can be consolidated.  
+* Verify that summary statistics agree with detailed issue reports.  
+* Verify that dashboard outputs agree with R console outputs.  
+* Verify that uploaded datasets remain unchanged.
+
+### **14.3 Documentation**
+
+* Function-level documentation using `roxygen2`.  
+* README containing package overview and installation instructions.  
+* Reproducible usage examples.  
+* Package vignette demonstrating the complete QC workflow.  
+* Dashboard user instructions.  
+* Documentation of supported QC rules and limitations.
+
+## **15\. Proposed Division of Work**
+
+The final division of work will be determined jointly.
+
+| Task | Developer A | Developer B |
+| ----- | ----- | ----- |
+| Overall package design | Joint | Joint |
+| SDTM domain selection | Joint | Joint |
+| QC rule definition | Joint | Joint |
+| Reference dataset preparation | TBD | TBD |
+| Structural checks | Proposed lead | Review |
+| Missing value checks | Proposed lead | Review |
+| Duplicate checks | Proposed lead | Review |
+| Numerical range checks | Proposed lead | Review |
+| Controlled terminology checks | Review | Proposed lead |
+| Date consistency checks | Review | Proposed lead |
+| Cross-domain checks | Review | Proposed lead |
+| Main QC function | Joint | Joint |
+| QC report generation | TBD | TBD |
+| Error injection framework | TBD | TBD |
+| Performance evaluation | TBD | TBD |
+| Dashboard UI | TBD | TBD |
+| Dashboard server logic | TBD | TBD |
+| Unit testing | Cross-review | Cross-review |
+| Documentation | Joint | Joint |
+| Final presentation | Joint | Joint |
+
+## **16\. GitHub Collaboration and Development Workflow**
+
+* Maintain a shared public GitHub repository.  
+* Use GitHub Issues to document and assign development tasks.  
+* Use GitHub Projects to track development progress.  
+* Maintain the `main` branch as the integrated version of the package.  
+* Develop individual functions in separate feature branches.  
+* Use Pull Requests for code integration and review.  
+* Perform cross-review of each other's functions and unit tests.  
+* Document major design decisions in the shared project document.  
+* Avoid uploading confidential data, credentials, or restricted research materials.
+
+## **17\. Expected Deliverables**
+
+* A functional and installable R package.  
+* Approximately 8–10 main package functions.  
+* Supplementary error injection and performance evaluation functions.  
+* Publicly available or simulated SDTM example datasets.  
+* A documented set of SDTM QC rules.  
+* An interactive Shiny dashboard.  
+* Downloadable detailed QC reports and summary tables.  
+* Reproducible performance evaluation results.  
+* Unit tests and package documentation.  
+* A public GitHub repository.  
+* Final project presentation and demonstration.
+
+## **18\. Proposed Development Milestones**
+
+| Milestone | Tasks | Target Date |
+| ----- | ----- | ----- |
+| Phase 1: Project Design | Finalize scope, domains, functions, and responsibilities | TBD |
+| Phase 2: Data Preparation | Select reference data and define QC rules | TBD |
+| Phase 3: Core Development | Implement individual QC functions | TBD |
+| Phase 4: Integration | Develop main QC function and reporting functions | TBD |
+| Phase 5: Dashboard Development | Develop interactive Shiny interface | TBD |
+| Phase 6: Performance Evaluation | Error injection, testing, and evaluation | TBD |
+| Phase 7: Finalization | Documentation, debugging, and presentation | TBD |
+
+## **19\. Open Questions for Discussion**
+
+### **Data and Scope**
+
+* Which SDTM domains should be included in the initial version?  
+* Which publicly available datasets should be used?  
+* Should we retain all available variables or select a subset?  
+* Which SDTMIG and Controlled Terminology versions should we follow?  
+* Should the package support CSV only or additional data formats?
+
+### **QC Functions**
+
+* What are the final 8–10 main functions?  
+* Which QC rules should be implemented for each domain?  
+* Should QC rules be fixed or customizable?  
+* How should errors and warnings be distinguished?  
+* What standardized output structure should all functions follow?  
+* Should existing QC packages be used as dependencies, references, or benchmarks?
+
+### **Performance Evaluation**
+
+* Should error injection be manual, randomized, or both?  
+* Which error types should be included?  
+* How should the error rate be defined?  
+* How should detected issues be matched to ground-truth errors?  
+* Which evaluation metrics should be reported?  
+* Should performance evaluation be included in the dashboard?
+
+### **Dashboard**
+
+* Should users upload multiple domains simultaneously?  
+* Should users be able to select individual QC checks?  
+* What visualization types should be included?  
+* Which report formats should be supported?  
+* Should the dashboard be launched locally or deployed online?
+
+### **Collaboration**
+
+* How should individual functions be divided between developers?  
+* Who will coordinate package integration?  
+* How should dashboard development be divided?  
+* What are the intermediate deadlines?  
+* How frequently should code review and progress meetings occur?  
+* Which software license should be selected?
+
+## **20\. Project Limitations**
+
+The proposed package is intended to serve as an educational and proof-of-concept tool rather than a comprehensive regulatory-grade SDTM validation system.
+
+Its validation capabilities will be limited to the selected SDTM domains and implemented QC rules. The package may not detect all data quality issues, particularly incorrect values that remain plausible and conform to predefined validation rules.
+
+The package will report potential data issues without modifying the original datasets. Detected issues should be independently reviewed before any data correction or clinical interpretation.
+

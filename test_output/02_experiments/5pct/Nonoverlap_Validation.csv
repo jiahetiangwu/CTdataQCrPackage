@@ -1,0 +1,8 @@
+"check","observed","expected","status"
+"selected_original_rows_with_any_baseline_finding",0,0,"PASS"
+"expected_finding_keys_overlapping_baseline",0,0,"PASS"
+"expected_original_prerequisites_failed",0,0,"PASS"
+"expected_original_rows_with_baseline_findings",0,0,"PASS"
+"baseline_findings_not_retained",0,0,"PASS"
+"retained_baseline_payload_changes",0,0,"PASS"
+"injected_targets_excluded_by_baseline",0,0,"PASS"

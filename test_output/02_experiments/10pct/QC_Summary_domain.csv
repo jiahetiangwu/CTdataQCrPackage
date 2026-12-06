@@ -1,0 +1,4 @@
+"domain","n_records","n_issues","n_errors","n_warnings","n_affected_records","n_affected_subjects","affected_record_rate"
+"DM",306,116,21,95,106,106,0.34640522875817
+"AE",1191,802,168,634,770,206,0.646515533165407
+"LB",59580,26280,6928,19352,24118,810,0.404800268546492

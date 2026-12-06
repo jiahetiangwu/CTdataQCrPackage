@@ -1,0 +1,57 @@
+第8.15节：标准核验与参考数据兼容性审计
+
+结论：本轮已完成固定范围的独立标准核验和兼容性说明。未改动package、规则、严重程度或原始数据。
+这是已完成的审计，不表示参考数据没有问题，也不表示正式发布和临床裁定已完成。
+
+一、固定来源
+SDTMIG3.3 / SDTM1.7：https://www.cdisc.org/standards/foundational/sdtmig/sdtmig-v3-3/html
+NCI CDISC SDTM CT2019-12-20：https://evs.nci.nih.gov/ftp1/CDISC/SDTM/Archive/SDTM/SDTM%20Terminology%202019-12-20.txt
+项目规则：原outline 8.1、8.3、8.5、8.8.7，Rule Specification1.0。
+官方原件已下载至工作区，逐字节SHA256、长度与获取时间在Official_Source_Provenance.csv。
+为避免把完整标准文件再次分发，交付包提供URL、校验和、抽取核对结果及可重新下载运行的脚本。
+
+二、独立核验结果
+1. 对照三个域的官方Specification表，检查133个metadata变量的published core、type、label、role，差异0；其中46个纳入QC。
+2. 对照outline8.5的50个列明变量，核对46个验证变量与4个仅支持变量、类型、effective core及required-value check开关，差异0。
+   4个仅支持字段为AEGRPID、LBORRESU、LBREASND、VISIT，不因出现在数据中自动新增规则。
+3. 4862条摘录术语的codelist/code/submission value、名称、同义词、定义、preferred term及扩展属性逐项对照官方原件，差异0。
+4. 11个使用中的术语表均包含该固定版本的完整条目集合，无缺漏、无额外条目；不声称提取了官方所有未使用术语表。
+5. 17个启用的变量术语绑定与官方SDTMIG行、固定codelist一致；AESER及六个seriousness criteria的Y/N子集、LBDRVFL的Y子集单独核对。
+6. 2046组LBTESTCD按共享NCI Code独立关联LBTEST，package映射与官方固定版本一致。
+7. LB07仅GLUC被列为必须提供标准单位的项目CUSTOM范围，与outline一致；不等于已覆盖所有真实世界检验单位要求。
+8. 保留全部27个规则标识、目标、适用性、报告单位与严重程度；本轮无规则变更，不需要先通知双方后实施规则修改。
+   未来任何这类变更都应先沟通；Rule_Stability_And_Change_Control.csv记录此约束。本轮没有向任何人发送消息。
+
+三、原始20660条finding的兼容性解释
+GEN07 LBSTRESU：16245条WARNING。
+  GI/L10781、fmol(Fe)1809、TI/L1809、1共1798、FRACTION48。
+  五个写法均不在固定UNIT中；UNIT允许扩展。当前warning符合“未知扩展需review”项目政策，不能直接叫16245个确认错误，也不能直接叫误报。
+GEN07 LBTESTCD：BUN共1828条WARNING。
+  BUN不在固定LBTESTCD中；该表允许扩展。需study扩展说明才能判断其有效性，不自动替换成其他代码。
+LB01：1788条ERROR。
+  官方共享NCI Code映射为PLAT→Platelets；源数据写Platelet。因此确实违反本项目固定版的精确代码—名称映射，并非package抄错该映射。
+  这不是“临床血小板测量错误”的证据。若想接受其他名称，应作为改变预期输出的政策调整先沟通，而不是在本轮悄悄改源码。
+LB06：162条WARNING。
+  162条均由独立精确数值比较复核为indicator不一致；162条均可在按相邻界限显示精度取舍时舍入到边界。
+  例如result2.0958、lower2.1、indicatorNORMAL，精确比较应LOW。
+  该接近舍入边界的现象支持后续核对生成/舍入政策，但不证明有权给所有记录自动添加容差；本轮保持现有阈值和warning。
+AE01：33条ERROR。
+  AESER=N与肯定seriousness criterion存在逻辑矛盾，需原始记录/临床人员判断哪项正确；本轮只报告矛盾。
+AE04：604条WARNING。
+  相同事件签名且不同记录键是潜在重复候选，不证明必须合并/删除；当前输出保留每个受影响成员。
+
+上述分类合计20660，并保留全部baseline明细。代表性记录、全部六种术语差异、全部162条LB06计算单独导出。
+这是按可验证类别做兼容性审计，不要求把同一系统性原因重复人工判定上万次，也不把WARNING当临床确认错误。
+保留CSV本身没有提供源study声明的完整SDTMIG/CT版本，不能从pharmaversesdtm1.6.0这个R包版本反推出研究采用2019CT。
+适用范围明确为：以SDTMIG3.3/CT2019-12-20的当前项目profile检测此公共示例；数据不是已证明在此profile下完全无报警的gold-standard clean dataset。
+5%/10%实验仍只在事前满足条件且原先无报警的记录注入，并与全部baseline零重叠；因此原有兼容性报警不混入新增注入评分。
+
+四、限制和变更控制
+不声称监管级完整SDTM验证、临床裁定或检出全部可能错误。源数据值与行序不变，全部问题供独立review。
+evaluate_qc的已知baseline同键排除限制没有被本次标准审计修复；当前注入使用无重叠设计。
+如以后更换CT版本、接受Platelet同义词、改变扩展术语严重度或新增LB06容差，需先沟通并重建相应预期与回归测试。
+
+五、逐项证据
+SDTMIG_Metadata_Verification.csv；Outline_Selected_Scope_Verification.csv；Controlled_Term_Traceability.csv；Codelist_Completeness.csv；Variable_CT_Bindings.csv；Laboratory_Code_Name_Mappings.csv；Unit_Requirement_Scope.csv。
+Reference_Data_Compatibility_Assessment.csv；Baseline_Terminology_Compatibility.csv；Baseline_Representative_Records.csv；Baseline_LB06_Numeric_Review.csv。
+Official_Source_Provenance.csv；Rule_Stability_And_Change_Control.csv；Source_And_Reference_Fingerprints.csv。

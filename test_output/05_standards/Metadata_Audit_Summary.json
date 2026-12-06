@@ -1,0 +1,28 @@
+{
+  "metadata_rows": 133,
+  "selected_metadata_rows": 46,
+  "metadata_differences": [],
+  "term_rows": 4862,
+  "term_differences": [],
+  "codelists": 11,
+  "codelist_differences": [],
+  "bindings": 17,
+  "binding_differences": [],
+  "lab_mappings": 2046,
+  "lab_mapping_differences": [],
+  "unit_scope": [
+    {
+      "test_code": "GLUC",
+      "implementation_basis": "Project CUSTOM rule LB07; outline8.8.7",
+      "official_code_exists": true,
+      "package_requires_unit": true,
+      "scope": "Only seeded GLUC; no claim this is every test requiring units under SDTM",
+      "status": "MATCH_PROJECT_SCOPE"
+    }
+  ],
+  "baseline_findings": 20660,
+  "scope_rows": 50,
+  "scope_differences": [],
+  "LB06_independent_disagreements": 162,
+  "LB06_rounds_to_boundary": 162
+}

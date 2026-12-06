@@ -1,0 +1,134 @@
+﻿domain,variable,selected_for_qc,package_published_core,official_core,package_effective_core,package_type,official_type,official_ct_binding,status,differing_fields,source
+DM,STUDYID,TRUE,Required,Required,Required,character,character,,MATCH,,SDTMIG33 5.2
+DM,DOMAIN,TRUE,Required,Required,Required,character,character,DM,MATCH,,SDTMIG33 5.2
+DM,USUBJID,TRUE,Required,Required,Required,character,character,,MATCH,,SDTMIG33 5.2
+DM,SUBJID,TRUE,Required,Required,Required,character,character,,MATCH,,SDTMIG33 5.2
+DM,RFSTDTC,TRUE,Expected,Expected,Expected,character,character,ISO 8601,MATCH,,SDTMIG33 5.2
+DM,RFENDTC,TRUE,Expected,Expected,Expected,character,character,ISO 8601,MATCH,,SDTMIG33 5.2
+DM,RFXSTDTC,FALSE,Expected,Expected,Expected,character,character,ISO 8601,MATCH,,SDTMIG33 5.2
+DM,RFXENDTC,FALSE,Expected,Expected,Expected,character,character,ISO 8601,MATCH,,SDTMIG33 5.2
+DM,RFICDTC,FALSE,Expected,Expected,Expected,character,character,ISO 8601,MATCH,,SDTMIG33 5.2
+DM,RFPENDTC,FALSE,Expected,Expected,Expected,character,character,ISO 8601,MATCH,,SDTMIG33 5.2
+DM,DTHDTC,FALSE,Expected,Expected,Expected,character,character,ISO 8601,MATCH,,SDTMIG33 5.2
+DM,DTHFL,FALSE,Expected,Expected,Expected,character,character,( NY ),MATCH,,SDTMIG33 5.2
+DM,SITEID,FALSE,Required,Required,Required,character,character,*,MATCH,,SDTMIG33 5.2
+DM,INVID,FALSE,Permissible,Permissible,Permissible,character,character,,MATCH,,SDTMIG33 5.2
+DM,INVNAM,FALSE,Permissible,Permissible,Permissible,character,character,,MATCH,,SDTMIG33 5.2
+DM,BRTHDTC,FALSE,Permissible,Permissible,Permissible,character,character,ISO 8601,MATCH,,SDTMIG33 5.2
+DM,AGE,TRUE,Expected,Expected,Expected,numeric,numeric,,MATCH,,SDTMIG33 5.2
+DM,AGEU,TRUE,Expected,Expected,Expected,character,character,( AGEU ),MATCH,,SDTMIG33 5.2
+DM,SEX,TRUE,Required,Required,Required,character,character,( SEX ),MATCH,,SDTMIG33 5.2
+DM,RACE,TRUE,Expected,Expected,Expected,character,character,( RACE ),MATCH,,SDTMIG33 5.2
+DM,ETHNIC,FALSE,Permissible,Permissible,Permissible,character,character,( ETHNIC ),MATCH,,SDTMIG33 5.2
+DM,ARMCD,TRUE,Expected,Expected,Expected,character,character,*,MATCH,,SDTMIG33 5.2
+DM,ARM,TRUE,Expected,Expected,Expected,character,character,*,MATCH,,SDTMIG33 5.2
+DM,ACTARMCD,FALSE,Expected,Expected,Expected,character,character,*,MATCH,,SDTMIG33 5.2
+DM,ACTARM,FALSE,Expected,Expected,Expected,character,character,*,MATCH,,SDTMIG33 5.2
+DM,ARMNRS,FALSE,Expected,Expected,Expected,character,character,*,MATCH,,SDTMIG33 5.2
+DM,ACTARMUD,FALSE,Expected,Expected,Expected,character,character,,MATCH,,SDTMIG33 5.2
+DM,COUNTRY,FALSE,Required,Required,Required,character,character,ISO 3166-1 Alpha-3,MATCH,,SDTMIG33 5.2
+DM,DMDTC,FALSE,Permissible,Permissible,Permissible,character,character,ISO 8601,MATCH,,SDTMIG33 5.2
+DM,DMDY,FALSE,Permissible,Permissible,Permissible,numeric,numeric,,MATCH,,SDTMIG33 5.2
+AE,STUDYID,TRUE,Required,Required,Required,character,character,,MATCH,,SDTMIG33 6.2.1
+AE,DOMAIN,TRUE,Required,Required,Required,character,character,AE,MATCH,,SDTMIG33 6.2.1
+AE,USUBJID,TRUE,Required,Required,Required,character,character,,MATCH,,SDTMIG33 6.2.1
+AE,AESEQ,TRUE,Required,Required,Required,numeric,numeric,,MATCH,,SDTMIG33 6.2.1
+AE,AEGRPID,FALSE,Permissible,Permissible,Permissible,character,character,,MATCH,,SDTMIG33 6.2.1
+AE,AEREFID,FALSE,Permissible,Permissible,Permissible,character,character,,MATCH,,SDTMIG33 6.2.1
+AE,AESPID,FALSE,Permissible,Permissible,Permissible,character,character,,MATCH,,SDTMIG33 6.2.1
+AE,AETERM,TRUE,Required,Required,Required,character,character,,MATCH,,SDTMIG33 6.2.1
+AE,AEMODIFY,FALSE,Permissible,Permissible,Permissible,character,character,,MATCH,,SDTMIG33 6.2.1
+AE,AELLT,FALSE,Expected,Expected,Expected,character,character,MedDRA,MATCH,,SDTMIG33 6.2.1
+AE,AELLTCD,FALSE,Expected,Expected,Expected,numeric,numeric,MedDRA,MATCH,,SDTMIG33 6.2.1
+AE,AEDECOD,TRUE,Required,Required,Required,character,character,MedDRA,MATCH,,SDTMIG33 6.2.1
+AE,AEPTCD,FALSE,Expected,Expected,Expected,numeric,numeric,MedDRA,MATCH,,SDTMIG33 6.2.1
+AE,AEHLT,FALSE,Expected,Expected,Expected,character,character,MedDRA,MATCH,,SDTMIG33 6.2.1
+AE,AEHLTCD,FALSE,Expected,Expected,Expected,numeric,numeric,MedDRA,MATCH,,SDTMIG33 6.2.1
+AE,AEHLGT,FALSE,Expected,Expected,Expected,character,character,MedDRA,MATCH,,SDTMIG33 6.2.1
+AE,AEHLGTCD,FALSE,Expected,Expected,Expected,numeric,numeric,MedDRA,MATCH,,SDTMIG33 6.2.1
+AE,AECAT,FALSE,Permissible,Permissible,Permissible,character,character,*,MATCH,,SDTMIG33 6.2.1
+AE,AESCAT,FALSE,Permissible,Permissible,Permissible,character,character,*,MATCH,,SDTMIG33 6.2.1
+AE,AEPRESP,FALSE,Permissible,Permissible,Permissible,character,character,( NY ),MATCH,,SDTMIG33 6.2.1
+AE,AEBODSYS,FALSE,Expected,Expected,Expected,character,character,*,MATCH,,SDTMIG33 6.2.1
+AE,AEBDSYCD,FALSE,Expected,Expected,Expected,numeric,numeric,MedDRA,MATCH,,SDTMIG33 6.2.1
+AE,AESOC,FALSE,Expected,Expected,Expected,character,character,MedDRA,MATCH,,SDTMIG33 6.2.1
+AE,AESOCCD,FALSE,Expected,Expected,Expected,numeric,numeric,MedDRA,MATCH,,SDTMIG33 6.2.1
+AE,AELOC,FALSE,Permissible,Permissible,Permissible,character,character,( LOC ),MATCH,,SDTMIG33 6.2.1
+AE,AESEV,TRUE,Permissible,Permissible,Permissible,character,character,( AESEV ),MATCH,,SDTMIG33 6.2.1
+AE,AESER,TRUE,Expected,Expected,Expected,character,character,( NY ),MATCH,,SDTMIG33 6.2.1
+AE,AEACN,FALSE,Expected,Expected,Expected,character,character,( ACN ),MATCH,,SDTMIG33 6.2.1
+AE,AEACNOTH,FALSE,Permissible,Permissible,Permissible,character,character,,MATCH,,SDTMIG33 6.2.1
+AE,AEREL,FALSE,Expected,Expected,Expected,character,character,*,MATCH,,SDTMIG33 6.2.1
+AE,AERELNST,FALSE,Permissible,Permissible,Permissible,character,character,,MATCH,,SDTMIG33 6.2.1
+AE,AEPATT,FALSE,Permissible,Permissible,Permissible,character,character,*,MATCH,,SDTMIG33 6.2.1
+AE,AEOUT,TRUE,Permissible,Permissible,Permissible,character,character,( OUT ),MATCH,,SDTMIG33 6.2.1
+AE,AESCAN,FALSE,Permissible,Permissible,Permissible,character,character,( NY ),MATCH,,SDTMIG33 6.2.1
+AE,AESCONG,TRUE,Permissible,Permissible,Permissible,character,character,( NY ),MATCH,,SDTMIG33 6.2.1
+AE,AESDISAB,TRUE,Permissible,Permissible,Permissible,character,character,( NY ),MATCH,,SDTMIG33 6.2.1
+AE,AESDTH,TRUE,Permissible,Permissible,Permissible,character,character,( NY ),MATCH,,SDTMIG33 6.2.1
+AE,AESHOSP,TRUE,Permissible,Permissible,Permissible,character,character,( NY ),MATCH,,SDTMIG33 6.2.1
+AE,AESLIFE,TRUE,Permissible,Permissible,Permissible,character,character,( NY ),MATCH,,SDTMIG33 6.2.1
+AE,AESOD,FALSE,Permissible,Permissible,Permissible,character,character,( NY ),MATCH,,SDTMIG33 6.2.1
+AE,AESMIE,TRUE,Permissible,Permissible,Permissible,character,character,( NY ),MATCH,,SDTMIG33 6.2.1
+AE,AECONTRT,FALSE,Permissible,Permissible,Permissible,character,character,( NY ),MATCH,,SDTMIG33 6.2.1
+AE,AETOXGR,FALSE,Permissible,Permissible,Permissible,character,character,*,MATCH,,SDTMIG33 6.2.1
+AE,TAETORD,FALSE,Permissible,Permissible,Permissible,numeric,numeric,,MATCH,,SDTMIG33 6.2.1
+AE,EPOCH,FALSE,Permissible,Permissible,Permissible,character,character,( EPOCH ),MATCH,,SDTMIG33 6.2.1
+AE,AESTDTC,TRUE,Expected,Expected,Expected,character,character,ISO 8601,MATCH,,SDTMIG33 6.2.1
+AE,AEENDTC,TRUE,Expected,Expected,Expected,character,character,ISO 8601,MATCH,,SDTMIG33 6.2.1
+AE,AESTDY,FALSE,Permissible,Permissible,Permissible,numeric,numeric,,MATCH,,SDTMIG33 6.2.1
+AE,AEENDY,FALSE,Permissible,Permissible,Permissible,numeric,numeric,,MATCH,,SDTMIG33 6.2.1
+AE,AEDUR,FALSE,Permissible,Permissible,Permissible,character,character,ISO 8601,MATCH,,SDTMIG33 6.2.1
+AE,AEENRF,FALSE,Permissible,Permissible,Permissible,character,character,( STENRF ),MATCH,,SDTMIG33 6.2.1
+AE,AEENRTPT,FALSE,Permissible,Permissible,Permissible,character,character,( STENRF ),MATCH,,SDTMIG33 6.2.1
+AE,AEENTPT,FALSE,Permissible,Permissible,Permissible,character,character,,MATCH,,SDTMIG33 6.2.1
+LB,STUDYID,TRUE,Required,Required,Required,character,character,,MATCH,,SDTMIG33 6.3.6
+LB,DOMAIN,TRUE,Required,Required,Required,character,character,LB,MATCH,,SDTMIG33 6.3.6
+LB,USUBJID,TRUE,Required,Required,Required,character,character,,MATCH,,SDTMIG33 6.3.6
+LB,LBSEQ,TRUE,Required,Required,Required,numeric,numeric,,MATCH,,SDTMIG33 6.3.6
+LB,LBGRPID,FALSE,Permissible,Permissible,Permissible,character,character,,MATCH,,SDTMIG33 6.3.6
+LB,LBREFID,FALSE,Permissible,Permissible,Permissible,character,character,,MATCH,,SDTMIG33 6.3.6
+LB,LBSPID,FALSE,Permissible,Permissible,Permissible,character,character,,MATCH,,SDTMIG33 6.3.6
+LB,LBTESTCD,TRUE,Required,Required,Required,character,character,( LBTESTCD ),MATCH,,SDTMIG33 6.3.6
+LB,LBTEST,TRUE,Required,Required,Required,character,character,( LBTEST ),MATCH,,SDTMIG33 6.3.6
+LB,LBCAT,FALSE,Expected,Expected,Expected,character,character,*,MATCH,,SDTMIG33 6.3.6
+LB,LBSCAT,FALSE,Permissible,Permissible,Permissible,character,character,*,MATCH,,SDTMIG33 6.3.6
+LB,LBORRES,TRUE,Expected,Expected,Expected,character,character,,MATCH,,SDTMIG33 6.3.6
+LB,LBORRESU,FALSE,Expected,Expected,Expected,character,character,( UNIT ),MATCH,,SDTMIG33 6.3.6
+LB,LBORNRLO,FALSE,Expected,Expected,Expected,character,character,,MATCH,,SDTMIG33 6.3.6
+LB,LBORNRHI,FALSE,Expected,Expected,Expected,character,character,,MATCH,,SDTMIG33 6.3.6
+LB,LBSTRESC,TRUE,Expected,Expected,Expected,character,character,( LBSTRESC ),MATCH,,SDTMIG33 6.3.6
+LB,LBSTRESN,TRUE,Expected,Expected,Expected,numeric,numeric,,MATCH,,SDTMIG33 6.3.6
+LB,LBSTRESU,TRUE,Expected,Expected,Expected,character,character,( UNIT ),MATCH,,SDTMIG33 6.3.6
+LB,LBSTNRLO,TRUE,Expected,Expected,Expected,numeric,numeric,,MATCH,,SDTMIG33 6.3.6
+LB,LBSTNRHI,TRUE,Expected,Expected,Expected,numeric,numeric,,MATCH,,SDTMIG33 6.3.6
+LB,LBSTNRC,FALSE,Permissible,Permissible,Permissible,character,character,,MATCH,,SDTMIG33 6.3.6
+LB,LBSTREFC,FALSE,Expected,Expected,Excluded by CDISC conformance correction,character,character,,MATCH,,SDTMIG33 6.3.6
+LB,LBNRIND,TRUE,Expected,Expected,Expected,character,character,( NRIND ),MATCH,,SDTMIG33 6.3.6
+LB,LBSTAT,TRUE,Permissible,Permissible,Permissible,character,character,( ND ),MATCH,,SDTMIG33 6.3.6
+LB,LBREASND,FALSE,Permissible,Permissible,Permissible,character,character,,MATCH,,SDTMIG33 6.3.6
+LB,LBNAM,FALSE,Permissible,Permissible,Permissible,character,character,,MATCH,,SDTMIG33 6.3.6
+LB,LBLOINC,FALSE,Permissible,Permissible,Permissible,character,character,*,MATCH,,SDTMIG33 6.3.6
+LB,LBSPEC,FALSE,Permissible,Permissible,Permissible,character,character,( SPECTYPE ),MATCH,,SDTMIG33 6.3.6
+LB,LBSPCCND,FALSE,Permissible,Permissible,Permissible,character,character,( SPECCOND ),MATCH,,SDTMIG33 6.3.6
+LB,LBMETHOD,FALSE,Permissible,Permissible,Permissible,character,character,( METHOD ),MATCH,,SDTMIG33 6.3.6
+LB,LBLOBXFL,FALSE,Expected,Expected,Expected,character,character,( NY ),MATCH,,SDTMIG33 6.3.6
+LB,LBBLFL,FALSE,Permissible,Permissible,Permissible,character,character,( NY ),MATCH,,SDTMIG33 6.3.6
+LB,LBFAST,FALSE,Permissible,Permissible,Permissible,character,character,( NY ),MATCH,,SDTMIG33 6.3.6
+LB,LBDRVFL,TRUE,Permissible,Permissible,Permissible,character,character,( NY ),MATCH,,SDTMIG33 6.3.6
+LB,LBTOX,FALSE,Permissible,Permissible,Permissible,character,character,*,MATCH,,SDTMIG33 6.3.6
+LB,LBTOXGR,FALSE,Permissible,Permissible,Permissible,character,character,*,MATCH,,SDTMIG33 6.3.6
+LB,VISITNUM,TRUE,Expected,Expected,Expected,numeric,numeric,,MATCH,,SDTMIG33 6.3.6
+LB,VISIT,FALSE,Permissible,Permissible,Permissible,character,character,,MATCH,,SDTMIG33 6.3.6
+LB,VISITDY,FALSE,Permissible,Permissible,Permissible,numeric,numeric,,MATCH,,SDTMIG33 6.3.6
+LB,TAETORD,FALSE,Permissible,Permissible,Permissible,numeric,numeric,,MATCH,,SDTMIG33 6.3.6
+LB,EPOCH,FALSE,Permissible,Permissible,Permissible,character,character,( EPOCH ),MATCH,,SDTMIG33 6.3.6
+LB,LBDTC,TRUE,Expected,Expected,Expected,character,character,ISO 8601,MATCH,,SDTMIG33 6.3.6
+LB,LBENDTC,FALSE,Permissible,Permissible,Permissible,character,character,ISO 8601,MATCH,,SDTMIG33 6.3.6
+LB,LBDY,FALSE,Permissible,Permissible,Permissible,numeric,numeric,,MATCH,,SDTMIG33 6.3.6
+LB,LBENDY,FALSE,Permissible,Permissible,Permissible,numeric,numeric,,MATCH,,SDTMIG33 6.3.6
+LB,LBTPT,FALSE,Permissible,Permissible,Permissible,character,character,,MATCH,,SDTMIG33 6.3.6
+LB,LBTPTNUM,FALSE,Permissible,Permissible,Permissible,numeric,numeric,,MATCH,,SDTMIG33 6.3.6
+LB,LBELTM,FALSE,Permissible,Permissible,Permissible,character,character,ISO 8601,MATCH,,SDTMIG33 6.3.6
+LB,LBTPTREF,FALSE,Permissible,Permissible,Permissible,character,character,,MATCH,,SDTMIG33 6.3.6
+LB,LBRFTDTC,FALSE,Permissible,Permissible,Permissible,character,character,ISO 8601,MATCH,,SDTMIG33 6.3.6

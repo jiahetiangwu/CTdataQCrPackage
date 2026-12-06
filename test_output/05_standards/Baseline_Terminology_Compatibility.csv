@@ -1,0 +1,7 @@
+﻿rule_id,domain,variable,observed_value,n_issues,pinned_term_exact_match,official_list_extensible,interpretation,source
+GEN07,LB,LBSTRESU,GI/L,10781,False,Yes,"Outside pinned extensible codelist; review extension provenance, not automatically confirmed clinical/data error",CT20191220 C71620
+GEN07,LB,LBSTRESU,fmol(Fe),1809,False,Yes,"Outside pinned extensible codelist; review extension provenance, not automatically confirmed clinical/data error",CT20191220 C71620
+GEN07,LB,LBSTRESU,TI/L,1809,False,Yes,"Outside pinned extensible codelist; review extension provenance, not automatically confirmed clinical/data error",CT20191220 C71620
+GEN07,LB,LBSTRESU,1,1798,False,Yes,"Outside pinned extensible codelist; review extension provenance, not automatically confirmed clinical/data error",CT20191220 C71620
+GEN07,LB,LBSTRESU,FRACTION,48,False,Yes,"Outside pinned extensible codelist; review extension provenance, not automatically confirmed clinical/data error",CT20191220 C71620
+GEN07,LB,LBTESTCD,BUN,1828,False,Yes,"Outside pinned extensible codelist; review extension provenance, not automatically confirmed clinical/data error",CT20191220 C65047

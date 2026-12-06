@@ -1,0 +1,3 @@
+"rule_id","domain","variable","row_id","issue_type","severity","stable_record_id","scenario_id"
+"GEN01","DM","SUBJID",,"STRUCTURE","ERROR",,"GEN01_DROP_REQUIRED_COLUMN"
+"LB02","LB","LBSTAT, LBORRES, LBSTRESC, LBSTRESN",142,"CONSISTENCY","ERROR","LB:000142","LB02_NOT_DONE_WITH_RESULT"

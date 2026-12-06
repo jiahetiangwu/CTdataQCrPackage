@@ -1,0 +1,2 @@
+"change_id","domain","operation","row_id","variable","original_value","injected_value","description"
+"INJECTION000001","LB","set_value",142,"LBORRES","<MISSING>","85","For LB original row 142 I changed LBORRES from <MISSING> to 85"

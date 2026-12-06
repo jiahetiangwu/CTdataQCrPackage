@@ -1,0 +1,28 @@
+﻿rule_id,rule_name,main_5pct_expected,main_10pct_expected,supplementary_expected,main_10pct_detected,supplementary_detected,suite_27_coverage
+GEN01,Required and Expected Column Presence,0,0,1,0,1,TRUE
+GEN02,Variable Type Compatibility,373,747,0,747,0,TRUE
+GEN03,Domain Identifier Validity,1,1,0,1,0,TRUE
+GEN04,Required Value Completeness,384,763,0,763,0,TRUE
+GEN05,Exact Duplicate Records,0,14,0,14,0,TRUE
+GEN06,Record Key Uniqueness,108,326,0,326,0,TRUE
+GEN07,Controlled Terminology Validity,391,776,0,776,0,TRUE
+GEN08,Numerical Range and Sequence Validity,190,381,0,381,0,TRUE
+GEN09,Date Representation Validity,202,391,0,391,0,TRUE
+GEN10,Chronological Consistency,7,12,0,12,0,TRUE
+DM01,Age Unit Completeness,1,3,0,3,0,TRUE
+DM02,Age Plausibility,5,8,0,8,0,TRUE
+DM03,Treatment Arm Mapping Consistency,0,84,0,84,0,TRUE
+AE01,Seriousness Consistency,0,7,0,7,0,TRUE
+AE02,Resolved Event End Date Completeness,4,8,0,8,0,TRUE
+AE03,Adverse Event Coding Completeness,5,8,0,8,0,TRUE
+AE04,Potential Duplicate Clinical Events,0,14,0,14,0,TRUE
+LB01,Laboratory Test Mapping Consistency,186,372,0,372,0,TRUE
+LB02,Test Completion and Result Consistency,0,0,1,0,1,TRUE
+LB03,Laboratory Result Completeness,186,372,0,372,0,TRUE
+LB04,Standardized Result Consistency,187,373,0,373,0,TRUE
+LB05,Reference Range Ordering,187,373,0,373,0,TRUE
+LB06,Reference Range Indicator Consistency,186,372,0,372,0,TRUE
+LB07,Standard Unit Completeness,187,373,0,373,0,TRUE
+CD01,AE-to-DM Subject Referential Integrity,4,8,0,8,0,TRUE
+CD02,LB-to-DM Subject Referential Integrity,186,372,0,372,0,TRUE
+CD03,Single-Study Identifier Consistency,190,380,0,380,0,TRUE
