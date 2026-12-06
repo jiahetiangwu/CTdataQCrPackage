@@ -4,3 +4,5 @@
 .httr-oauth
 .DS_Store
 .quarto
+deploy/bundle
+.Rapp.history

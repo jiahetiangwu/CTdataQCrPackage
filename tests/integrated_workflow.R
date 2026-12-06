@@ -59,7 +59,8 @@ if (requireNamespace("writexl", quietly = TRUE)) {
   stopifnot(!grepl('name="LB Issues"', workbook, fixed = TRUE))
 }
 
-if (requireNamespace("shiny", quietly = TRUE)) {
+dashboard_packages <- c("shiny", "bslib", "DT", "ggplot2")
+if (all(vapply(dashboard_packages, requireNamespace, logical(1), quietly = TRUE))) {
   app <- launch_app(launch = FALSE)
   stopifnot(inherits(app, "shiny.appobj"))
   uploaded_csv <- tempfile()

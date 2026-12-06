@@ -4,19 +4,27 @@
 \alias{launch_app}
 \title{Launch the SDTM quality control dashboard}
 \usage{
-launch_app(launch = TRUE, ...)
+launch_app(
+  launch = TRUE,
+  ...,
+  demo_dir = "test_output/02_experiments/5pct/data"
+)
 }
 \arguments{
 \item{launch}{If \code{TRUE} (the default), start the app. Use \code{FALSE} to
 return the Shiny application object.}
 
 \item{...}{Arguments passed to \code{\link[shiny:runApp]{shiny::runApp()}}.}
+
+\item{demo_dir}{Folder holding demonstration files named \code{dm.csv}, \code{ae.csv},
+and/or \code{lb.csv}. The dashboard offers a demo button when any are found.}
 }
 \value{
 A Shiny application when \code{launch = FALSE}; otherwise the result
 of running the application.
 }
 \description{
-Import CSV datasets, run the package's QC checks, explore the results, and
-download CSV or Excel reports.
+Import CSV datasets, run the package's QC checks, review a QC report for
+each domain, and download CSV or Excel reports. The dashboard uses the
+optional shiny, bslib, DT, and ggplot2 packages.
 }
